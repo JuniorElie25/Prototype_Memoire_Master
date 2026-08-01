@@ -7,9 +7,9 @@
       </select>
       <select v-model="statusFilter" title="Filtrer par état">
         <option value="">Tous les états</option>
-        <option value="normal">🟢 Normal</option>
-        <option value="retard">🟠 Retard</option>
-        <option value="coupure">🔴 Coupure</option>
+        <option value="normal">Normal</option>
+        <option value="retard">Retard</option>
+        <option value="coupure">Coupure</option>
       </select>
     </div>
 

@@ -297,7 +297,7 @@ function highlightNextStop() {
   state.stopMarkers.forEach((m, i) => {
     const dot = m.getElement();
     if (dot) {
-      dot.style.borderColor = i === state.nextStopIndex ? '#fff' : '#00a693';
+      dot.style.borderColor = i === state.nextStopIndex ? '#fff' : 'var(--accent-ink)';
       dot.style.width = i === state.nextStopIndex ? '16px' : '12px';
       dot.style.height = i === state.nextStopIndex ? '16px' : '12px';
       dot.style.marginLeft = i === state.nextStopIndex ? '-2px' : '0';

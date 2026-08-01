@@ -89,7 +89,7 @@ function updateHistory() {
     .map((h) => [h.latitude, h.longitude]);
   if (pts.length >= 2) {
     historyLayer = L.polyline(pts, {
-      color: '#818cf8',
+      color: '#9aa4b2',
       weight: 3,
       opacity: 0.85,
       dashArray: '6 6',

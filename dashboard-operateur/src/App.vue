@@ -4,9 +4,9 @@
       <h1>Dashboard opérateur — Suivi des véhicules</h1>
       <div class="stats">
         <span class="stat">Véhicules <b>{{ counts.total }}</b></span>
-        <span class="stat stat-ok">🟢 En service <b>{{ counts.online }}</b></span>
-        <span class="stat stat-warn">🟠 Retards <b>{{ counts.delayed }}</b></span>
-        <span class="stat stat-danger">🔴 Coupures <b>{{ counts.cut }}</b></span>
+        <span class="stat stat-ok"><span class="stat-dot"></span> En service <b>{{ counts.online }}</b></span>
+        <span class="stat stat-warn"><span class="stat-dot"></span> Retards <b>{{ counts.delayed }}</b></span>
+        <span class="stat stat-danger"><span class="stat-dot"></span> Coupures <b>{{ counts.cut }}</b></span>
         <span class="stat">
           Broker <b :class="brokerOn ? 'chip-ok' : 'chip-danger'">{{ brokerOn ? 'UP' : 'DOWN' }}</b>
         </span>
@@ -193,6 +193,26 @@ h1 {
 
 .stat b {
   font-weight: 700;
+}
+
+.stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.stat-ok .stat-dot {
+  background: #22c55e;
+}
+
+.stat-warn .stat-dot {
+  background: #f59e0b;
+}
+
+.stat-danger .stat-dot {
+  background: #ef4444;
 }
 
 .stat-ok b,
