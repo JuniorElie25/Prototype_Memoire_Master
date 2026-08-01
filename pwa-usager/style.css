@@ -1,0 +1,210 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface2: #eef1f5;
+  --border: #e4e7ec;
+  --text: #101828;
+  --muted: #667085;
+  --accent: #00a693;
+  --accent-ink: #007f73;
+  --on-accent: #ffffff;
+  --ok: #16a34a;
+  --warn: #f59e0b;
+  --danger: #dc2626;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--muted);
+}
+
+.dot.online {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.dot.offline {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+#legend {
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--muted);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+#legend .item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#legend .item.num {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+#legend .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+main {
+  flex: 1;
+  position: relative;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+footer {
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+footer a {
+  color: var(--accent-ink);
+}
+
+/* Marqueurs de véhicules */
+.vehicle-marker .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.35);
+  display: block;
+  margin: 0 auto;
+}
+
+.vehicle-marker .label {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0 4px;
+  font-family: var(--mono);
+}
+
+.vehicle-marker .dot.stale {
+  background: #c8d2dd !important;
+}
+
+.vehicle-marker .dot.ok {
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.25);
+}
+
+.vehicle-marker .dot.warn {
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+}
+
+.vehicle-marker .dot.err {
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.28);
+}
+
+.leaflet-popup-content {
+  font-size: 0.9rem;
+  font-family: "Outfit", system-ui, sans-serif;
+}
+
+.leaflet-popup-content b {
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  header h1 {
+    font-size: 0.95rem;
+  }
+  #status {
+    font-size: 0.75rem;
+  }
+  #legend {
+    padding: 6px 12px;
+    gap: 10px;
+    font-size: 0.72rem;
+  }
+  footer {
+    padding: 6px 12px;
+    font-size: 0.68rem;
+  }
+}
+
+@supports (padding: max(0px)) {
+  header {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  footer {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}

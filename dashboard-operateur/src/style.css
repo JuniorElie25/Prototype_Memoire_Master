@@ -1,0 +1,46 @@
+:root {
+  --bg: #0e1116;
+  --card: #151a22;
+  --card2: #1b212b;
+  --border: #232b37;
+  --text: #e6eaf0;
+  --muted: #9aa4b2;
+  --accent: #38bdf8;
+  --on-accent: #06202e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Marqueurs Leaflet injectés dynamiquement (non scopés) */
+.vehicle-marker .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  display: block;
+  margin: 0 auto;
+}
+
+.vehicle-marker .label {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Prototype de suivi de transport urbain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist/index.css" rel="stylesheet">
+<style>
+/* ============================== BASE ============================== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* identité A — PWA usager (lumineux) */
+  --a-bg:#F6F8FB; --a-surface:#FFFFFF; --a-surface2:#EEF1F5; --a-border:#E4E7EC;
+  --a-text:#101828; --a-muted:#667085; --a-accent:#00A693; --a-accent-ink:#007F73;
+  --a-on-accent:#FFFFFF; --a-ok:#16A34A; --a-warn:#F59E0B; --a-err:#DC2626; --a-info:#2563EB;
+  /* identité B — dashboard opérateur (nuit) */
+  --b-bg:#0E1116; --b-surface:#151A22; --b-surface2:#1B212B; --b-border:#232B37;
+  --b-text:#E6EAF0; --b-muted:#9AA4B2; --b-accent:#38BDF8; --b-on-accent:#06202E;
+  --b-ok:#22C55E; --b-warn:#F59E0B; --b-err:#EF4444;
+  --line1:#0B7A3B; --line2:#1A5FB4;
+}
+html,body{height:100%}
+body{
+  font-family:"Outfit","Geist Variable","Segoe UI",sans-serif;
+  background:var(--a-bg); color:var(--a-text);
+  -webkit-font-smoothing:antialiased; transition:background .25s ease,color .25s ease;
+  padding:0 0 60px;
+}
+body.dark{background:var(--b-bg);color:var(--b-text)}
+body.dark .mono{color:var(--b-accent)}
+.mono{font-family:"JetBrains Mono",monospace;color:var(--a-accent-ink);font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ============================== HEADER ============================== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(8px);
+  background:color-mix(in srgb,var(--a-bg) 82%,transparent);
+  border-bottom:1px solid var(--a-border);
+  transition:background .25s ease;
+}
+body.dark .topbar{background:color-mix(in srgb,var(--b-bg) 82%,transparent)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:var(--a-accent);display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem}
+body.dark .brand .logo{background:var(--b-accent);color:var(--b-on-accent)}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--a-muted)}
+body.dark .toggle{color:var(--b-muted)}
+.switch{width:52px;height:28px;border-radius:999px;background:var(--a-surface2);border:1px solid var(--a-border);position:relative;cursor:pointer;transition:background .2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--a-accent);transition:transform .2s}
+body.dark .switch{background:var(--b-surface2);border-color:var(--b-border)}
+body.dark .switch::after{transform:translateX(24px);background:var(--b-accent)}
+
+/* ============================== SECTIONS ============================== */
+section{padding:56px 0 8px}
+h2.kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--a-muted);font-weight:600;margin-bottom:10px}
+body.dark h2.kicker{color:var(--b-muted)}
+h3.title{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+h4.sub{font-size:1.05rem;font-weight:600;color:var(--a-muted);margin-bottom:24px}
+body.dark h4.sub{color:var(--b-muted)}
+
+/* ============================== PANEL INTRO / TOGGLE LABEL ============================== */
+.intro p{max-width:640px;color:var(--a-muted);line-height:1.6}
+body.dark .intro p{color:var(--b-muted)}
+
+/* ============================== MOCKUPS ============================== */
+.mockgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+@media(max-width:880px){.mockgrid{grid-template-columns:1fr}}
+
+/* --- device A (PWA) --- */
+.phone{
+  width:100%;max-width:360px;margin:0 auto;border-radius:32px;
+  border:8px solid #1c2530;background:var(--a-bg);
+  box-shadow:0 30px 60px -20px rgba(16,24,40,.25);
+  overflow:hidden;position:relative;aspect-ratio:9/17.5;display:flex;flex-direction:column;
+}
+.phone::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:110px;height:20px;background:#1c2530;border-radius:0 0 12px 12px;z-index:5}
+.pwa-header{display:flex;align-items:center;justify-content:space-between;padding:26px 16px 10px;background:var(--a-bg)}
+.pwa-header .app{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+.pwa-header .app .lg{width:22px;height:22px;border-radius:7px;background:var(--a-accent);color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.live{display:flex;align-items:center;gap:6px;font-size:.68rem;font-weight:600;color:var(--a-accent-ink);background:color-mix(in srgb,var(--a-accent) 12%,transparent);padding:4px 9px;border-radius:999px}
+.live .pulse{width:7px;height:7px;border-radius:50%;background:var(--a-ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}50%{box-shadow:0 0 0 5px rgba(22,163,74,0)}}
+.legend{display:flex;gap:8px;padding:4px 16px 10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--a-surface);border:1px solid var(--a-border);color:var(--a-muted)}
+.chip i{width:7px;height:7px;border-radius:50%}
+.chip .num{font-family:"JetBrains Mono",monospace}
+.pwa-map{flex:1;position:relative;background:
+  radial-gradient(circle at 30% 25%, #e4eaf2 0 18%, transparent 19%),
+  radial-gradient(circle at 72% 62%, #e8edf4 0 14%, transparent 15%),
+  linear-gradient(160deg,#eef2f7,#e6ecf2);overflow:hidden}
+/* rues simulées */
+.road{position:absolute;background:#d7dfe9;transform-origin:left top}
+.pwa-map .bus{position:absolute;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.pwa-map .bus .dot{width:15px;height:15px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(16,24,40,.35);margin:0 auto}
+.pwa-map .bus .id{font-family:"JetBrains Mono",monospace;font-size:.55rem;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(16,24,40,.6)}
+.pwa-map .bus.active .dot{box-shadow:0 0 0 4px rgba(0,166,147,.28)}
+.pwa-map .poi{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#c8d2dd;border:2px solid #fff}
+/* fiche info bas */
+.pwa-card{background:var(--a-surface);border-top:1px solid var(--a-border);padding:14px 16px 18px;display:flex;align-items:center;gap:14px}
+.pwa-card .route{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--line2) 14%,transparent);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.85rem;color:#1a4f9e}
+.pwa-card .meta{flex:1;min-width:0}
+.pwa-card .meta .id{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.85rem}
+.pwa-card .meta .line{font-size:.68rem;color:var(--a-muted)}
+.pwa-card .stat{text-align:right}
+.pwa-card .stat .v{font-size:1.1rem;font-weight:700}
+.pwa-card .stat .k{font-size:.62rem;color:var(--a-muted);text-transform:uppercase;letter-spacing:.06em}
+.pwa-card .updated{display:block;font-size:.6rem;color:var(--a-muted);margin-top:2px}
+.pwa-foot{display:flex;justify-content:center;padding:8px;gap:6px;background:var(--a-bg)}
+.pwa-foot .con{display:flex;align-items:center;gap:6px;font-size:.6rem;color:var(--a-muted)}
+.pwa-foot .con .d{width:6px;height:6px;border-radius:50%;background:var(--a-ok)}
+
+/* --- device B (dashboard) --- */
+.dash{
+  background:var(--b-bg);border:1px solid var(--b-border);border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 60px -25px rgba(0,0,0,.6);
+}
+.dash-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--b-border);background:var(--b-surface)}
+.dash-head .t{font-weight:600;font-size:.9rem}
+.dash-head .chips{display:flex;gap:8px}
+.kpirow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px}
+.kpi{background:var(--b-surface);border:1px solid var(--b-border);border-radius:10px;padding:10px 12px}
+.kpi .n{font-size:1.45rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.66rem;color:var(--b-muted);margin-top:5px;text-transform:uppercase;letter-spacing:.05em}
+.kpi.ok .n{color:var(--b-ok)} .kpi.warn .n{color:var(--b-warn)} .kpi.err .n{color:var(--b-err)}
+.dash-body{display:grid;grid-template-columns:1fr 200px;min-height:360px}
+.dash-map{position:relative;background:
+  radial-gradient(circle at 30% 25%, #1d2733 0 16%, transparent 17%),
+  radial-gradient(circle at 70% 60%, #1a2330 0 12%, transparent 13%),
+  linear-gradient(160deg,#141a22,#10151c)}
+.dash-map .road{background:#232e3b}
+.dash-map .bus .dot{border-color:#10151c}
+.dash-map .bus .id{text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.dash-map .sel{position:absolute;left:10px;bottom:10px;background:var(--b-surface);border:1px solid var(--b-border);border-radius:10px;padding:8px 12px;font-size:.66rem}
+.dash-map .sel .id{font-family:"JetBrains Mono",monospace;color:var(--b-accent)}
+.dash-map .sel .up{color:var(--b-muted);font-size:.6rem}
+.rail{border-left:1px solid var(--b-border);background:var(--b-surface);padding:10px;display:flex;flex-direction:column;gap:8px}
+.rail .f{display:flex;flex-direction:column;gap:6px;margin-bottom:2px}
+.rail select{background:var(--b-bg);border:1px solid var(--b-border);color:var(--b-text);font-size:.62rem;border-radius:6px;padding:5px 7px;font-family:"Outfit",sans-serif}
+.rv{background:var(--b-bg);border-radius:8px;border-left:3px solid var(--b-ok);padding:7px 9px}
+.rv.warn{border-left-color:var(--b-warn)} .rv.err{border-left-color:var(--b-err)}
+.rv .id{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.68rem}
+.rv .lg{font-size:.58rem;color:var(--b-muted)}
+.rv .meta{display:flex;justify-content:space-between;font-size:.58rem;color:var(--b-muted);margin-top:3px}
+.rv.warn .meta .st{color:var(--b-warn);font-weight:600}
+.rv.err .meta .st{color:var(--b-err);font-weight:600}
+.rv.ok .meta .st{color:var(--b-ok);font-weight:600}
+
+/* ============================== TYPE ============================== */
+.typegrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:880px){.typegrid{grid-template-columns:1fr}}
+.spec{border:1px solid var(--a-border);border-radius:14px;padding:20px;background:var(--a-surface)}
+body.dark .spec{background:var(--b-surface);border-color:var(--b-border)}
+.spec h5{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--a-muted);margin-bottom:16px;font-weight:600}
+body.dark .spec h5{color:var(--b-muted)}
+.spec .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--a-border)}
+body.dark .spec .row{border-color:var(--b-border)}
+.spec .row:last-child{border-bottom:0}
+.spec .meta{font-size:.68rem;color:var(--a-muted)}
+body.dark .spec .meta{color:var(--b-muted)}
+.spec .sample{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ============================== COLORS ============================== */
+.palettes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:880px){.palettes{grid-template-columns:1fr}}
+.pal{border:1px solid var(--a-border);border-radius:14px;overflow:hidden;background:var(--a-surface)}
+body.dark .pal{background:var(--b-surface);border-color:var(--b-border)}
+.pal h5{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--a-muted);padding:14px 16px;font-weight:600}
+body.dark .pal h5{color:var(--b-muted)}
+.sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 16px}
+.sw{aspect-ratio:1.6;border-radius:9px;display:flex;flex-direction:column;justify-content:flex-end;padding:7px;font-size:.6rem;color:rgba(255,255,255,.95);position:relative;overflow:hidden}
+.sw .n{font-weight:600}
+.sw .h{font-family:"JetBrains Mono",monospace;opacity:.85;font-size:.56rem}
+.sw.dark-text{color:#0e1116}
+.sem{display:flex;gap:8px;padding:0 16px 16px}
+.sem .sw{flex:1;aspect-ratio:2}
+
+/* ============================== COMPONENTS ============================== */
+.comps{border:1px solid var(--a-border);border-radius:14px;background:var(--a-surface);padding:20px}
+body.dark .comps{background:var(--b-surface);border-color:var(--b-border)}
+.comps h5{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--a-muted);margin-bottom:16px;font-weight:600}
+body.dark .comps h5{color:var(--b-muted)}
+.row-flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:.8rem;border-radius:10px;padding:10px 16px}
+.btn.primary{background:var(--a-accent);color:var(--a-on-accent)}
+.btn.secondary{background:var(--a-surface);color:var(--a-accent-ink);border:1px solid var(--a-accent)}
+.btn.ghost{background:transparent;color:var(--a-muted);border:1px solid var(--a-border)}
+body.dark .btn.primary{background:var(--b-accent);color:var(--b-on-accent)}
+body.dark .btn.secondary{background:var(--b-surface);color:var(--b-accent);border-color:var(--b-accent)}
+body.dark .btn.ghost{color:var(--b-muted);border-color:var(--b-border)}
+.badge{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.7rem;padding:4px 9px;border-radius:6px}
+.badge.l1{background:rgba(11,122,59,.13);color:#0b7a3b}
+.badge.l2{background:rgba(26,95,180,.13);color:#1a5fb4}
+body.dark .badge.l1{color:#4ade80;background:rgba(34,197,94,.14)}
+body.dark .badge.l2{color:#60a5fa;background:rgba(56,189,248,.13)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;padding:5px 11px;border-radius:999px}
+.status .d{width:8px;height:8px;border-radius:50%}
+.status.ok{background:rgba(22,163,74,.12);color:#15803d}
+.status.warn{background:rgba(245,158,11,.14);color:#b45309}
+.status.err{background:rgba(220,38,38,.12);color:#b91c1c}
+body.dark .status.ok{background:rgba(34,197,94,.14);color:#4ade80}
+body.dark .status.warn{background:rgba(245,158,11,.16);color:#fbbf24}
+body.dark .status.err{background:rgba(239,68,68,.14);color:#f87171}
+.alert{border-radius:10px;padding:12px 14px;font-size:.78rem;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.alert.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:var(--a-text)}
+.alert.err{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);color:var(--a-text)}
+body.dark .alert.warn{color:var(--b-text)}
+body.dark .alert.err{color:var(--b-text)}
+.alert b{display:block;font-size:.8rem}
+.fresh{font-size:.72rem;color:var(--a-muted);display:inline-flex;align-items:center;gap:6px}
+body.dark .fresh{color:var(--b-muted)}
+.fresh .clock{font-family:"JetBrains Mono",monospace}
+
+/* ============================== FOOTER ============================== */
+.footer{margin-top:64px;border-top:1px solid var(--a-border);padding:22px 0;color:var(--a-muted);font-size:.78rem;line-height:1.6}
+body.dark .footer{border-color:var(--b-border);color:var(--b-muted)}
+.thresh{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">SB</span> SuiviBus — système de design</div>
+    <div class="toggle">
+      <span>Identité usager (jour)</span>
+      <button class="switch" id="themeToggle" aria-label="Basculer l'identité"></button>
+      <span>Identité opérateur (nuit)</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= INTRO ================= -->
+  <section class="intro">
+    <h2 class="kicker">Prototype académique · suivi temps réel de 5 bus</h2>
+    <h3 class="title">Une promesse : <span class="mono">propre</span> &amp; <span class="mono">moderne</span>.</h3>
+    <p>Deux identités, une même cartographie. L'identité <strong>usager</strong> (PWA, lumière du jour) lit le système depuis la rue&nbsp;: claire, lisible au soleil, épurée. L'identité <strong>opérateur</strong> (dashboard, nuit) surveille la flotte depuis le poste&nbsp;: sombre, dense, orientée exceptions. Elles partagent les couleurs de ligne, les seuils d'état et les feux sémantiques&nbsp;— le teal de l'app publique et le cyan de la salle de contrôle sont la même intention à deux moments de la journée.</p>
+    <p style="margin-top:12px"><button class="btn secondary" onclick="document.getElementById('themeToggle').click()">Basculer vers l'identité opérateur ↗</button></p>
+  </section>
+
+  <!-- ================= MOCKUPS ================= -->
+  <section>
+    <h2 class="kicker">Écrans réalistes</h2>
+    <h4 class="sub">La PWA « jour » et le dashboard « nuit », rendus avec la vraie typo.</h4>
+    <div class="mockgrid">
+      <!-- PWA -->
+      <div class="phone">
+        <div class="pwa-header">
+          <div class="app"><span class="lg">SB</span> SuiviBus</div>
+          <div class="live"><span class="pulse"></span> EN DIRECT</div>
+        </div>
+        <div class="legend">
+          <span class="chip"><i style="background:var(--line1)"></i> <span class="num">L1</span> Centre-Ville</span>
+          <span class="chip"><i style="background:var(--line2)"></i> <span class="num">L2</span> Aéroport</span>
+          <span class="chip"><i style="background:#c8d2dd"></i> véhicule inactif</span>
+        </div>
+        <div class="pwa-map">
+          <div class="road" style="width:130%;height:7px;top:58%;left:-15%;transform:rotate(18deg)"></div>
+          <div class="road" style="width:130%;height:6px;top:30%;left:-15%;transform:rotate(-14deg)"></div>
+          <div class="road" style="width:6px;height:120%;left:38%;top:-10%"></div>
+          <div class="road" style="width:5px;height:120%;left:72%;top:-10%"></div>
+          <div class="poi" style="left:20%;top:34%"></div><div class="poi" style="left:44%;top:20%"></div>
+          <div class="poi" style="left:62%;top:48%"></div><div class="poi" style="left:30%;top:70%"></div>
+          <div class="poi" style="left:80%;top:76%"></div>
+          <div class="bus" style="left:28%;top:38%"><div class="dot" style="background:var(--line1)"></div><div class="id">V1</div></div>
+          <div class="bus" style="left:47%;top:55%"><div class="dot" style="background:var(--line1)"></div><div class="id">V2</div></div>
+          <div class="bus active" style="left:66%;top:44%"><div class="dot" style="background:var(--line2)"></div><div class="id">V3</div></div>
+          <div class="bus" style="left:79%;top:62%"><div class="dot" style="background:var(--line2)"></div><div class="id">V4</div></div>
+          <div class="bus" style="left:55%;top:74%"><div class="dot" style="background:#c8d2dd"></div><div class="id">V5</div></div>
+        </div>
+        <div class="pwa-card">
+          <div class="route">L2</div>
+          <div class="meta">
+            <div class="id">V3</div>
+            <div class="line">Ligne 2 — Aéroport</div>
+            <span class="updated">mis à jour il y a <span class="mono num">12 s</span></span>
+          </div>
+          <div class="stat">
+            <div class="v num">38,2 <span style="font-size:.6rem;font-weight:500;color:var(--a-muted)">km/h</span></div>
+            <div class="k">état</div>
+            <span class="status ok" style="margin-top:4px"><span class="d"></span> conforme</span>
+          </div>
+        </div>
+        <div class="pwa-foot">
+          <span class="con"><span class="d"></span> serveur connecté</span>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="dash">
+        <div class="dash-head">
+          <div class="t">Suivi des véhicules — <span style="font-family:'JetBrains Mono',monospace;color:var(--b-accent);font-size:.8rem">opérateur</span></div>
+          <div class="chips">
+            <span class="status ok"><span class="d"></span> broker UP</span>
+            <span class="status ok"><span class="d"></span> socket</span>
+          </div>
+        </div>
+        <div class="kpirow">
+          <div class="kpi"><div class="n num">5</div><div class="l">Véhicules</div></div>
+          <div class="kpi ok"><div class="n num">4</div><div class="l">En service</div></div>
+          <div class="kpi warn"><div class="n num">1</div><div class="l">Retards</div></div>
+          <div class="kpi err"><div class="n num">0</div><div class="l">Coupures</div></div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-map">
+            <div class="road" style="width:130%;height:6px;top:55%;left:-15%;transform:rotate(16deg)"></div>
+            <div class="road" style="width:130%;height:5px;top:28%;left:-15%;transform:rotate(-12deg)"></div>
+            <div class="road" style="width:5px;height:120%;left:36%;top:-10%"></div>
+            <div class="road" style="width:5px;height:120%;left:70%;top:-10%"></div>
+            <div class="poi" style="left:22%;top:36%;background:#2a3340"></div>
+            <div class="poi" style="left:42%;top:20%"></div><div class="poi" style="left:60%;top:46%"></div><div class="poi" style="left:32%;top:68%"></div><div class="poi" style="left:78%;top:74%"></div>
+            <div class="bus" style="left:30%;top:40%"><div class="dot" style="background:var(--b-ok)"></div><div class="id">V1</div></div>
+            <div class="bus" style="left:48%;top:57%"><div class="dot" style="background:var(--b-ok)"></div><div class="id">V2</div></div>
+            <div class="bus" style="left:64%;top:45%"><div class="dot" style="background:var(--b-warn)"></div><div class="id">V3</div></div>
+            <div class="bus" style="left:80%;top:63%"><div class="dot" style="background:var(--b-ok)"></div><div class="id">V4</div></div>
+            <div class="bus" style="left:55%;top:73%"><div class="dot" style="background:var(--b-err)"></div><div class="id">V5</div></div>
+            <div class="sel">
+              <span class="id">V5</span> · coupure &gt; 3 min<br>
+              <span class="up">dernière position il y a 4 min 12 s</span>
+            </div>
+          </div>
+          <div class="rail">
+            <div class="f">
+              <select><option>Toutes les lignes</option><option>L1 Centre-Ville</option><option>L2 Aéroport</option></select>
+              <select><option>Tous les états</option><option>🟢 Normal</option><option>🟠 Retard</option><option>🔴 Coupure</option></select>
+            </div>
+            <div class="rv ok"><div class="id">V1</div><div class="lg">L1 · 34,1 km/h</div><div class="meta"><span>màj 5 s</span><span class="st">normal</span></div></div>
+            <div class="rv ok"><div class="id">V2</div><div class="lg">L1 · 28,7 km/h</div><div class="meta"><span>màj 8 s</span><span class="st">normal</span></div></div>
+            <div class="rv warn"><div class="id">V3</div><div class="lg">L2 · 12,0 km/h</div><div class="meta"><span>màj 1 min 40 s</span><span class="st">retard</span></div></div>
+            <div class="rv ok"><div class="id">V4</div><div class="lg">L2 · 41,9 km/h</div><div class="meta"><span>màj 3 s</span><span class="st">normal</span></div></div>
+            <div class="rv err"><div class="id">V5</div><div class="lg">L2 · —</div><div class="meta"><span>màj 4 min 12 s</span><span class="st">coupure</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TYPE ================= -->
+  <section>
+    <h2 class="kicker">Typographie</h2>
+    <h4 class="sub">Des chiffres qui ne « tremblent » pas : tabular-nums partout, mono pour l'instrument.</h4>
+    <div class="typegrid">
+      <div class="spec">
+        <h5>Identité usager · Outfit + JetBrains Mono</h5>
+        <div class="row"><div class="sample">Outfit 700 — Votre bus approche</div><div class="meta">Display / titres · 700</div></div>
+        <div class="row"><span class="sample" style="font-size:1.05rem;font-weight:500">Outfit 500 — Carte temps réel des lignes urbaines, mises à jour en continu.</span><span class="meta">Corps / UI · 400-500</span></div>
+        <div class="row"><span class="sample" style="font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:600">V3 · 38,2 km/h · 12 s</span><span class="meta">JetBrains Mono · IDs + horodatages</span></div>
+      </div>
+      <div class="spec">
+        <h5>Identité opérateur · Geist + JetBrains Mono</h5>
+        <div class="row"><div class="sample">Geist 700 — État de la flotte</div><div class="meta">Titres / KPIs · 700</div></div>
+        <div class="row"><span class="sample" style="font-size:1.02rem;font-weight:400">Geist 400 — 5 véhicules, 1 retard, 0 coupure. Vue temps réel.</span><span class="meta">Corps / UI · 400-500</span></div>
+        <div class="row"><span class="sample" style="font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:600">V5 · — · 4 min 12 s</span><span class="meta">JetBrains Mono · IDs + retards</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COLORS ================= -->
+  <section>
+    <h2 class="kicker">Palettes</h2>
+    <h4 class="sub">Le teal public et le cyan de contrôle : la même intention, deux moments de la journée.</h4>
+    <div class="palettes">
+      <div class="pal">
+        <h5>Identité usager — « jour »</h5>
+        <div class="sw-grid">
+          <div class="sw" style="background:#00A693"><span class="n">Émeraude</span><span class="h">#00A693</span></div>
+          <div class="sw dark-text" style="background:#F6F8FB;border:1px solid #E4E7EC"><span class="n">Fond</span><span class="h">#F6F8FB</span></div>
+          <div class="sw" style="background:#FFFFFF;border:1px solid #E4E7EC"><span class="n dark-text">Surface</span><span class="h dark-text">#FFFFFF</span></div>
+          <div class="sw dark-text" style="background:#E4E7EC"><span class="n">Bordure</span><span class="h">#E4E7EC</span></div>
+          <div class="sw" style="background:#101828"><span class="n">Texte</span><span class="h">#101828</span></div>
+          <div class="sw dark-text" style="background:#667085"><span class="n">Atténué</span><span class="h">#667085</span></div>
+        </div>
+        <div class="sem">
+          <div class="sw" style="background:#16A34A"><span class="n">Conforme</span><span class="h">#16A34A</span></div>
+          <div class="sw dark-text" style="background:#F59E0B"><span class="n">Retard</span><span class="h">#F59E0B</span></div>
+          <div class="sw" style="background:#DC2626"><span class="n">Coupure</span><span class="h">#DC2626</span></div>
+        </div>
+      </div>
+      <div class="pal">
+        <h5>Identité opérateur — « nuit »</h5>
+        <div class="sw-grid">
+          <div class="sw" style="background:#38BDF8"><span class="n dark-text">Cyan</span><span class="h dark-text">#38BDF8</span></div>
+          <div class="sw" style="background:#0E1116"><span class="n">Fond</span><span class="h">#0E1116</span></div>
+          <div class="sw" style="background:#151A22"><span class="n">Surface</span><span class="h">#151A22</span></div>
+          <div class="sw" style="background:#1B212B"><span class="n">Surface 2</span><span class="h">#1B212B</span></div>
+          <div class="sw" style="background:#E6EAF0"><span class="n dark-text">Texte</span><span class="h dark-text">#E6EAF0</span></div>
+          <div class="sw" style="background:#232B37"><span class="n">Bordure</span><span class="h">#232B37</span></div>
+        </div>
+        <div class="sem">
+          <div class="sw" style="background:#22C55E"><span class="n dark-text">Conforme</span><span class="h dark-text">#22C55E</span></div>
+          <div class="sw dark-text" style="background:#F59E0B"><span class="n">Retard</span><span class="h">#F59E0B</span></div>
+          <div class="sw" style="background:#EF4444"><span class="n">Coupure</span><span class="h">#EF4444</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPONENTS ================= -->
+  <section>
+    <h2 class="kicker">Composants</h2>
+    <h4 class="sub">Codes d'état, badges de ligne, fraîcheur des données — partagés par les deux identités.</h4>
+    <div class="comps">
+      <div class="row-flex" style="margin-bottom:22px">
+        <button class="btn primary">Voir la carte</button>
+        <button class="btn secondary">Actualiser</button>
+        <button class="btn ghost">Filtres</button>
+        <span class="badge l1">V1</span>
+        <span class="badge l2">V3</span>
+      </div>
+      <div class="row-flex" style="margin-bottom:22px">
+        <span class="status ok"><span class="d"></span> conforme</span>
+        <span class="status warn"><span class="d"></span> retard modéré</span>
+        <span class="status err"><span class="d"></span> coupure</span>
+        <span class="fresh"><span class="clock">●</span> mis à jour il y a <span class="mono num">12 s</span></span>
+      </div>
+      <div class="alert warn" style="margin-bottom:10px">
+        <span>🟠</span>
+        <div><b>V3 — retard modéré</b>Dernière position reçue il y a 1 min 40 s (seuil 45 s / 180 s).</div>
+      </div>
+      <div class="alert err">
+        <span>🔴</span>
+        <div><b>V5 — coupure de transmission</b>Dernière position reçue il y a 4 min 12 s. Store-and-forward attendu à la reconnexion.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <b>Lien entre les identités :</b> couleurs de ligne (L1 <span class="mono">#0B7A3B</span>, L2 <span class="mono">#1A5FB4</span>), seuils d'état (45 s retard modéré, 180 s coupure), feux sémantiques vert/ambre/rouge, fraîcheur « mis à jour il y a X s » sur chaque véhicule.<br>
+    <div class="thresh">
+      <span class="status ok"><span class="d"></span> &lt; 45 s</span>
+      <span class="status warn"><span class="d"></span> 45 s – 180 s</span>
+      <span class="status err"><span class="d"></span> &gt; 180 s</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const toggle = document.getElementById('themeToggle');
+toggle.addEventListener('click', () => document.body.classList.toggle('dark'));
+</script>
+</body>
+</html>

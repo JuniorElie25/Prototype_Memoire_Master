@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+
+# Environnement / secrets
+.env
+*.env.local
+
+# Données locales machine
+.health/
+
+# Journaux
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

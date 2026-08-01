@@ -1,0 +1,12 @@
+{
+  "name": "SuiviBus — transports en temps réel",
+  "short_name": "SuiviBus",
+  "description": "Suivi en temps réel des bus urbains",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F8FB",
+  "theme_color": "#00A693"
+}
