@@ -1,5 +1,6 @@
 export function validatePosition(msg) {
   const errors = [];
+  const MAX_FUTURE_SKEW_MS = 60_000;
 
   if (!msg || typeof msg !== 'object' || Array.isArray(msg)) {
     return { ok: false, errors: ['Message non objet'] };
@@ -28,6 +29,10 @@ export function validatePosition(msg) {
   const ts = new Date(msg.timestamp);
   if (isNaN(ts.getTime())) {
     errors.push('timestamp invalide');
+  }
+
+  if (ts.getTime() - Date.now() > MAX_FUTURE_SKEW_MS) {
+    errors.push('timestamp dans le futur (horloge incohérente)');
   }
 
   if (msg.speed !== undefined && (typeof msg.speed !== 'number' || msg.speed < 0)) {

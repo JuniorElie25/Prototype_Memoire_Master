@@ -954,6 +954,8 @@ systématiques avant toute persistance :
 ```js
 export function validatePosition(msg) {
   const errors = [];
+  const MAX_FUTURE_SKEW_MS = 60_000;
+
   if (!msg || typeof msg !== 'object' || Array.isArray(msg))
     return { ok: false, errors: ['Message non objet'] };
   if (typeof msg.vehicleId !== 'string' || !msg.vehicleId.trim())
@@ -964,6 +966,8 @@ export function validatePosition(msg) {
     errors.push('longitude invalide');
   const ts = new Date(msg.timestamp);
   if (isNaN(ts.getTime())) errors.push('timestamp invalide');
+  if (ts.getTime() - Date.now() > MAX_FUTURE_SKEW_MS)
+    errors.push('timestamp dans le futur (horloge incohérente)');
   if (msg.speed !== undefined && (typeof msg.speed !== 'number' || msg.speed < 0))
     errors.push('speed invalide');
   if (Number(msg.latitude) === 0 && Number(msg.longitude) === 0)
@@ -973,11 +977,16 @@ export function validatePosition(msg) {
 }
 ```
 
+> **Contrôle de continuité (II.3.3)** : en complément de la validation, le
+> subscriber rejette tout message dont le timestamp est **antérieur à la
+> dernière position connue** du véhicule (`stats.reordered`). Le flush
+> store-and-forward reste chronologique (monotone) : il n'est pas affecté.
+
 > **Écart avec la cible du mémoire** : la validation cible impose en plus une
 > tolérance d'horodatage (± 5 min) et une borne géographique (zone d'Abidjan
-> élargie 4.5–6.5 / −5.5…−3.0). Le prototype n'applique pas ces contraintes :
-> la zone de service est définie par les waypoints de `config/vehicles.json`
-> et le rejet se limite à `(0,0)` (GPS non fixé).
+> élargie 4.5–6.5 / −5.5…−3.0). Le prototype n'applique que la tolérance
+> « futur » (60 s) ; la zone de service est définie par les waypoints de
+> `config/vehicles.json` et le rejet des coordonnées `(0,0)` (GPS non fixé).
 
 > **Écarts avec la cible du mémoire** : souscription au seul topic
 > `transport/+/position` (pas de `transport/+/status`), client non
@@ -2744,6 +2753,7 @@ fleet-tracker/
 | `utils/logger.js` + `logs/` | **absent** — journalisation `console.log` |
 | `pwa/` | `pwa-usager/` (à plat, sans `css/`/`js/`/`images/`) |
 | `dashboard/` | `dashboard-operateur/` (composants réels § 9) |
+| — | `terminal-chauffeur/` (**extension** — terminal embarqué web, voir § 13) |
 | `android/app/src/main/java/com/fleettracker/` | `android/` = référence (README) |
 | `scripts/` (6 scripts) | `scripts/install.sh` uniquement — le reste est dans `backend/tools/` |
 | `tests/test-scenarios.md` + `results/` | `tests/README.md` (protocoles S1-S6) |
@@ -2934,12 +2944,112 @@ passe par Redis, jamais par MongoDB.
 
 ---
 
-## 18. LIMITES CONNUES ET PERSPECTIVES
+## 18. TERMINAL EMBARQUÉ CHAUFFEUR (EXTENSION WEB)
+
+> **Extension** : le mémoire décrit le terminal embarqué comme une application
+> Android sans interface (collecte GPS + buffer SQLite + publication MQTT).
+> Ce prototype ajoute une déclinaison web (`terminal-chauffeur/`, port 8001)
+> qui réunit dans le navigateur l'émetteur GPS **et** une interface
+> conducteur (carte, arrêts, messages opérateur).
+
+### 18.1. Rôle et flux
+
+Le terminal remplit les deux rôles de la couche embarquée :
+
+1. **Émetteur** : position simulée (parcours aller-retour des waypoints de la
+   ligne, bruit GPS) ou GPS réel (`navigator.geolocation`), émise par défaut
+   toutes les **30 s** (conforme II.3.1 ; 2/5/10 s disponibles pour la démo)
+   par Socket.IO (`terminal:position`). Le backend valide puis
+   **relaie sur MQTT** `transport/{vehicleId}/position` (QoS 1) : le message
+   rejoint le pipeline standard (dédoublonnage, MongoDB, Redis,
+   `position:update`). Le relais est assuré par `backend/mqtt/publisher.js`
+   (client `prototype-backend-pub`).
+2. **Affichage conducteur** : carte Leaflet (tracé de la ligne, arrêts,
+   prochain arrêt, vitesse), état de connexion et taille du buffer.
+
+**Store-and-forward** : si le socket est déconnecté (ou « coupure » simulée),
+les positions sont accumulées dans un buffer (localStorage, cap 1 000,
+purge > 6 h) puis rejouées à la reconnexion en **conservant leur timestamp
+d'origine** — conformément au mécanisme du mémoire III.6.1 (les anciennes
+positions sont archivées en historique mais ne remplacent pas l'état temps
+réel).
+
+### 18.2. Protocole Socket.IO
+
+| Événement | Sens | Payload |
+|---|---|---|
+| `terminal:register` | terminal → serveur | `{ vehicleId }` |
+| `terminal:config` | serveur → terminal | ligne + waypoints du véhicule |
+| `terminal:position` | terminal → serveur | position (même schéma que le simulateur) |
+| `terminal:ack` | serveur → terminal | `{ ok, errors? }` |
+| `driver:message` | serveur → terminal | `{ vehicleId, text, operator, ts }` |
+
+Le terminal rejoint la salle `vehicle:{id}` ; le serveur émet les messages
+opérateur sur cette salle.
+
+### 18.3. Messagerie opérateur → chauffeur
+
+- **Dashboard** : input « Message au chauffeur… » par véhicule
+  (`VehiclePanel.vue`) → `POST /api/vehicles/:id/message` (`{ text, operator }`).
+- **Backend** (`api/routes.js`) : validation (1-200 caractères), stockage
+  Redis `vehicle:message:{id}` (TTL 1 h, délivrance à la reconnexion),
+  émission Socket.IO `driver:message` sur la salle, publication MQTT
+  `command/{vehicleId}/announcement` (futur app Android).
+- **Terminal** : bannière avec bouton d'acquittement.
+
+### 18.4. Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `terminal-chauffeur/index.html` | écran plein écran tablette |
+| `terminal-chauffeur/style.css` | thème sombre, responsive mobile/tablette |
+| `terminal-chauffeur/app.js` | émetteur + affichage + buffer + messagerie |
+| `terminal-chauffeur/service-worker.js`, `manifest.webmanifest`, `icon.svg` | installable, cache statique |
+| `backend/mqtt/publisher.js` | client MQTT émetteur du backend |
+| `backend/socket/events.js` | `terminal:register/position`, `driver:message` |
+| `backend/api/routes.js` | `POST /api/vehicles/:id/message` |
+| `dashboard-operateur/src/VehiclePanel.vue` | envoi de message au chauffeur |
+
+### 18.5. Lancement
+
+```bash
+cd terminal-chauffeur && python3 -m http.server 8001
+# puis ouvrir http://HOST:8001/?vehicleId=V1
+```
+
+> **Note** : ne pas simuler deux fois le même véhicule (terminal + simulateur
+> publient sur le même topic) — lancer le terminal sur un véhicule non simulé
+> ou arrêter le simulateur.
+
+---
+
+## 19. LIMITES CONNUES ET PERSPECTIVES
 
 - `allow_anonymous true` : à restreindre en production (`password_file`).
 - Pas d'authentification sur l'API REST ni Socket.IO.
-- Dédoublonnage strict par timestamp : les messages hors ordre plus anciens
-  sont archivés en historique mais ne remplacent pas l'état temps réel.
+- Dédoublonnage strict par timestamp + **contrôle de continuité des
+  horodatages** (voir § 5, module de validation) : un message antérieur à la
+  dernière position connue est rejeté (`stats.reordered`). Le flush
+  store-and-forward reste chronologique (monotone), il n'est donc pas affecté.
 - Le front-end marque un véhicule inactif après 2 min sans position reçue
   (seuil `STALE_MS`).
+
+### 19.1. Écarts entre le chapitre II (besoins) et l'implémentation réelle
+
+| Besoin (ch. II) | Statut | Détail |
+|---|---|---|
+| Estimer le temps d'attente à l'arrêt (usagers) | **Perspective** | pas d'arrêts nommés ni calcul d'ETA ; seuls des waypoints et la vitesse |
+| Détection des pannes | **Perspective** | aucun état « panne » modélisé |
+| Détection des déviations d'itinéraire | **Perspective** | aucune comparaison position ↔ waypoints |
+| Information proactive des usagers | **Perspective** | la messagerie couvre opérateur → chauffeur (terminal), pas usagers |
+| Taux de ponctualité / fréquences / couverture (régulateur) | **Perspective** | aucun agrégat backend ; seule l'API historique par véhicule |
+
+Écarts **traités dans le prototype** : tracé des lignes dans la PWA
+(`pwa-usager/app.js`), vue historique dans le dashboard (sélection d'un
+véhicule → liste des positions archivées + tracé en pointillés sur la carte),
+messagerie opérateur → chauffeur (terminal chauffeur, § 18), **contrôle de
+continuité des horodatages** (rejet des messages antérieurs à la dernière
+position connue, `stats.reordered`), et **fréquence de collecte par défaut à
+30 s** au terminal chauffeur (alignée sur II.3.1 ; 2–10 s restent disponibles
+pour la démo).
 - Le système de design complet est décrit dans `DESIGN.md`.

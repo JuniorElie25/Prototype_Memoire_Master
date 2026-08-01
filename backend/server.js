@@ -7,6 +7,7 @@ import { createRedis } from './db/redis.js';
 import { setupSocket } from './socket/events.js';
 import { createApiRouter } from './api/routes.js';
 import { startMqttSubscriber } from './mqtt/subscriber.js';
+import { createPublisher } from './mqtt/publisher.js';
 import { vehicleConfig } from './config/index.js';
 import { statusOf } from './utils/status.js';
 
@@ -17,9 +18,9 @@ app.use(cors({ origin: (process.env.SOCKET_CORS_ORIGIN || 'true').split(',') }))
 app.use(express.json());
 
 const server = http.createServer(app);
-const io = setupSocket(server, { log });
-
 const redis = createRedis();
+const publisher = createPublisher({ log });
+const io = setupSocket(server, { log, publish: publisher.publish, redis });
 
 // Symétrique avec Redis (ioredis retente) : une panne Mongo au démarrage
 // (maintenance, redémarrage) ne bloque pas le boot, elle retente en boucle.
@@ -39,7 +40,17 @@ log('[mongo] connecté');
 
 const brokerState = { connected: false, connectedAt: null };
 
-app.use(createApiRouter({ db, redis, config: vehicleConfig, brokerState, log }));
+app.use(
+  createApiRouter({
+    db,
+    redis,
+    config: vehicleConfig,
+    brokerState,
+    log,
+    io,
+    publish: publisher.publish,
+  })
+);
 
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => log(`[http] API + Socket.IO sur :${PORT}`));

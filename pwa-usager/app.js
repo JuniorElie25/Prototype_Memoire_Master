@@ -14,6 +14,7 @@ const REFRESH_MS = 15000;
 const lines = new Map();
 const markers = new Map();
 const lastSeen = new Map();
+const lineLayers = new Map();
 
 const connDot = document.getElementById('conn-dot');
 const connText = document.getElementById('conn-text');
@@ -42,6 +43,22 @@ function buildLegend() {
     item.className = 'item';
     item.innerHTML = `<span class="swatch" style="background:${line.color}"></span>${line.name}`;
     legendEl.appendChild(item);
+  }
+}
+
+function drawLines() {
+  for (const layer of lineLayers.values()) layer.remove();
+  lineLayers.clear();
+  for (const [id, line] of lines) {
+    if (!line.waypoints?.length) continue;
+    lineLayers.set(
+      id,
+      L.polyline(line.waypoints, {
+        color: line.color,
+        weight: 3,
+        opacity: 0.55,
+      }).addTo(map)
+    );
   }
 }
 
@@ -125,6 +142,7 @@ async function init() {
       lines.set(id, line);
     }
     buildLegend();
+    drawLines();
 
     const posRes = await fetch(`${SERVER}/api/vehicles/positions`);
     const positions = await posRes.json();

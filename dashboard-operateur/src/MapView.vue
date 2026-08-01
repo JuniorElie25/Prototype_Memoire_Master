@@ -10,12 +10,14 @@ import { COLORS } from './config.js';
 const props = defineProps({
   vehicles: { type: Array, default: () => [] },
   lines: { type: Object, default: () => ({}) },
+  history: { type: Array, default: () => [] },
 });
 const emit = defineEmits(['select']);
 
 const mapEl = ref(null);
 let map = null;
 let fitted = false;
+let historyLayer = null;
 const markers = {};
 
 function markerColor(v) {
@@ -77,6 +79,25 @@ function updateMarkers() {
   }
 }
 
+function updateHistory() {
+  if (historyLayer) {
+    historyLayer.remove();
+    historyLayer = null;
+  }
+  const pts = props.history
+    .filter((h) => h.latitude !== undefined)
+    .map((h) => [h.latitude, h.longitude]);
+  if (pts.length >= 2) {
+    historyLayer = L.polyline(pts, {
+      color: '#818cf8',
+      weight: 3,
+      opacity: 0.85,
+      dashArray: '6 6',
+    }).addTo(map);
+    map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 });
+  }
+}
+
 function flyTo(id) {
   const v = props.vehicles.find((x) => x.id === id);
   if (v && v.latitude !== undefined) {
@@ -94,6 +115,7 @@ onMounted(() => {
 });
 
 watch(() => props.vehicles, updateMarkers, { deep: true });
+watch(() => props.history, updateHistory, { deep: true });
 
 defineExpose({ flyTo });
 </script>

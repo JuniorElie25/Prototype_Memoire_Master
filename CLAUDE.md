@@ -4,9 +4,10 @@ Guide de travail pour les agents IA sur ce dépôt.
 
 ## Aperçu
 
-- **Backend** (`backend/`) : Express + MQTT (`mqtt`), MongoDB (pilote natif `mongodb`), Redis (`ioredis`), Socket.IO. Port **3001**.
+- **Backend** (`backend/`) : Express + MQTT (`mqtt`), MongoDB (pilote natif `mongodb`), Redis (`ioredis`), Socket.IO. Port **3001**. Publisher MQTT (`mqtt/publisher.js`) pour le relais des positions du terminal et les messages opérateur.
 - **PWA usager** (`pwa-usager/`) : statique à plat (HTML/CSS/JS + service worker). Servi en HTTP (port **8000**).
-- **Dashboard opérateur** (`dashboard-operateur/`) : Vue 3 + Vite + Leaflet + Socket.IO. Dev port **5173**.
+- **Terminal chauffeur** (`terminal-chauffeur/`) : statique à plat (HTML/CSS/JS + Leaflet + Socket.IO). Émet sa position (simulée ou GPS réel) via Socket.IO → backend → MQTT, avec buffer store-and-forward local. Port **8001**.
+- **Dashboard opérateur** (`dashboard-operateur/`) : Vue 3 + Vite + Leaflet + Socket.IO. Dev port **5173**. Inclut l'envoi de messages aux chauffeurs et la vue historique.
 - **Android** (`android/`) : référence/spec (voir `android/README.md`).
 - **Config** (`config/`) : `mosquitto.conf`, `vehicles.json` (véhicules V1–V5, lignes L1/L2, coordonnées Abidjan, Côte d'Ivoire).
 
@@ -17,6 +18,8 @@ Guide de travail pour les agents IA sur ce dépôt.
 - Mesure de latence : `cd backend && npm run latency`.
 - Dashboard : `cd dashboard-operateur && npm run dev` (Vite, port 5173) ; build : `npm run build`.
 - PWA : `python3 -m http.server 8000` depuis `pwa-usager/`.
+- Terminal chauffeur : `python3 -m http.server 8001` depuis `terminal-chauffeur/` (ouvrir `http://HOST:8001/?vehicleId=V1`).
+- Messagerie : `POST /api/vehicles/:id/message` (`{ "text": "...", "operator": "..." }`) — relayée au terminal (Socket.IO `driver:message`) et sur MQTT `command/{id}/announcement`.
 
 ## Convention de langue
 

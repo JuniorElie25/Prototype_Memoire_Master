@@ -3,7 +3,7 @@ import { toApiPosition } from '../models/position.js';
 import { vehiclesById } from '../config/index.js';
 import { statusOf } from '../utils/status.js';
 
-export function createApiRouter({ db, redis, config, brokerState, log }) {
+export function createApiRouter({ db, redis, config, brokerState, log, io, publish }) {
   const router = Router();
   const positions = db.collection('positions');
 
@@ -87,6 +87,46 @@ export function createApiRouter({ db, redis, config, brokerState, log }) {
       .limit(limit)
       .toArray();
     res.json(docs.map(toApiPosition));
+  });
+
+  // Message opérateur → chauffeur. Stocké dans Redis (TTL 1 h) pour être
+  // délivré à la reconnexion du terminal, relayé en Socket.IO sur la salle du
+  // véhicule et publié sur MQTT command/{vehicleId}/announcement (futur app Android).
+  router.post('/api/vehicles/:id/message', async (req, res) => {
+    const vehicleId = req.params.id;
+    if (!vehiclesById[vehicleId]) {
+      return res.status(404).json({ error: 'véhicule inconnu' });
+    }
+    const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
+    if (!text || text.length > 200) {
+      return res
+        .status(400)
+        .json({ error: 'message invalide (1 à 200 caractères)' });
+    }
+    const msg = {
+      vehicleId,
+      text,
+      operator:
+        typeof req.body?.operator === 'string' && req.body.operator.trim()
+          ? req.body.operator.trim()
+          : 'Opérateur',
+      ts: new Date().toISOString(),
+    };
+    try {
+      await redis.set(`vehicle:message:${vehicleId}`, JSON.stringify(msg), 'EX', 3600);
+      io.to(`vehicle:${vehicleId}`).emit('driver:message', msg);
+      try {
+        await publish(`command/${vehicleId}/announcement`, JSON.stringify(msg), {
+          qos: 1,
+        });
+      } catch (err) {
+        log?.(`[message] MQTT (${vehicleId}) : ${err.message}`);
+      }
+      res.status(201).json(msg);
+    } catch (err) {
+      log?.(`[message] erreur (${vehicleId}) : ${err.message}`);
+      res.status(500).json({ error: 'stockage du message impossible' });
+    }
   });
 
   return router;

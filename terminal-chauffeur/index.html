@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Terminal embarqué chauffeur — suivi en temps réel" />
+  <title>Terminal chauffeur — SuiviBus</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span id="line-badge" class="line-badge">—</span>
+      <div class="brand-txt">
+        <h1 id="vehicle-title">Terminal chauffeur</h1>
+        <span id="line-name">Chargement…</span>
+      </div>
+    </div>
+    <div id="status">
+      <span id="conn-dot" class="dot"></span>
+      <span id="conn-text">Connexion…</span>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden">
+    <div class="banner-body">
+      <div class="banner-head">
+        <b>Message de l'opérateur</b>
+        <button id="banner-close" class="ghost" title="Acquitter">OK</button>
+      </div>
+      <p id="banner-text"></p>
+      <small id="banner-meta"></small>
+    </div>
+  </div>
+
+  <main>
+    <div class="map-wrap">
+      <div id="map" aria-label="Carte du véhicule"></div>
+    </div>
+
+    <aside class="info">
+      <section class="card">
+        <h2>Prochain arrêt</h2>
+        <p id="next-stop" class="stop">—</p>
+        <p id="next-detail" class="muted">—</p>
+      </section>
+
+      <section class="card grid-2">
+        <div>
+          <span class="label">Vitesse</span>
+          <span id="speed" class="big">0.0</span><span class="unit"> km/h</span>
+        </div>
+        <div>
+          <span class="label">Dernière émission</span>
+          <span id="last-emit" class="big">—</span>
+        </div>
+        <div>
+          <span class="label">Buffer (hors ligne)</span>
+          <span id="buffer" class="big">0</span>
+        </div>
+        <div>
+          <span class="label">Mode</span>
+          <span id="mode" class="big">simulé</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Réglages</h2>
+        <div class="row">
+          <label for="sel-vehicle">Véhicule</label>
+          <select id="sel-vehicle"></select>
+        </div>
+        <div class="row">
+          <label for="sel-interval">Intervalle</label>
+          <select id="sel-interval">
+            <option value="2000">2 s</option>
+            <option value="5000">5 s</option>
+            <option value="10000">10 s</option>
+            <option value="30000" selected>30 s</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="sel-mode">Source</label>
+          <select id="sel-mode">
+            <option value="sim">Simulée (ligne)</option>
+            <option value="gps">GPS réel</option>
+          </select>
+        </div>
+        <button id="btn-cut" class="btn">Simuler une coupure réseau</button>
+        <p class="muted small">En coupure, les positions sont mises en buffer puis rejouées à la reconnexion (store-and-forward).</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2>Quel véhicule pour ce terminal ?</h2>
+      <select id="sel-boot"></select>
+      <button id="btn-boot" class="btn primary">Démarrer</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

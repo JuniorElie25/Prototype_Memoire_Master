@@ -1,9 +1,9 @@
 # Prototype — Géolocalisation et suivi temps réel de 5 véhicules de transport urbain
 
 Démonstrateur académique pour contexte africain. Architecture en 4 couches :
-**embarquée** (Android), **transmission** (MQTT/Mosquitto), **traitement**
-(Node.js + MongoDB + Redis), **présentation** (PWA usager + dashboard
-opérateur Vue.js).
+**embarquée** (Android + terminal chauffeur web), **transmission**
+(MQTT/Mosquitto), **traitement** (Node.js + MongoDB + Redis), **présentation**
+(PWA usager + dashboard opérateur Vue.js).
 
 ## Objectifs
 
@@ -77,14 +77,18 @@ npm run dev
 cd pwa-usager
 python3 -m http.server 8000
 
-# 4. Simulation des 5 véhicules (remplace l'application Android)
+# 4. Terminal chauffeur — http://localhost:8001/?vehicleId=V1
+cd terminal-chauffeur
+python3 -m http.server 8001
+
+# 5. Simulation des 5 véhicules (remplace l'application Android)
 cd backend
 npm run simulate -- --vehicles 5
 ```
 
-> Sans simulation, aucun véhicule ne publie : le backend attend les messages
-> MQTT de l'app Android réelle (`transport/{vehicleId}/position`) ou du
-> simulateur.
+> Sans simulation ni terminal ouvert, aucun véhicule ne publie : le backend
+> attend les messages MQTT de l'app Android réelle (`transport/{vehicleId}/position`),
+> du simulateur ou du terminal chauffeur (relayé par Socket.IO).
 
 ## Structure du code
 
@@ -106,6 +110,8 @@ backend/                couche traitement (Node.js 20, ESM)
   socket/events.js      événements Socket.IO
   tools/                simulate.js (S1-S4), latency-check.js (S1/S2/S4), route.js
 pwa-usager/             PWA usager (vanilla JS + Leaflet + OSM)
+  index.html, style.css, app.js, service-worker.js, manifest.webmanifest
+terminal-chauffeur/     terminal embarqué chauffeur (vanilla JS + Leaflet + Socket.IO)
   index.html, style.css, app.js, service-worker.js, manifest.webmanifest
 dashboard-operateur/    dashboard opérateur (Vue 3 + Vite + Leaflet + Socket.IO)
   src/App.vue, MapView.vue, VehiclePanel.vue, services/socket.js, config.js
@@ -140,8 +146,25 @@ et diffuse `position:update` en Socket.IO.
 | `GET /api/vehicles/positions` | Dernière position de chaque véhicule |
 | `GET /api/vehicles/:id/position` | Dernière position d'un véhicule |
 | `GET /api/vehicles/:id/history?limit=50` | Historique (GeoJSON) |
+| `POST /api/vehicles/:id/message` | Message opérateur → chauffeur `{ text, operator }` |
 | `GET /api/system/status` | État broker + compteurs par véhicule |
 | `GET /api/health` | Healthcheck |
+
+## Terminal embarqué chauffeur (web)
+
+`terminal-chauffeur/` (port 8001) réunit les deux rôles de la couche embarquée
+dans le navigateur :
+
+- **Émetteur** : position simulée (parcours de la ligne) ou GPS réel,
+  envoyée au backend par Socket.IO (`terminal:position`), qui la **relaie sur
+  MQTT** `transport/{vehicleId}/position` — le pipeline de traitement reste
+  inchangé. En cas de coupure, les positions sont mises en **buffer
+  store-and-forward** (localStorage) puis rejouées à la reconnexion.
+- **Affichage conducteur** : carte Leaflet (tracé de la ligne, arrêts,
+  prochain arrêt, vitesse), état de la connexion et du buffer.
+- **Messages opérateur** : reçus en Socket.IO (`driver:message`) ; un message
+  envoyé pendant la déconnexion est conservé dans Redis et délivré à la
+  reconnexion. Publiés aussi sur MQTT `command/{vehicleId}/announcement`.
 
 ## Dashboard opérateur — code couleur
 
@@ -180,7 +203,8 @@ Protocoles détaillés dans `tests/README.md` :
 
 - `allow_anonymous true` : à restreindre en production (password_file).
 - Pas d'authentification sur l'API REST ni Socket.IO.
-- Dédoublonnage strict par timestamp : les messages hors ordre plus anciens
-  sont archivés en historique mais ne remplacent pas l'état temps réel.
+- Dédoublonnage strict par timestamp + **contrôle de continuité** : un message
+  antérieur à la dernière position connue est rejeté (`stats.reordered`) — le
+  flush store-and-forward reste chronologique et n'est pas affecté.
 - Le front-end marque un véhicule inactif après 2 min sans position reçue
   (seuil `STALE_MS`).

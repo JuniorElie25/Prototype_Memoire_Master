@@ -17,8 +17,15 @@
     </header>
 
     <main>
-      <MapView ref="mapView" :vehicles="vehicles" :lines="lines" @select="onSelect" />
-      <VehiclePanel :vehicles="vehicles" :lines="lines" @select="onSelect" />
+      <MapView ref="mapView" :vehicles="vehicles" :lines="lines" :history="history" @select="onSelect" />
+      <VehiclePanel
+        :vehicles="vehicles"
+        :lines="lines"
+        :selected="selected"
+        :history="history"
+        @select="onSelect"
+        @clear-history="clearHistory"
+      />
     </main>
   </div>
 </template>
@@ -40,6 +47,9 @@ const now = ref(Date.now());
 const brokerOn = ref(false);
 const socketConnected = ref(socket.connected);
 const counts = ref({ total: 0, online: 0, delayed: 0, cut: 0 });
+
+const selected = ref(null);
+const history = ref([]);
 
 const vehicles = computed(() => {
   const arr = [];
@@ -72,7 +82,27 @@ const vehicles = computed(() => {
 });
 
 function onSelect(id) {
+  selected.value = id;
   mapView.value?.flyTo(id);
+  loadHistory(id);
+}
+
+function clearHistory() {
+  selected.value = null;
+  history.value = [];
+}
+
+async function loadHistory(id) {
+  try {
+    const res = await fetch(`${SERVER}/api/vehicles/${id}/history?limit=80`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    // Ordre chronologique pour le tracé sur la carte.
+    history.value = data.slice().reverse();
+  } catch (err) {
+    console.error('Historique :', err);
+    history.value = [];
+  }
 }
 
 async function loadConfig() {

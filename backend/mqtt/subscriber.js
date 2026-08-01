@@ -20,6 +20,7 @@ export function startMqttSubscriber({ io, db, redis, brokerState, log }) {
     accepted: 0,
     rejected: 0,
     duplicates: 0,
+    reordered: 0,
     errors: 0,
     lastActivity: null,
   };
@@ -97,6 +98,19 @@ export function startMqttSubscriber({ io, db, redis, brokerState, log }) {
         return;
       }
 
+      // Continuité des horodatages : un message antérieur à la dernière
+      // position connue est hors ordre (rejeu non chronologique) → rejet.
+      // Le flush store-and-forward reste chronologique (monotone), il n'est
+      // donc pas affecté par ce contrôle.
+      if (lastTs && ts < lastTs) {
+        stats.reordered++;
+        log(
+          `[mqtt] message hors ordre rejeté (${vehicleId}) : ` +
+            `${new Date(ts).toISOString()} < ${new Date(lastTs).toISOString()}`
+        );
+        return;
+      }
+
       stats.accepted++;
       stats.lastActivity = new Date();
 
@@ -112,26 +126,21 @@ export function startMqttSubscriber({ io, db, redis, brokerState, log }) {
         throw err;
       }
 
-      const isNewer = !lastTs || ts > lastTs;
+      // Toute position acceptée est plus récente que la dernière connue :
+      // mise à jour du cache temps réel Redis + diffusion Socket.IO.
+      await redis.set(
+        `vehicle:last:${vehicleId}`,
+        JSON.stringify(toApiPosition(doc)),
+        'EX',
+        43200
+      );
 
-      // Mise à jour du cache uniquement si le message est plus récent.
-      // Les anciens messages du store-and-forward sont archivés dans
-      // l'historique MongoDB mais ne surchargent pas l'état temps réel.
-      if (isNewer) {
-        await redis.set(
-          `vehicle:last:${vehicleId}`,
-          JSON.stringify(toApiPosition(doc)),
-          'EX',
-          43200
-        );
-
-        const enriched = {
-          ...toApiPosition(doc),
-          line: vehiclesById[vehicleId]?.line || null,
-          latencyMs: value.sentAt ? Date.now() - Number(value.sentAt) : null,
-        };
-        io.emit('position:update', enriched);
-      }
+      const enriched = {
+        ...toApiPosition(doc),
+        line: vehiclesById[vehicleId]?.line || null,
+        latencyMs: value.sentAt ? Date.now() - Number(value.sentAt) : null,
+      };
+      io.emit('position:update', enriched);
     } catch (err) {
       // Frontière d'erreur : une panne transitoire Redis/Mongo ne doit pas
       // faire planter le processus (rejets non gérés = crash en Node ≥15).
