@@ -4,6 +4,18 @@ import { toGeoJson, toApiPosition } from '../models/position.js';
 import { vehiclesById } from '../config/index.js';
 import { mqttClientOptions } from './client-options.js';
 
+// Extrait le vehicleId d'un topic strictement de la forme
+// transport/<vehicleId>/position. Retourne null si le topic est mal formé
+// (nombre de segments différent de 3, préfixe/suffixe inattendu, segment vide).
+export function vehicleIdFromTopic(topic) {
+  if (typeof topic !== 'string') return null;
+  const parts = topic.split('/');
+  if (parts.length !== 3) return null;
+  const [prefix, id, suffix] = parts;
+  if (prefix !== 'transport' || suffix !== 'position' || !id) return null;
+  return id;
+}
+
 // Handler de message extrait pour être testable unitairement (sans broker).
 //
 // Flux (correction S3 — plus de perte au rejeu store-and-forward) :
@@ -35,6 +47,25 @@ export function createMessageHandler({
     if (!ok) {
       stats.rejected++;
       log(`[mqtt] message rejeté (${topic}) : ${errors.join(', ')}`);
+      return;
+    }
+
+    // Anti-usurpation par le contenu : l'ACL du broker borne le TOPIC sur lequel
+    // un véhicule peut publier, pas le contenu du message. Le vehicleId du
+    // message doit donc être celui du topic, sinon un véhicule authentifié
+    // pourrait enregistrer des positions au nom d'un autre.
+    const topicVehicleId = vehicleIdFromTopic(topic);
+    if (topicVehicleId === null) {
+      stats.rejected++;
+      log(`[mqtt] topic mal formé, message rejeté (${topic})`);
+      return;
+    }
+    if (value.vehicleId !== topicVehicleId) {
+      stats.rejected++;
+      log(
+        `[mqtt] vehicleId du message (${value.vehicleId}) différent de celui du topic ` +
+          `(${topicVehicleId}) : message rejeté (${topic})`
+      );
       return;
     }
 

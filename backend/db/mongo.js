@@ -12,19 +12,23 @@ export async function connectMongo() {
     const db = c.db(dbName);
 
     // Index unique { vehicleId, timestamp } : c'est lui qui assure le
-    // dédoublonnage côté subscriber (erreur 11000). Créé en premier ; si des
-    // doublons préexistants empêchent sa création, on avertit fort et on
-    // retombe sur un index simple (le dédoublonnage sera alors inopérant).
-    await db
-      .collection('positions')
-      .createIndex({ vehicleId: 1, timestamp: -1 }, { unique: true })
-      .catch(async () => {
-        console.warn(
-          new Date().toISOString(),
-          '[mongo] index unique indisponible (doublons préexistants ?) — dédoublonnage DÉSACTIVÉ, index simple créé à la place'
-        );
-        await db.collection('positions').createIndex({ vehicleId: 1, timestamp: -1 });
-      });
+    // dédoublonnage côté subscriber (erreur 11000). Il est OBLIGATOIRE : sans
+    // lui, l'écriture systématique des messages hors ordre créerait des
+    // doublons et l'hypothèse « sans duplication » ne serait plus vérifiable.
+    // Si la création échoue (doublons préexistants, droits insuffisants...),
+    // le démarrage est interrompu (erreur fatale, non rejouée par le serveur).
+    try {
+      await db
+        .collection('positions')
+        .createIndex({ vehicleId: 1, timestamp: -1 }, { unique: true });
+    } catch (err) {
+      const fatal = new Error(
+        `index unique { vehicleId, timestamp } impossible à créer : ${err.message}. ` +
+          'Supprimer les doublons existants (ou la collection de test) puis relancer.'
+      );
+      fatal.fatal = true;
+      throw fatal;
+    }
     await db.collection('positions').createIndex({ location: '2dsphere' });
 
     client = c;

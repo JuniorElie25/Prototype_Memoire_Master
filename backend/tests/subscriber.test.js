@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createMessageHandler } from '../mqtt/subscriber.js';
+import { createMessageHandler, vehicleIdFromTopic } from '../mqtt/subscriber.js';
 
 // Mocks : collection Mongo simulant l'index unique { vehicleId, timestamp },
 // Redis en Map, io qui enregistre les émissions.
@@ -156,4 +156,68 @@ test('accepted + reordered = received - rejected - duplicates (aucune perte hors
   );
   assert.equal(m.stats.accepted, 1);
   assert.equal(m.stats.reordered, 5);
+});
+
+// --- Anti-usurpation par le contenu (revue du 2026-12-10) -------------------
+
+test('vehicleId du message ≠ vehicleId du topic : rejeté, aucune écriture ni diffusion', async () => {
+  const m = makeMocks();
+  // Véhicule authentifié V1 qui publie sur SON topic en se faisant passer pour V2
+  await m.handler('transport/V1/position', Buffer.from(msg('V2', Date.now() - 1000)));
+  assert.equal(m.stats.rejected, 1);
+  assert.equal(m.stats.accepted, 0);
+  assert.equal(m.inserted.length, 0, 'aucune position enregistrée pour V2');
+  assert.equal(m.redisSets.length, 0);
+  assert.equal(m.emitted.length, 0);
+});
+
+test('vehicleId du message = vehicleId du topic : accepté', async () => {
+  const m = makeMocks();
+  await m.handler('transport/V1/position', Buffer.from(msg('V1', Date.now() - 1000)));
+  assert.equal(m.stats.accepted, 1);
+  assert.equal(m.stats.rejected, 0);
+});
+
+for (const bad of [
+  'transport',            // 1 segment
+  'transport/V1',         // 2 segments
+  'V1',                   // 1 segment, sans préfixe
+  '',                     // vide
+  'transport//position',  // segment véhicule vide
+  'transport/V1/position/extra', // trop de segments
+  'command/V1/position',  // mauvais préfixe
+  'transport/V1/status',  // mauvais suffixe
+]) {
+  test(`topic mal formé « ${bad} » : rejeté sans exception`, async () => {
+    const m = makeMocks();
+    await assert.doesNotReject(() =>
+      m.handler(bad, Buffer.from(msg('V1', Date.now() - 1000)))
+    );
+    assert.equal(m.stats.rejected, 1);
+    assert.equal(m.stats.received, 1);
+    assert.equal(m.inserted.length, 0);
+    assert.equal(m.emitted.length, 0);
+  });
+}
+
+test('vehicleIdFromTopic : extraction stricte', () => {
+  assert.equal(vehicleIdFromTopic('transport/V1/position'), 'V1');
+  assert.equal(vehicleIdFromTopic('transport/V1'), null);
+  assert.equal(vehicleIdFromTopic(undefined), null);
+  assert.equal(vehicleIdFromTopic(null), null);
+});
+
+test('invariant : accepted + reordered + duplicates + rejected = received (avec rejets de topic)', async () => {
+  const m = makeMocks();
+  const t0 = Date.now() - 5000;
+  await m.handler('transport/V1/position', Buffer.from(msg('V1', t0)));
+  await m.handler('transport/V1/position', Buffer.from(msg('V1', t0 - 1000)));
+  await m.handler('transport/V1/position', Buffer.from(msg('V1', t0)));
+  await m.handler('transport/V1/position', Buffer.from(msg('V2', t0)));
+  await m.handler('transport/V1', Buffer.from(msg('V1', t0)));
+  assert.equal(
+    m.stats.accepted + m.stats.reordered + m.stats.duplicates + m.stats.rejected,
+    m.stats.received
+  );
+  assert.equal(m.stats.rejected, 2);
 });

@@ -63,6 +63,12 @@ Chaque véhicule ne publie que sur son topic (`user vehicle_V1` →
 `topic read transport/+/position` + `topic write command/+/announcement`
 (le publisher relaie les annonces — ajout justifié par `mqtt/publisher.js`) ;
 `user probe` → `topic write transport/PROBE/position` (sonde de latence).
+**Mise à jour (revue du 2026-12-10)** : `user backend` a aussi `topic write transport/+/position`,
+car le backend relaie sur MQTT les positions du terminal chauffeur web (Socket.IO → MQTT) ; sans ce
+droit le broker acceptait la publication mais ne la délivrait pas (positions perdues en silence, alors
+que le terminal recevait `ack ok`). Conséquence à inscrire dans le modèle de menace : **la
+compromission du backend (ou de ses identifiants MQTT) permet d'usurper tous les véhicules**. Les ACL
+par véhicule restent nécessaires : elles protègent le chemin MQTT direct (Android, simulateur).
 
 ### 2.3 TLS — `scripts/gen-certs.sh` + `scripts/setup-mosquitto.sh` (créés)
 
@@ -211,3 +217,71 @@ node backend/tools/test-spoofing.js --mode after   # les 3 vecteurs doivent êtr
 - Le test S3 avec `tc netem` et le test d'usurpation contre le vrai broker n'ont
   **pas pu être exécutés ici** (poste Windows sans broker) : procédure en §5.
 - MongoDB serveur 8.0 LTS : non migré (optionnel selon PRD).
+
+
+---
+
+## 7. Revue post-correction (2026-12-10) — défauts trouvés et corrigés
+
+Une relecture du dépôt après le commit `d707efc` a mis en évidence deux défauts et un point faible,
+corrigés ci-dessous.
+
+| # | Défaut | Correction | Vérification |
+|---|---|---|---|
+| 1 | L'utilisateur MQTT `backend` n'avait pas le droit d'écrire sur `transport/+/position` : les positions du terminal web (relais Socket.IO → MQTT) étaient perdues en silence, le terminal recevant pourtant `ack ok`. | `config/mosquitto/acl` : ajout de `topic write transport/+/position` pour `backend` (cf. §2.2). | Essai sur un broker Mosquitto réel : ancienne ACL → position non enregistrée ; nouvelle ACL → enregistrée. |
+| 2 | Le subscriber ne comparait pas le `vehicleId` du message à celui du topic : un véhicule authentifié (V1) pouvait publier sur son topic avec `vehicleId: V2`. | `mqtt/subscriber.js` : `vehicleIdFromTopic()` + rejet (`rejected++`) si le topic est mal formé (≠ 3 segments, préfixe/suffixe inattendu, segment vide) ou si les identifiants diffèrent. | 12 tests unitaires ajoutés (`tests/subscriber.test.js`) ; 4ᵉ vecteur de `test-spoofing.js`. |
+| 3 | Si l'index unique `{vehicleId, timestamp}` ne pouvait pas être créé, le serveur basculait sur un index simple : l'écriture systématique créait alors des doublons (H2 invérifiable). | `db/mongo.js` : l'échec devient une erreur fatale (`err.fatal`), `server.js` arrête le processus (code 1) au lieu de réessayer. | Revue de code (non exécuté contre un vrai MongoDB). |
+
+Ajouts demandés par le rapport de relecture :
+
+- **Limitation de débit** (`utils/rate-limit.js`, fenêtre fixe en mémoire, sans dépendance) :
+  API REST 300 req/min/IP ; `POST /message` 10/min/IP, appliquée **avant** l'authentification
+  (borne aussi les essais de jetons) ; handshakes Socket.IO 30/min/IP ; `terminal:position`
+  10 par 10 s et par connexion (émission nominale : 1 toutes les 30 s). Seuils surchargeables
+  (`RATE_LIMIT_*`, voir `.env.example`). Tests : `tests/rate-limit.test.js`.
+- **Durée des jetons JWT** : 720 h → **24 h** par défaut (`--expires` pour surcharger).
+- **`tools/test-spoofing.js`** : 4ᵉ vecteur — client authentifié V1 publiant sur son topic avec
+  `vehicleId: V2`. Le succès de l'attaque est constaté côté serveur (une position de V2 portant
+  l'horodatage-témoin apparaît dans `GET /api/vehicles/V2/history`). Le broker **accepte** la
+  publication (l'ACL ne voit pas le contenu) : seul le contrôle topic/`vehicleId` l'arrête. Sans
+  identifiants véhicule en mode `after`, le vecteur est « NON EXÉCUTÉ » et le code de sortie est 2.
+
+Vérification de ce lot (poste de développement, MongoDB et Redis **simulés en mémoire**, broker
+Mosquitto et Socket.IO **réels**) : `npm test` 43/43 ; test d'usurpation `--mode after` : 4 vecteurs
+refusés avec le code corrigé ; avec l'ancien subscriber (sans contrôle topic/`vehicleId`) le 4ᵉ
+vecteur **réussit** (le test détecte donc bien le défaut).
+
+## 8. Limites déclarées (à reprendre dans le mémoire)
+
+Le prototype met en œuvre un **contrôle d'accès de prototype**, pas une authentification de
+production. Il ne faut pas parler d'« authentification opérateur » sans ces réserves :
+
+- **Jeton `viewer` public** : il est embarqué dans la PWA usager, donc connu de tout visiteur ;
+  il ne protège que contre les connexions sans aucun jeton.
+- **Jeton `operator` extractible** : `VITE_OPERATOR_TOKEN` est injecté dans le bundle du dashboard ;
+  quiconque charge le dashboard peut le lire. Il n'y a pas de connexion opérateur (login).
+  Durée réduite à 24 h mais le jeton reste partagé et non révocable (secret unique HS256).
+- **Identité MQTT par login/mot de passe**, sans certificat client (`require_certificate false`) :
+  une identité par véhicule, pas de certificat par terminal. Certificats serveur auto-signés.
+- **Backend à privilèges larges** : `write transport/+/position` (cf. §2.2). Sa compromission
+  permet d'usurper tous les véhicules.
+- **Rejeu < 24 h par un acteur authentifié** : un rejeu de messages déjà enregistrés est neutralisé
+  par l'index unique (`duplicates++`), mais un acteur authentifié peut injecter des positions
+  *nouvelles* datées de moins de 24 h pour son propre véhicule ; l'horodatage n'est pas signé.
+- **Limitation de débit** : en mémoire, par IP, un seul processus, compteurs perdus au
+  redémarrage ; derrière un reverse proxy la clé IP doit être adaptée. Ne protège pas d'un déni de
+  service distribué.
+- **Concurrence Redis (cas rare)** : deux messages du même véhicule traités en parallèle peuvent
+  laisser en cache une position légèrement plus ancienne (le test `ts > dernière position` et
+  l'écriture Redis ne sont pas atomiques). Remédiation possible : comparaison conditionnelle du
+  timestamp dans un script Lua (ou `WATCH`). L'historique MongoDB n'est pas concerné.
+- Lectures REST publiques (choix assumé pour la PWA usager) : les positions sont visibles de tous.
+
+## 9. Niveaux de preuve (pour le chapitre IV)
+
+| Niveau | Nature | Statut actuel |
+|---|---|---|
+| Tests automatisés avec doubles (mocks) | Logique du handler, validation, authentification, limitation de débit : `npm test` 43/43 | Fait — **ne constitue pas un résultat expérimental** |
+| Essais de bout en bout sur la VM (MongoDB + Redis + Mosquitto TLS réels) | S3 (comptage MongoDB, 2 puis 30 min), `test-spoofing.js` avant/après (4 vecteurs), S1, S2 (`tc netem`), S4, S5, bande passante | **À produire** — seuls ces essais sont à présenter comme résultats |
+
+Le plan de suivi garde S3 et la sécurité « en cours » tant que ces sorties n'existent pas.

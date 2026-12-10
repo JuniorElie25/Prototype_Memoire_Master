@@ -2,10 +2,10 @@
 // Usage :
 //   node tools/mint-token.js --role driver   --vehicle V1
 //   node tools/mint-token.js --role operator
-//   node tools/mint-token.js --role viewer   [--expires 720h]
+//   node tools/mint-token.js --role viewer   [--expires 24h]  (défaut : 24h)
 // Le secret est lu dans JWT_SECRET (voir .env.example).
 
-import { signToken, ROLES } from '../auth/jwt.js';
+import { signToken, ROLES, DEFAULT_EXPIRES_IN } from '../auth/jwt.js';
 
 const args = process.argv.slice(2);
 const arg = (name, def) => {
@@ -15,7 +15,7 @@ const arg = (name, def) => {
 
 const role = arg('--role');
 const vehicleId = arg('--vehicle');
-const expiresIn = arg('--expires', '720h');
+const expiresIn = arg('--expires', DEFAULT_EXPIRES_IN);
 
 if (!role || !Object.values(ROLES).includes(role)) {
   console.error(`Rôle invalide. Choisir parmi : ${Object.values(ROLES).join(', ')}`);

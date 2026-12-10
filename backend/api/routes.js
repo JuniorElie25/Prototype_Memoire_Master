@@ -4,9 +4,21 @@ import { vehiclesById } from '../config/index.js';
 import { statusOf } from '../utils/status.js';
 import { requireAuth, requireRole } from './middleware/auth.js';
 import { ROLES } from '../auth/jwt.js';
+import { expressRateLimit, rateLimitsFromEnv } from '../utils/rate-limit.js';
 
-export function createApiRouter({ db, redis, config, brokerState, log, io, publish }) {
+export function createApiRouter({
+  db,
+  redis,
+  config,
+  brokerState,
+  log,
+  io,
+  publish,
+  limits = rateLimitsFromEnv(),
+}) {
   const router = Router();
+  // Limitation de débit globale de l'API, par IP.
+  router.use('/api', expressRateLimit(limits.api));
   const positions = db.collection('positions');
 
   const getLast = async (vehicleId) => {
@@ -98,6 +110,7 @@ export function createApiRouter({ db, redis, config, brokerState, log, io, publi
   // publié sur MQTT command/{vehicleId}/announcement (futur app Android).
   router.post(
     '/api/vehicles/:id/message',
+    expressRateLimit(limits.message), // avant l'authentification (borne aussi les essais de jetons)
     requireAuth,
     requireRole(ROLES.OPERATOR),
     async (req, res) => {

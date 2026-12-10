@@ -10,6 +10,11 @@ export const ROLES = {
   VIEWER: 'viewer',
 };
 
+// Durée de vie par défaut des jetons (réduite de 720 h à 24 h). Pour un
+// terminal chauffeur, renouveler le jeton à chaque prise de service ou
+// surcharger avec --expires (tools/mint-token.js).
+export const DEFAULT_EXPIRES_IN = '24h';
+
 const DEV_FALLBACK_SECRET = 'dev-secret-change-me';
 
 export function getJwtSecret() {
@@ -25,7 +30,7 @@ export function getJwtSecret() {
   return DEV_FALLBACK_SECRET;
 }
 
-export function signToken(payload, { expiresIn = '720h' } = {}) {
+export function signToken(payload, { expiresIn = DEFAULT_EXPIRES_IN } = {}) {
   return jwt.sign(payload, getJwtSecret(), { expiresIn });
 }
 

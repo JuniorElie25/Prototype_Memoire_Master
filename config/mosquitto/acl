@@ -22,8 +22,17 @@ topic write transport/V5/position
 user probe
 topic write transport/PROBE/position
 
-# Backend : souscrit à toutes les positions et publie les annonces
-# opérateur (relais Socket.IO -> MQTT).
+# Backend : souscrit à toutes les positions, relaie les positions du terminal
+# chauffeur web (Socket.IO -> MQTT) et publie les annonces opérateur.
+#
+# ATTENTION (modèle de menace) : `write transport/+/position` permet au backend
+# d'écrire sur le topic de N'IMPORTE QUEL véhicule. La compromission du backend
+# (ou de ses identifiants MQTT) permet donc d'usurper tous les véhicules.
+# Les ACL des véhicules ci-dessus restent nécessaires : elles protègent le
+# chemin MQTT direct (application Android, simulateur). Sur le chemin
+# terminal web, l'usurpation est bornée par le jeton JWT (claim vehicleId)
+# vérifié dans backend/socket/events.js.
 user backend
 topic read transport/+/position
+topic write transport/+/position
 topic write command/+/announcement

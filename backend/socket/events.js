@@ -2,8 +2,12 @@ import { Server } from 'socket.io';
 import { validatePosition } from '../utils/validate.js';
 import { vehicleConfig, vehiclesById } from '../config/index.js';
 import { verifyToken, ROLES } from '../auth/jwt.js';
+import { rateLimitsFromEnv } from '../utils/rate-limit.js';
 
-export function setupSocket(httpServer, { log, publish, redis } = {}) {
+export function setupSocket(
+  httpServer,
+  { log, publish, redis, limits = rateLimitsFromEnv() } = {}
+) {
   const io = new Server(httpServer, {
     cors: { origin: (process.env.SOCKET_CORS_ORIGIN || 'true').split(',') },
     pingInterval: 25000,
@@ -14,6 +18,12 @@ export function setupSocket(httpServer, { log, publish, redis } = {}) {
   // `auth: { token }` dans le handshake. Sans jeton valide, la connexion
   // est refusée (anti-usurpation).
   io.use((socket, next) => {
+    // Limitation de débit des handshakes, par IP (avant toute vérification de
+    // jeton : borne aussi les essais de jetons).
+    const rl = limits.socketConnect.hit(socket.handshake.address || 'inconnu');
+    if (!rl.allowed) {
+      return next(new Error('trop de connexions, réessayer plus tard'));
+    }
     const token = socket.handshake.auth?.token;
     if (!token) {
       return next(new Error('jeton manquant (auth.token)'));
@@ -77,6 +87,14 @@ export function setupSocket(httpServer, { log, publish, redis } = {}) {
     // Position émise par le terminal : validée puis relayée sur MQTT pour
     // rejoindre le pipeline standard (dédoublonnage, Mongo, Redis, position:update).
     socket.on('terminal:position', (payload) => {
+      // Limitation de débit par connexion (nominal : 1 position / 30 s).
+      if (!limits.socketPosition.hit(socket.id).allowed) {
+        socket.emit('terminal:ack', {
+          ok: false,
+          errors: ['limite de débit dépassée (trop de positions)'],
+        });
+        return;
+      }
       const vehicleId = payload?.vehicleId;
       if (!canDrive(socket, vehicleId)) {
         socket.emit('terminal:ack', {
@@ -105,9 +123,10 @@ export function setupSocket(httpServer, { log, publish, redis } = {}) {
         });
     });
 
-    socket.on('disconnect', (reason) =>
-      log?.(`[socket] client déconnecté : ${socket.id} (${reason})`)
-    );
+    socket.on('disconnect', (reason) => {
+      limits.socketPosition.forget(socket.id);
+      log?.(`[socket] client déconnecté : ${socket.id} (${reason})`);
+    });
   });
 
   return io;

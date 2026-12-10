@@ -29,6 +29,10 @@ async function connectMongoWithRetry() {
     try {
       return await connectMongo();
     } catch (err) {
+      if (err.fatal) {
+        log(`[mongo] ERREUR FATALE, arrêt du serveur : ${err.message}`);
+        process.exit(1);
+      }
       log(`[mongo] connexion refusée (essai ${attempt}) : ${err.message}`);
       await new Promise((r) => setTimeout(r, 5000));
     }
