@@ -19,7 +19,7 @@ Démonstrateur académique pour contexte africain. Architecture en 4 couches :
 ```
 ┌──────────────┐   MQTT QoS 1   ┌───────────────┐
 │   Android    │───────────────▶│   Mosquitto   │
-│ GPS + SQLite │  transport/+/  │   (1883)      │
+│ GPS + SQLite │  transport/+/  │ (8883, TLS)   │
 │ (store-and-  │  position      └───────┬───────┘
 │  forward)    │                        │
 └──────────────┘                        ▼
@@ -40,7 +40,7 @@ Démonstrateur académique pour contexte africain. Architecture en 4 couches :
 
 ## Prérequis
 
-- **VM Ubuntu 22.04 LTS** : Node.js 20.x, MongoDB 7.0, Redis 7.x,
+- **VM Ubuntu 22.04 LTS** : Node.js 24.x (LTS), MongoDB 7.0, Redis 7.x,
   Mosquitto 2.0.x, Git.
 - **Smartphone de test** : Infinix Hot 12 Play (4 Go RAM, Android 12, 4G)
   + émulateur Android 10 (2 Go RAM).
@@ -55,7 +55,7 @@ Démonstrateur académique pour contexte africain. Architecture en 4 couches :
 sudo bash scripts/install.sh
 ```
 
-Le script installe Node.js 20, MongoDB 7.0, Redis, Mosquitto + Git, copie
+Le script installe Node.js 24 (LTS), MongoDB 7.0, Redis, Mosquitto + Git, copie
 `config/mosquitto.conf`, démarre les services et vérifie chacun d'eux
 (`mongosh`, `redis-cli ping`, test `mosquitto_pub/sub`, `node -v`).
 
@@ -94,11 +94,11 @@ npm run simulate -- --vehicles 5
 
 ```
 config/
-  mosquitto.conf        configuration broker MQTT (port 1883, dev)
+  mosquitto.conf        configuration broker MQTT (TLS 8883, auth + ACL ; voir config/mosquitto/acl)
   vehicles.json         5 véhicules, 2 lignes fictives + tracés (waypoints)
 scripts/
   install.sh            installation Ubuntu 22.04 (Node, Mongo, Redis, Mosquitto, Git)
-backend/                couche traitement (Node.js 20, ESM)
+backend/                couche traitement (Node.js 24 LTS, ESM)
   server.js             bootstrap : HTTP, Express, Socket.IO, subscriber MQTT
   mqtt/subscriber.js    abonnement transport/+/position (QoS 1), validation,
                         dédoublonnage, stockage Redis + MongoDB, émission Socket.IO
@@ -216,6 +216,36 @@ Protocoles détaillés dans `tests/README.md` :
 - Validation : horodatage à plus de **24 h dans le passé** rejeté (60 s dans le
   futur toujours rejeté).
 - Test d'usurpation : `node backend/tools/test-spoofing.js --mode after`.
+
+## Mise en route sécurisée : identifiants et jetons
+
+Le broker et l'API refusent tout accès sans identifiant. Après
+`sudo bash scripts/install.sh` (ou `scripts/setup-mosquitto.sh`), à faire **une fois par
+environnement** (les valeurs ci-dessous sont des exemples ; ne jamais committer de secret) :
+
+1. **Mots de passe MQTT** : générés dans `config/mosquitto/credentials.generated.env`
+   (gitignored), un compte par rôle : `backend`, `probe`, `vehicle_V1` … `vehicle_V5`.
+2. **Backend** : copier `backend/.env.example` en `backend/.env` ; renseigner `MQTT_USERNAME=backend`,
+   `MQTT_PASSWORD`, `MQTT_CA_FILE` (voir le fichier généré) et un secret JWT :
+   `JWT_SECRET=$(openssl rand -hex 32)`. Renseigner `SOCKET_CORS_ORIGIN` avec les origines réelles
+   (PWA, dashboard, terminal), séparées par des virgules.
+3. **Minter les jetons** (le secret `JWT_SECRET` du backend doit être exporté dans le même shell,
+   durée par défaut 24 h, `--expires 168h` pour une démonstration d'une semaine) :
+
+   | Client | Commande | Où le renseigner |
+   |---|---|---|
+   | PWA usager | `node backend/tools/mint-token.js --role viewer` | constante `VIEWER_TOKEN` de `pwa-usager/app.js` (**ne pas committer** le fichier modifié) |
+   | Dashboard opérateur | `node backend/tools/mint-token.js --role operator` | `dashboard-operateur/.env.local` : `VITE_OPERATOR_TOKEN=<jeton>` (puis relancer `npm run dev` ou `npm run build`) |
+   | Terminal chauffeur Vx | `node backend/tools/mint-token.js --role driver --vehicle V1` | champ « jeton » de l'écran d'accueil du terminal |
+   | Sonde de latence | `node backend/tools/mint-token.js --role viewer` | variable `PROBE_TOKEN` (voir `tests/README.md`) |
+
+4. **Sans jeton valide**, Socket.IO refuse la connexion : la PWA et le dashboard n'affichent alors
+   pas les mises à jour en direct (les lectures REST publiques restent possibles).
+
+Limites de ce dispositif (à ne pas présenter comme une authentification de production) :
+le jeton `viewer` est lisible par tout visiteur de la PWA, le jeton `operator` est contenu dans le
+bundle du dashboard, et l'identité MQTT repose sur login/mot de passe sans certificat client. Voir
+`RAPPORT_CORRECTIONS.md` §8.
 
 ## Limites connues (prototype)
 

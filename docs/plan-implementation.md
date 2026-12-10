@@ -1,3 +1,9 @@
+> **Document historique (plan initial).** Il décrit la première version du prototype
+> (broker sur le port 1883 en accès anonyme, Node.js 20, rejet des messages hors ordre) et
+> **ne reflète plus le code actuel**, corrigé le 2026-12-10 : broker TLS 8883 avec authentification
+> et ACL, jetons JWT, écriture systématique des positions hors ordre, Node.js 24 LTS. Se référer à
+> `README.md` et à `RAPPORT_CORRECTIONS.md`.
+
 # PLAN D'IMPLÉMENTATION — Prototype de suivi temps réel de 5 véhicules de transport urbain
 
 ## 1. VUE D'ENSEMBLE DU PROJET

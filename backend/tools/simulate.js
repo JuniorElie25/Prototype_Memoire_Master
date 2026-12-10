@@ -6,6 +6,7 @@ import { posAlongRoute } from './route.js';
 // Simulateur de véhicules (S1, S2, S3, S4).
 // Options :
 //   --vehicles N        nombre de véhicules simulés (défaut : 5)
+//   --vehicle-ids a,b   véhicules précis (ex. V2 ou V1,V3) ; prioritaire sur --vehicles
 //   --interval ms       période de publication (défaut : 10000)
 //   --latency ms        latence ajoutée par message (réseau dégradé, S2)
 //   --loss %            probabilité de perte (0-100, S2)
@@ -17,8 +18,12 @@ import { posAlongRoute } from './route.js';
 //   --password p        mot de passe MQTT (défaut : env MQTT_PASSWORD)
 //   --ca fichier        certificat CA pour mqtts:// (défaut : env MQTT_CA_FILE)
 //
-// Avec un broker sécurisé (ACL), lancer UNE instance par véhicule :
-//   node tools/simulate.js --vehicles 1 --username vehicle_V1 --password ...
+// Avec un broker sécurisé (ACL par véhicule), un compte MQTT ne peut publier que
+// sur le topic de SON véhicule : lancer UNE instance par véhicule, avec le
+// compte correspondant (tout autre topic est silencieusement ignoré par le
+// broker ; le compteur « Émis » ne mesure que les accusés de réception, pas la
+// livraison — vérifier toujours dans MongoDB) :
+//   node tools/simulate.js --vehicle-ids V2 --username vehicle_V2 --password ...
 // ou utiliser les variables d'environnement MQTT_USERNAME/MQTT_PASSWORD.
 
 const args = process.argv.slice(2);
@@ -27,7 +32,10 @@ const arg = (name, def) => {
   return i !== -1 ? args[i + 1] : def;
 };
 
-const COUNT = parseInt(arg('--vehicles', String(vehicleConfig.vehicles.length)), 10);
+const IDS = arg('--vehicle-ids', '')
+  .split(',')
+  .map((x) => x.trim())
+  .filter(Boolean);
 const INTERVAL = parseInt(arg('--interval', '10000'), 10);
 const LATENCY = parseInt(arg('--latency', '0'), 10);
 const LOSS = parseFloat(arg('--loss', '0'));
@@ -41,7 +49,9 @@ const CA_FILE = arg('--ca', process.env.MQTT_CA_FILE || '');
 
 function connectOptions() {
   const opts = {
-    clientId: `sim-${Date.now() % 100000}`,
+    // Suffixe aléatoire : plusieurs instances lancées simultanément ne doivent
+    // pas partager un clientId (le broker déconnecterait la précédente).
+    clientId: `sim-${Date.now() % 100000}-${Math.random().toString(36).slice(2, 8)}`,
     clean: true,
     keepalive: 60,
     reconnectPeriod: 10000,
@@ -58,7 +68,15 @@ function connectOptions() {
   return opts;
 }
 
-const selected = vehicleConfig.vehicles.slice(0, COUNT);
+const selected = IDS.length
+  ? vehicleConfig.vehicles.filter((v) => IDS.includes(v.id))
+  : vehicleConfig.vehicles.slice(0, parseInt(arg('--vehicles', String(vehicleConfig.vehicles.length)), 10));
+const COUNT = selected.length;
+if (IDS.length && COUNT !== IDS.length) {
+  const known = vehicleConfig.vehicles.map((v) => v.id).join(', ');
+  console.error(`--vehicle-ids : identifiant(s) inconnu(s) dans config/vehicles.json (connus : ${known})`);
+  process.exit(1);
+}
 const routes = vehicleConfig.lines;
 
 const state = selected.map((v, i) => {

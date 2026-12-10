@@ -80,15 +80,24 @@ serveur. Le payload transmis est un objet JSON comprenant `vehicleId`,
 
 ### III.5.2 Couche transmission : broker Mosquitto
 
-Le broker MQTT est assuré par Mosquitto 2.x. En environnement de
-développement, il écoute sur le port 1883 avec un accès anonyme
-(`allow_anonymous true`), restriction levée en production au profit d'un
-fichier de mots de passe. La persistance est activée afin de conserver les
-messages en attente pour les clients disposant d'une session persistante
-(`cleanSession = false`). Les journaux sont écrits dans
-`/var/log/mosquitto/mosquitto.log`. L'infrastructure de transmission
-fonctionne ainsi comme un relais fiable entre la couche embarquée et la
-couche de traitement, sans connaissance métier du contenu des messages.
+Le broker MQTT est assuré par Mosquitto 2.x. Il n'écoute que sur le port 8883
+(MQTT sur TLS) ; le port 1883 en clair est fermé. L'accès anonyme est désactivé
+(`allow_anonymous false`) : chaque client s'authentifie par identifiant et mot
+de passe (`password_file`), et une liste de contrôle d'accès (`acl_file`)
+applique le principe du moindre privilège. Chaque véhicule dispose de son
+propre compte (`vehicle_V1` à `vehicle_V5`) et ne peut publier que sur son
+topic `transport/{vehicleId}/position` ; le compte du serveur (`backend`) peut
+lire toutes les positions, relayer celles du terminal chauffeur web et publier
+les annonces opérateur. Les certificats sont auto-signés en développement ; il
+n'y a pas de certificat client : l'identité repose sur le couple identifiant /
+mot de passe, ce qui constitue une limite assumée du prototype. La
+persistance est activée afin de conserver les messages en attente pour les
+clients disposant d'une session persistante (`cleanSession = false`). Les
+journaux sont écrits dans `/var/log/mosquitto/mosquitto.log`. L'infrastructure
+de transmission fonctionne ainsi comme un relais fiable entre la couche
+embarquée et la couche de traitement ; le contrôle d'accès du broker borne le
+topic sur lequel un client peut publier, mais pas le contenu du message, qui
+est vérifié par le serveur (section III.5.3).
 
 ### III.5.3 Couche de traitement : serveur Node.js
 
@@ -99,8 +108,10 @@ un niveau de QoS 1 via la bibliothèque `mqtt`.
 **Subscriber MQTT.** À chaque message reçu, le payload JSON est désérialisé
 puis soumis aux contrôles de validation avant d'être stocké dans MongoDB et
 mis à jour dans Redis. Le flux traité est le suivant : réception → validation
-→ dédoublonnage → archivage (MongoDB) → mise à jour du cache (Redis) →
-diffusion temps réel (Socket.IO).
+(y compris la cohérence entre le `vehicleId` du message et celui du topic) →
+écriture dans MongoDB avec dédoublonnage par index unique → mise à jour du
+cache (Redis) et diffusion temps réel (Socket.IO) uniquement si la position est
+plus récente que la dernière connue.
 
 > « Côté traitement, un client MQTT Node.js est abonné au topic
 > `transport/+/position` avec un niveau de QoS 1. À chaque message reçu, le
@@ -115,14 +126,26 @@ diffusion temps réel (Socket.IO).
 - le format du timestamp (parsing ISO 8601) et la cohérence de la vitesse
   (`speed ≥ 0`) ;
 - le rejet explicite des coordonnées `(0, 0)`, correspondant à un GPS non
-  fixé et non à une position réelle.
+  fixé et non à une position réelle ;
+- la fenêtre d'horodatage acceptée : rejet d'un timestamp à plus de 60 s dans
+  le futur ou à plus de 24 h dans le passé (une longue coupure légitime reste
+  rejouable, l'injection de positions historiques lointaines est refusée) ;
+- la cohérence du topic (`transport/{vehicleId}/position`, trois segments) et
+  l'égalité entre le `vehicleId` du message et celui du topic, afin qu'un
+  véhicule authentifié ne puisse pas enregistrer de positions au nom d'un autre.
 
-La détection des doublons s'appuie sur le couple `(vehicleId, timestamp)`
-comparé à la dernière position connue stockée dans Redis : un message dont le
-timestamp est strictement identique est considéré comme une retransmission
-consécutive au QoS 1 et est ignoré. Les messages non conformes sont rejetés
-et comptabilisés dans des compteurs exposés via l'API (`stats.rejected`),
-permettant de quantifier la qualité du flux entrant.
+La détection des doublons s'appuie sur un index unique MongoDB sur le couple
+`(vehicleId, timestamp)` : une retransmission consécutive au QoS 1 ou un rejeu
+produit une erreur de clé dupliquée, ignorée et comptabilisée
+(`stats.duplicates`). Cet index est obligatoire : si sa création échoue au
+démarrage, le serveur s'arrête, car sans lui l'écriture systématique créerait
+des doublons. Toute position valide est écrite dans l'historique, y compris
+lorsqu'elle arrive en retard (rejeu d'un tampon après une coupure) ; seuls le
+cache Redis et la diffusion temps réel sont réservés à la position la plus
+récente, un message plus ancien étant compté dans `stats.reordered` sans être
+perdu. Les messages non conformes sont rejetés et comptabilisés dans
+`stats.rejected`, exposé via l'API, ce qui permet de quantifier la qualité du
+flux entrant.
 
 > « Le module de traitement applique une série de contrôles systématiques sur
 > chaque message : présence des champs obligatoires (`vehicleId`, `latitude`,
@@ -254,8 +277,11 @@ Les défaillances sont traitées à chaque niveau :
 - **Embarqué** : publication avec QoS 1 et confirmation asynchrone ; en cas
   d'échec, le message reste dans le buffer et sera retenté à la reconnexion.
 - **Serveur** : messages non conformes rejetés et comptabilisés
-  (`stats.rejected`), doublons ignorés (`stats.duplicates`), échecs de
-  connexion aux services journalisés sans interruption du processus.
+  (`stats.rejected`), doublons ignorés (`stats.duplicates`), positions arrivées
+  en retard enregistrées et comptabilisées (`stats.reordered`), échecs de
+  connexion aux services journalisés sans interruption du processus (à
+  l'exception de l'impossibilité de créer l'index unique, qui arrête le
+  serveur).
 - **Interfaces** : gestion des erreurs de chargement initial (repli sur les
   données disponibles), indicateur d'état de connexion permanent, et
   marquage visuel des véhicules devenus inactifs.

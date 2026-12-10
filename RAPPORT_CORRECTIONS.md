@@ -285,3 +285,23 @@ production. Il ne faut pas parler d'« authentification opérateur » sans ces r
 | Essais de bout en bout sur la VM (MongoDB + Redis + Mosquitto TLS réels) | S3 (comptage MongoDB, 2 puis 30 min), `test-spoofing.js` avant/après (4 vecteurs), S1, S2 (`tc netem`), S4, S5, bande passante | **À produire** — seuls ces essais sont à présenter comme résultats |
 
 Le plan de suivi garde S3 et la sécurité « en cours » tant que ces sorties n'existent pas.
+
+## 10. Mise à jour de la documentation et du simulateur (2026-12-10, second lot)
+
+- **Simulateur** (`backend/tools/simulate.js`) : ajout de `--vehicle-ids` (ex. `--vehicle-ids V2`).
+  Avec les ACL par véhicule, il faut une instance par véhicule avec son compte ; or l'ancienne
+  option `--vehicles 1` désignait toujours V1, et deux instances lancées au même instant pouvaient
+  partager un `clientId`. `clientId` désormais unique. Vérifié sur un broker réel : V1 et V2
+  publient sur leurs topics ; un compte `vehicle_V1` publiant pour V3 est ignoré **sans erreur** par le
+  broker (le compteur « Émis » ne prouve donc pas la livraison : seul le comptage MongoDB fait foi).
+- **`tests/README.md`** réécrit pour le prototype sécurisé : un compte MQTT par véhicule, S2 par
+  `tc netem` (et non `--loss`), S3 mesuré dans MongoDB (comptage, écart maximal, doublons), S5 en
+  HTTPS et 3G simulée, test d'usurpation à 4 vecteurs (avant/après).
+- **`README.md`** : schéma (TLS 8883), Node.js 24 LTS, section « Mise en route sécurisée »
+  (génération et emplacement des jetons).
+- **`docs/memoire-chapitre3.md`** : sections III.5.2 (broker), III.5.3 (validation, dédoublonnage,
+  hors-ordre) et III.6.4 alignées sur le code actuel. Les blocs cités (`> « … »`) sont le texte
+  d'origine du mémoire et n'ont pas été modifiés : à relire.
+- **`docs/plan-implementation.md`** : bandeau « document historique » (décrit la première version).
+- **Limite constatée, non corrigée** : `config/vehicles.json` ne contient que 5 véhicules ; les
+  paliers S4 à 10 et 20 véhicules ne sont pas réalisables sans étendre configuration, comptes et ACL.
