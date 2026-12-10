@@ -4,6 +4,10 @@ export const SERVER =
     ? 'http://localhost:3001'
     : location.origin);
 
+// Jeton JWT opérateur (Socket.IO + envoi de messages REST).
+// Minté côté serveur : node backend/tools/mint-token.js --role operator
+export const OPERATOR_TOKEN = import.meta.env.VITE_OPERATOR_TOKEN || '';
+
 export const STATUS = {
   NORMAL: 'normal',
   DELAYED: 'retard',

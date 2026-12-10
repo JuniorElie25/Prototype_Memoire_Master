@@ -6,6 +6,12 @@ const HOST = location.hostname || 'localhost';
 const SAME_ORIGIN = location.protocol === 'https:' || location.port === '3001';
 const SERVER = SAME_ORIGIN ? location.origin : `http://${HOST}:3001`;
 
+// Jeton JWT lecture seule (rôle viewer) pour le handshake Socket.IO :
+//   node backend/tools/mint-token.js --role viewer
+// (la PWA usager reste en lecture seule ; les écritures sont réservées
+//  au rôle operator côté dashboard.)
+const VIEWER_TOKEN = ''; // TODO: renseigner le jeton viewer minté
+
 const STALE_MS = 120000;
 const WARN_MS = 45000;
 const ERR_MS = 180000;
@@ -157,6 +163,7 @@ const socket = io(SERVER, {
   reconnection: true,
   reconnectionDelay: 2000,
   reconnectionDelayMax: 10000,
+  auth: { token: VIEWER_TOKEN }, // middleware JWT côté serveur
 });
 
 socket.on('connect', () => setConnection('online', 'Serveur connecté'));

@@ -1,14 +1,16 @@
 import mqtt from 'mqtt';
 import { io } from 'socket.io-client';
 import { MongoClient } from 'mongodb';
+import { mqttClientOptions } from '../mqtt/client-options.js';
 
 // Mesure de latence de bout en bout (S1, S2, S4).
 // Usage : node tools/latency-check.js [nbMessages] [intervalleMs]
 // Envoie des messages MQTT (topic transport/PROBE/position) avec un champ
 // sentAt, écoute l'événement Socket.IO position:update et calcule
 // le temps de transit (latence réseau + traitement serveur).
+// Nécessite PROBE_TOKEN : jeton viewer (node tools/mint-token.js --role viewer).
 
-const URL = process.env.MQTT_URL || 'mqtt://localhost:1883';
+const URL = process.env.MQTT_URL || 'mqtts://localhost:8883';
 const SERVER = process.env.SERVER || 'http://localhost:3001';
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017';
 const MONGODB_DB = process.env.MONGODB_DB || 'prototype_transport';
@@ -16,8 +18,14 @@ const MONGODB_DB = process.env.MONGODB_DB || 'prototype_transport';
 const N = parseInt(process.argv[2] || '30', 10);
 const INTERVAL = parseInt(process.argv[3] || '2000', 10);
 
-const client = mqtt.connect(URL, { clientId: 'latency-probe' });
-const socket = io(SERVER, { reconnection: true });
+const client = mqtt.connect(URL, {
+  clientId: 'latency-probe',
+  ...mqttClientOptions(),
+});
+const socket = io(SERVER, {
+  reconnection: true,
+  auth: { token: process.env.PROBE_TOKEN || '' },
+});
 
 const samples = [];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

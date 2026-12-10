@@ -11,17 +11,19 @@ export async function connectMongo() {
     await c.connect();
     const db = c.db(dbName);
 
-    await db.collection('positions').createIndex({ vehicleId: 1, timestamp: -1 });
+    // Index unique { vehicleId, timestamp } : c'est lui qui assure le
+    // dédoublonnage côté subscriber (erreur 11000). Créé en premier ; si des
+    // doublons préexistants empêchent sa création, on avertit fort et on
+    // retombe sur un index simple (le dédoublonnage sera alors inopérant).
     await db
       .collection('positions')
       .createIndex({ vehicleId: 1, timestamp: -1 }, { unique: true })
       .catch(async () => {
-        // Des doublons préexistants empêchent l'index unique : on
-        // conserve l'index simple pour ne pas bloquer le démarrage.
         console.warn(
           new Date().toISOString(),
-          '[mongo] doublons préexistants détectés — index unique ignoré'
+          '[mongo] index unique indisponible (doublons préexistants ?) — dédoublonnage DÉSACTIVÉ, index simple créé à la place'
         );
+        await db.collection('positions').createIndex({ vehicleId: 1, timestamp: -1 });
       });
     await db.collection('positions').createIndex({ location: '2dsphere' });
 

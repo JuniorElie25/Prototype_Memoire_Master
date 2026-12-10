@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import mqtt from 'mqtt';
 import { vehicleConfig } from '../config/index.js';
 import { posAlongRoute } from './route.js';
@@ -11,7 +12,14 @@ import { posAlongRoute } from './route.js';
 //   --offline-min M     coupure réseau de M minutes puis flush store-and-forward (S3)
 //   --offline-delay-min d  délai avant la coupure (défaut : 2 min)
 //   --duration-min D    durée totale de la simulation en minutes (0 = illimité)
-//   --broker url        URL du broker MQTT
+//   --broker url        URL du broker MQTT (défaut : env MQTT_URL ou mqtts://localhost:8883)
+//   --username u        utilisateur MQTT (défaut : env MQTT_USERNAME, ex. vehicle_V1)
+//   --password p        mot de passe MQTT (défaut : env MQTT_PASSWORD)
+//   --ca fichier        certificat CA pour mqtts:// (défaut : env MQTT_CA_FILE)
+//
+// Avec un broker sécurisé (ACL), lancer UNE instance par véhicule :
+//   node tools/simulate.js --vehicles 1 --username vehicle_V1 --password ...
+// ou utiliser les variables d'environnement MQTT_USERNAME/MQTT_PASSWORD.
 
 const args = process.argv.slice(2);
 const arg = (name, def) => {
@@ -26,7 +34,29 @@ const LOSS = parseFloat(arg('--loss', '0'));
 const OFFLINE_MIN = parseFloat(arg('--offline-min', '0'));
 const OFFLINE_DELAY_MIN = parseFloat(arg('--offline-delay-min', '2'));
 const DURATION_MIN = parseInt(arg('--duration-min', '0'), 10);
-const URL = arg('--broker', process.env.MQTT_URL || 'mqtt://localhost:1883');
+const URL = arg('--broker', process.env.MQTT_URL || 'mqtts://localhost:8883');
+const USERNAME = arg('--username', process.env.MQTT_USERNAME || '');
+const PASSWORD = arg('--password', process.env.MQTT_PASSWORD || '');
+const CA_FILE = arg('--ca', process.env.MQTT_CA_FILE || '');
+
+function connectOptions() {
+  const opts = {
+    clientId: `sim-${Date.now() % 100000}`,
+    clean: true,
+    keepalive: 60,
+    reconnectPeriod: 10000,
+    protocolVersion: 4,
+  };
+  if (USERNAME) {
+    opts.username = USERNAME;
+    opts.password = PASSWORD;
+  }
+  if (CA_FILE) {
+    opts.ca = readFileSync(CA_FILE);
+    opts.rejectUnauthorized = true;
+  }
+  return opts;
+}
 
 const selected = vehicleConfig.vehicles.slice(0, COUNT);
 const routes = vehicleConfig.lines;
@@ -46,13 +76,7 @@ const state = selected.map((v, i) => {
 const buffer = [];
 
 function makeClient() {
-  const c = mqtt.connect(URL, {
-    clientId: `sim-${Date.now() % 100000}`,
-    clean: true,
-    keepalive: 60,
-    reconnectPeriod: 10000,
-    protocolVersion: 4,
-  });
+  const c = mqtt.connect(URL, connectOptions());
   c.on('error', (err) => {
     if (online) log(`erreur : ${err.message}`);
   });

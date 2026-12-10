@@ -1,0 +1,29 @@
+# ACL Mosquitto — générée depuis config/vehicles.json (V1..V5)
+# Principe du moindre privilège : un véhicule ne publie QUE sur son topic.
+# Copiée vers /etc/mosquitto/acl par scripts/setup-mosquitto.sh.
+
+user vehicle_V1
+topic write transport/V1/position
+
+user vehicle_V2
+topic write transport/V2/position
+
+user vehicle_V3
+topic write transport/V3/position
+
+user vehicle_V4
+topic write transport/V4/position
+
+user vehicle_V5
+topic write transport/V5/position
+
+# Sonde de latence (backend/tools/latency-check.js) : publie uniquement
+# sur le topic de sonde.
+user probe
+topic write transport/PROBE/position
+
+# Backend : souscrit à toutes les positions et publie les annonces
+# opérateur (relais Socket.IO -> MQTT).
+user backend
+topic read transport/+/position
+topic write command/+/announcement

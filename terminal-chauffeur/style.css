@@ -358,7 +358,8 @@ select {
   font-size: 0.95rem;
 }
 
-.overlay-card select {
+.overlay-card select,
+.overlay-card input {
   padding: 9px;
   font-size: 0.95rem;
 }

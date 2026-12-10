@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # =============================================================================
 # Installation de l'environnement du prototype - Ubuntu 22.04 LTS
-# Node.js 20.x, MongoDB 7.0, Redis 7.x, Mosquitto 2.0.x, Git
+# Node.js 24.x LTS, MongoDB 7.0, Redis 7.x, Mosquitto 2.0.x (TLS 8883), Git
+# PRD 2026-12-10 : Node 20 est EOL (avril 2026) -> 24 LTS ; broker sécurisé.
 # Usage : sudo bash scripts/install.sh   (ou bash scripts/install.sh avec sudo)
 # =============================================================================
 set -euo pipefail
@@ -27,11 +28,11 @@ if ! command -v git >/dev/null 2>&1; then
 fi
 
 # ----------------------------------------------------------------------------
-# Node.js 20.x via NodeSource
+# Node.js 24.x LTS via NodeSource (Node 20 EOL avril 2026 — PRD 2026-12-10)
 # ----------------------------------------------------------------------------
-if ! command -v node >/dev/null 2>&1; then
-  echo "==> Installation de Node.js 20.x (NodeSource)..."
-  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+if ! command -v node >/dev/null 2>&1 || [[ "$(node -v | cut -d. -f1)" != "v24" ]]; then
+  echo "==> Installation de Node.js 24.x LTS (NodeSource)..."
+  curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
   apt-get install -y nodejs
 fi
 
@@ -66,14 +67,11 @@ if ! command -v mosquitto >/dev/null 2>&1; then
 fi
 
 # ----------------------------------------------------------------------------
-# Configuration Mosquitto (dev) : listener 1883 + persistence
+# Configuration Mosquitto SÉCURISÉE : TLS 8883 (1883 fermé), password_file,
+# ACL par véhicule, certificats auto-signés.
 # ----------------------------------------------------------------------------
-if [[ -f "config/mosquitto.conf" ]]; then
-  echo "==> Copie de config/mosquitto.conf vers /etc/mosquitto/conf.d/..."
-  cp config/mosquitto.conf /etc/mosquitto/conf.d/prototype.conf
-else
-  echo "Attention : config/mosquitto.conf introuvable - mosquitto gardera la config par défaut."
-fi
+echo "==> Provisionnement de Mosquitto (certs + passwd + ACL + config 8883)..."
+bash scripts/setup-mosquitto.sh
 
 # ----------------------------------------------------------------------------
 # Démarrage et activation des services
@@ -108,27 +106,42 @@ fi
 
 echo -n "Mosquitto    : "
 if systemctl is-active --quiet mosquitto; then
-  echo "OK (service actif, port 1883)"
+  echo "OK (service actif, port 8883 TLS — 1883 fermé)"
 else
   echo "ECHEC - vérifier systemctl status mosquitto"
 fi
 
 echo -n "Test MQTT    : "
-TMP_TOPIC="prototype/install-test/$$"
-mosquitto_sub -t "$TMP_TOPIC" -C 1 -W 5 -o -q 1 &
+# Test pub/sub via TLS 8883 en respectant l'ACL : backend souscrit, vehicle_V1 publie.
+CREDS=config/mosquitto/credentials.generated.env
+CA=/etc/mosquitto/certs/ca.crt
+if [[ -f "$CREDS" ]]; then
+  set -a; source "$CREDS"; set +a
+  M_SUB_PWD="${MOSQUITTO_PASSWORD_backend:-}"
+  M_PUB_PWD="${MOSQUITTO_PASSWORD_vehicle_V1:-}"
+else
+  M_SUB_PWD=""; M_PUB_PWD=""
+fi
+mosquitto_sub -h localhost -p 8883 --cafile "$CA" -u backend -P "$M_SUB_PWD" \
+  -t 'transport/V1/position' -C 1 -W 5 -q 1 &
 SUBPID=$!
 sleep 1
-mosquitto_pub -t "$TMP_TOPIC" -m "pong" -q 1 >/dev/null 2>&1
+mosquitto_pub -h localhost -p 8883 --cafile "$CA" -u vehicle_V1 -P "$M_PUB_PWD" \
+  -t 'transport/V1/position' -m '{"test":"pong"}' -q 1 >/dev/null 2>&1
 if wait "$SUBPID" 2>/dev/null; then
-  echo "OK (pub/sub fonctionnel)"
+  echo "OK (pub/sub TLS 8883 + ACL fonctionnels)"
 else
-  echo "ECHEC - test pub/sub"
+  echo "ECHEC - test pub/sub TLS (vérifier $CREDS et journalctl -u mosquitto)"
 fi
 
 echo "========================================================="
 echo ""
 echo "Installation terminée. Étapes suivantes :"
-echo "  1) cd backend && npm install && cp .env.example .env && npm start"
+echo "  1) cd backend && npm install && cp .env.example .env"
+echo "     (renseigner MQTT_PASSWORD/JWT_SECRET depuis config/mosquitto/credentials.generated.env)"
+echo "     puis npm start"
 echo "  2) cd ../dashboard-operateur && npm install && npm run dev"
+echo "     (VITE_OPERATOR_TOKEN=<jeton minté : node tools/mint-token.js --role operator>)"
 echo "  3) Servir la PWA : cd ../pwa-usager && python3 -m http.server 8000"
-echo "  4) Simuler des véhicules : cd ../backend && npm run simulate -- --vehicles 5"
+echo "  4) Simuler un véhicule (ACL : un compte par véhicule) :"
+echo "     cd ../backend && npm run simulate -- --vehicles 1 --username vehicle_V1 --password \"\$MOSQUITTO_PASSWORD_vehicle_V1\""

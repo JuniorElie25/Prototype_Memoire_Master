@@ -7,6 +7,7 @@ dist/
 # Environnement / secrets
 .env
 *.env.local
+config/mosquitto/credentials*.env
 
 # Données locales machine
 .health/

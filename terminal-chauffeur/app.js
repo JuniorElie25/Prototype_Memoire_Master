@@ -10,6 +10,7 @@ const SAME_ORIGIN = location.protocol === 'https:' || location.port === '3001';
 const SERVER = SAME_ORIGIN ? location.origin : `http://${HOST}:3001`;
 
 const BUFFER_KEY = 'terminal-chauffeur:pending';
+const TOKEN_KEY = 'terminal-chauffeur:token';
 const BUFFER_MAX = 1000;
 const CUTOFF_MS = 6 * 3600 * 1000; // purge des positions de plus de 6 h
 
@@ -35,6 +36,7 @@ const els = {
   selInterval: $('sel-interval'),
   selMode: $('sel-mode'),
   selBoot: $('sel-boot'),
+  selToken: $('sel-token'),
   btnBoot: $('btn-boot'),
   btnCut: $('btn-cut'),
   overlay: $('overlay'),
@@ -42,6 +44,7 @@ const els = {
 
 const state = {
   vehicleId: null,
+  token: localStorage.getItem(TOKEN_KEY) || '', // jeton JWT driver (auth Socket.IO)
   line: null, // { id, name, color, waypoints }
   waypoints: [],
   socket: null,
@@ -312,12 +315,18 @@ function connect() {
     reconnection: true,
     reconnectionDelay: 2000,
     reconnectionDelayMax: 10000,
+    auth: { token: state.token }, // middleware JWT côté serveur
   });
 
   state.socket.on('connect', () => {
     setConnection(true, 'Serveur connecté');
     state.socket.emit('terminal:register', { vehicleId: state.vehicleId });
     flushBuffer();
+  });
+
+  state.socket.on('connect_error', (err) => {
+    // Jeton manquant/invalide : le serveur refuse la connexion (401 JWT).
+    setConnection(false, `Connexion refusée : ${err.message}`);
   });
 
   state.socket.on('disconnect', () => {
@@ -341,6 +350,11 @@ function connect() {
     if (!ack?.ok) {
       console.warn('Position rejetée :', ack?.errors);
     }
+  });
+
+  state.socket.on('terminal:error', (err) => {
+    // Ex. : jeton driver d'un autre véhicule (anti-usurpation côté serveur)
+    setConnection(false, `Terminal : ${err.message}`);
   });
 
   state.socket.on('driver:message', (msg) => showBanner(msg));
@@ -418,6 +432,8 @@ function populateSelectors(data) {
 
 function start(vehicleId) {
   state.vehicleId = vehicleId;
+  state.token = els.selToken.value.trim() || state.token;
+  localStorage.setItem(TOKEN_KEY, state.token);
   localStorage.setItem('terminal-chauffeur:vehicle', vehicleId);
   els.overlay.classList.add('hidden');
   els.vehicleTitle.textContent = vehicleId;
@@ -431,6 +447,7 @@ async function init() {
   loadBuffer();
   pruneBuffer();
   renderBuffer();
+  els.selToken.value = state.token;
 
   const urlVehicle = new URLSearchParams(location.search).get('vehicleId');
   const savedVehicle = localStorage.getItem('terminal-chauffeur:vehicle');
@@ -455,6 +472,10 @@ async function init() {
 
 // ---------- Contrôles ----------
 els.btnBoot.addEventListener('click', () => {
+  if (!els.selToken.value.trim()) {
+    els.connText.textContent = 'Jeton d\'accès requis (voir mint-token.js)';
+    return;
+  }
   if (els.selBoot.value) start(els.selBoot.value);
 });
 

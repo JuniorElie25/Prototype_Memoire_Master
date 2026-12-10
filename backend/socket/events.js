@@ -1,6 +1,7 @@
 import { Server } from 'socket.io';
 import { validatePosition } from '../utils/validate.js';
 import { vehicleConfig, vehiclesById } from '../config/index.js';
+import { verifyToken, ROLES } from '../auth/jwt.js';
 
 export function setupSocket(httpServer, { log, publish, redis } = {}) {
   const io = new Server(httpServer, {
@@ -9,12 +10,38 @@ export function setupSocket(httpServer, { log, publish, redis } = {}) {
     pingTimeout: 20000,
   });
 
+  // Authentification par jeton JWT à la connexion : le client fournit
+  // `auth: { token }` dans le handshake. Sans jeton valide, la connexion
+  // est refusée (anti-usurpation).
+  io.use((socket, next) => {
+    const token = socket.handshake.auth?.token;
+    if (!token) {
+      return next(new Error('jeton manquant (auth.token)'));
+    }
+    const { ok, payload, error } = verifyToken(token);
+    if (!ok) {
+      return next(new Error(`jeton invalide : ${error}`));
+    }
+    socket.auth = payload;
+    next();
+  });
+
+  // Un terminal chauffeur ne peut agir que pour le véhicule de son jeton.
+  const canDrive = (socket, vehicleId) =>
+    socket.auth?.role === ROLES.DRIVER && socket.auth.vehicleId === vehicleId;
+
   io.on('connection', (socket) => {
-    log?.(`[socket] client connecté : ${socket.id}`);
+    log?.(`[socket] client connecté : ${socket.id} (rôle ${socket.auth?.role})`);
 
     // Le terminal chauffeur s'identifie et rejoint la salle de son véhicule.
     socket.on('terminal:register', async (payload) => {
       const vehicleId = payload?.vehicleId;
+      if (!canDrive(socket, vehicleId)) {
+        socket.emit('terminal:error', {
+          message: `jeton driver requis pour le véhicule : ${vehicleId}`,
+        });
+        return;
+      }
       const vehicle = vehiclesById[vehicleId];
       if (!vehicle) {
         socket.emit('terminal:error', {
@@ -51,6 +78,13 @@ export function setupSocket(httpServer, { log, publish, redis } = {}) {
     // rejoindre le pipeline standard (dédoublonnage, Mongo, Redis, position:update).
     socket.on('terminal:position', (payload) => {
       const vehicleId = payload?.vehicleId;
+      if (!canDrive(socket, vehicleId)) {
+        socket.emit('terminal:ack', {
+          ok: false,
+          errors: [`jeton driver requis pour le véhicule : ${vehicleId}`],
+        });
+        return;
+      }
       if (!vehiclesById[vehicleId]) {
         socket.emit('terminal:ack', {
           ok: false,

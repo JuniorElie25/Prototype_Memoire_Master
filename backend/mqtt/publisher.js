@@ -1,17 +1,16 @@
 import mqtt from 'mqtt';
+import { mqttClientOptions } from './client-options.js';
 
 // Émetteur MQTT côté serveur : relais des positions du terminal chauffeur
 // (transport/{vehicleId}/position) et des annonces opérateur
 // (command/{vehicleId}/announcement).
 export function createPublisher({ log } = {}) {
-  const url = process.env.MQTT_URL || 'mqtt://localhost:1883';
+  const url = process.env.MQTT_URL || 'mqtts://localhost:8883';
 
   const client = mqtt.connect(url, {
     clientId: 'prototype-backend-pub',
     clean: true,
-    keepalive: 60,
-    reconnectPeriod: 10000,
-    protocolVersion: 4,
+    ...mqttClientOptions(),
   });
 
   const publish = (topic, payload, opts = {}) =>

@@ -104,7 +104,17 @@
     <div class="overlay-card">
       <h2>Quel véhicule pour ce terminal ?</h2>
       <select id="sel-boot"></select>
+      <input
+        id="sel-token"
+        type="password"
+        placeholder="Jeton d'accès chauffeur (JWT)"
+        autocomplete="off"
+      />
       <button id="btn-boot" class="btn primary">Démarrer</button>
+      <p class="muted small">
+        Jeton obtenu côté serveur :
+        <code>node backend/tools/mint-token.js --role driver --vehicle V1</code>
+      </p>
     </div>
   </div>
 

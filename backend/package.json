@@ -8,15 +8,20 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "simulate": "node tools/simulate.js",
-    "latency": "node tools/latency-check.js"
+    "latency": "node tools/latency-check.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "mint-token": "node tools/mint-token.js",
+    "test-spoofing": "node tools/test-spoofing.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "ioredis": "^5.4.1",
-    "mongodb": "^6.8.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^7.10.0",
     "mqtt": "^5.10.1",
+    "qs": "^6.17.2",
     "socket.io": "^4.7.5",
     "socket.io-client": "^4.7.5"
   }

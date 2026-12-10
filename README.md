@@ -199,12 +199,27 @@ Protocoles détaillés dans `tests/README.md` :
 | S5 | Terminal limité (PWA, 2-4 Go RAM) | Chrome DevTools / PageSpeed |
 | S6 | Disponibilité 48 h | `systemctl`, `/api/system/status` |
 
+## Sécurité (corrections PRD 2026-12-10 — voir `RAPPORT_CORRECTIONS.md`)
+
+- Broker Mosquitto : TLS obligatoire sur **8883** (1883 fermé), `allow_anonymous
+  false` + `password_file`, **ACL par véhicule** (`config/mosquitto/acl`) ;
+  provisionnement via `sudo bash scripts/setup-mosquitto.sh`.
+- Socket.IO : middleware JWT à la connexion (`auth: { token }`) ; un terminal
+  `driver` ne peut agir que pour le `vehicleId` de son jeton.
+- API REST : routes d'écriture protégées (jeton rôle `operator`, 401/403) ;
+  routes de lecture publiques (PWA usager). Jetons mintés via
+  `node backend/tools/mint-token.js --role <driver|operator|viewer>`.
+- Traitement hors ordre (S3) : **toute position valide est écrite dans
+  MongoDB** (index unique `{ vehicleId, timestamp }` = dédoublonnage) ; Redis
+  et Socket.IO ne sont mis à jour que si le timestamp est plus récent
+  (`stats.reordered` sinon, sans perte).
+- Validation : horodatage à plus de **24 h dans le passé** rejeté (60 s dans le
+  futur toujours rejeté).
+- Test d'usurpation : `node backend/tools/test-spoofing.js --mode after`.
+
 ## Limites connues (prototype)
 
-- `allow_anonymous true` : à restreindre en production (password_file).
-- Pas d'authentification sur l'API REST ni Socket.IO.
-- Dédoublonnage strict par timestamp + **contrôle de continuité** : un message
-  antérieur à la dernière position connue est rejeté (`stats.reordered`) — le
-  flush store-and-forward reste chronologique et n'est pas affecté.
+- Certificats auto-signés en développement (Let's Encrypt recommandé en
+  production) ; `JWT_SECRET` de secours hors production uniquement.
 - Le front-end marque un véhicule inactif après 2 min sans position reçue
   (seuil `STALE_MS`).

@@ -68,7 +68,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { COLORS, SERVER } from './config.js';
+import { COLORS, SERVER, OPERATOR_TOKEN } from './config.js';
 
 const props = defineProps({
   vehicles: { type: Array, default: () => [] },
@@ -90,7 +90,11 @@ async function send(id) {
   try {
     const res = await fetch(`${SERVER}/api/vehicles/${id}/message`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        // Route d'écriture protégée : jeton JWT rôle operator (401/403 sinon)
+        ...(OPERATOR_TOKEN ? { Authorization: `Bearer ${OPERATOR_TOKEN}` } : {}),
+      },
       body: JSON.stringify({ text, operator: 'Opérateur' }),
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
