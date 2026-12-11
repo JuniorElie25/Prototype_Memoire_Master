@@ -1,0 +1,4 @@
+T0=2026-12-11T12:13:02Z demarrage sims (broker deja down)
+CUT_S=2026-12-11T12:13:02Z broker inactif (arret involontaire)
+CUT_E=2026-12-11T12:19:42Z sims reconnectes, rejeu en cours
+FIN prevue ~2026-12-11T12:55:02Z (42 min)

@@ -1,0 +1,9 @@
+Période nominale : 10000 ms | analyse le 2026-12-11T12:59:21.486Z
+V1: positions=251 (attendu sur la plage ≈ 252) écart_max=10879 ms trous=0 manquantes≈0 doublons=0 rejouées=38 retard_max=392152 ms | dans la coupure : 40/40
+V2: positions=251 (attendu sur la plage ≈ 252) écart_max=10332 ms trous=0 manquantes≈0 doublons=0 rejouées=38 retard_max=392023 ms | dans la coupure : 40/40
+V3: positions=251 (attendu sur la plage ≈ 252) écart_max=10880 ms trous=0 manquantes≈0 doublons=0 rejouées=38 retard_max=391344 ms | dans la coupure : 40/40
+V4: positions=251 (attendu sur la plage ≈ 252) écart_max=10291 ms trous=0 manquantes≈0 doublons=0 rejouées=38 retard_max=391497 ms | dans la coupure : 40/40
+V5: positions=251 (attendu sur la plage ≈ 252) écart_max=10853 ms trous=0 manquantes≈0 doublons=0 rejouées=38 retard_max=392588 ms | dans la coupure : 39/40
+RÉSULTAT : aucun trou détecté (écarts ≤ 1,5 × période).
+Latence émission->réception (hors rejeu) : n=1065 p50=2 ms p95=6 ms max=11951 ms
+1255

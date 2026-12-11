@@ -1,0 +1,9 @@
+==> /home/sysprobs/memoire/preuves/v2/s3/sim_V1.log <==
+2026-12-11T12:19:42.965Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-11T12:19:42.965Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-11T12:54:59.894Z [sim] fin de simulation après 42 min. Émis : 251, perdus : 0, flushés : 0
+
+==> /home/sysprobs/memoire/preuves/v2/s3/sim_V3.log <==
+2026-12-11T12:19:42.956Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-11T12:19:42.956Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-11T12:55:00.739Z [sim] fin de simulation après 42 min. Émis : 251, perdus : 0, flushés : 0
