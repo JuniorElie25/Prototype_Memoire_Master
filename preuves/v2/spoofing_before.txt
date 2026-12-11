@@ -1,0 +1,16 @@
+Mode : before (avant sécurisation : les 4 vecteurs réussissent — démonstration de la vulnérabilité)
+Broker : mqtt://localhost:1883   API/Socket : http://localhost:3001
+
+2026-12-11T13:19:04.998Z [spoof] MQTT : connexion REFUSÉE (connect ECONNREFUSED 127.0.0.1:1883)
+✗ MQTT publish anonyme transport/V1/position -> REFUSÉ (INATTENDU pour le mode before)
+2026-12-11T13:19:05.452Z [spoof] Socket.IO : connexion REFUSÉE (jeton manquant (auth.token))
+✗ Socket.IO sans jeton JWT -> REFUSÉ (INATTENDU pour le mode before)
+2026-12-11T13:19:05.821Z [spoof] REST : POST sans jeton -> HTTP 401
+✗ POST /api/vehicles/V1/message sans Authorization -> REFUSÉ (INATTENDU pour le mode before)
+2026-12-11T13:19:06.127Z [spoof] MQTT authentifié : connexion REFUSÉE (connect ECONNREFUSED 127.0.0.1:1883)
+✗ MQTT authentifié V1 -> vehicleId V2 dans le message (usurpation par le contenu) -> REFUSÉ (INATTENDU pour le mode before)
+
+RÉSULTAT : comportement inattendu pour le mode before.
+{"_id":"6b1bf29fec1684b9102ef6b6","vehicleId":"V2","location":{"type":"Point","coordinates":[-4.010603703825414,5.330544907240057]},"speed":25,"synced":true,"timestamp":"2026-12-11T12:54:55.738Z","receivedAt":"2026-12-11T12:54:55.740Z"}
+{"_id":"6b1bf295ec1684b9102ef6b1","vehicleId":"V2","location":{"type":"Point","coordinates":[-4.0102358229760195,5.331050743407973]},"speed":25,"synced":true,"timestamp":"2026-12-11T12:54:45.704Z","receivedAt":"2026-12-11T12:54:45.705Z"}
+{"_id":"6b1bf28bec1684b9102ef6ac","vehicleId":"V2","location":{"type":"Point","coordinates":[-4.0098679421266255,5.3315565795758895]},"speed":25,"synced":true,"timestamp":"2026-12-11T12:54:35.692Z","receivedAt":"2026-12-11T12:54:35.694Z"}
