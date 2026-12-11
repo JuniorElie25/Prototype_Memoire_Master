@@ -1,0 +1,4 @@
+GET /: 200
+index: 200
+manifest: 200
+sw: 200

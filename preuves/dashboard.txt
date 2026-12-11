@@ -1,0 +1,9 @@
+npm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+  VITE v5.4.21  ready in 568 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://10.0.2.15:5173/
+GET /: 200

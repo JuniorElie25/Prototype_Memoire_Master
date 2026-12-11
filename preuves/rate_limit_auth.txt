@@ -1,0 +1,22 @@
+--- 12 POST sans jeton (seuil 10/60s attendu) ---
+401 401 401 401 401 401 401 401 401 401 429 429 
+--- jeton operator ---
+/home/sysprobs/memoire/backend/node_modules/jsonwebtoken/sign.js:107
+    throw err;
+    ^
+
+Error: secretOrPrivateKey must have a value
+    at module.exports [as sign] (/home/sysprobs/memoire/backend/node_modules/jsonwebtoken/sign.js:111:20)
+    at [eval]:1:52
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.24.0
+POST avec jeton operator: 429
+--- GET vehicles public ---
+GET vehicles: 200

@@ -1,0 +1,3 @@
+S1 - 5 vehicules, 150 s, intervalle 2000 ms, 2026-12-11T00:39:49Z
+attendu ~75 pos/vehicule, recu: V1=79 V2=78 V3=79 V4=79 V5=78
+perte: 0, doublons: 0

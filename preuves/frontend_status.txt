@@ -1,0 +1,11 @@
+--- ports ---
+LISTEN 0      100          0.0.0.0:8883       0.0.0.0:*                                         
+LISTEN 0      511                *:3001             *:*    users:(("MainThread",pid=6925,fd=25))
+--- frontend ---
+GET /: 
+
+sw.js: 
+--- API ---
+{"lines":{"L1":{"name":"Ligne 1 - Centre-Ville","color":"#0b7a3b","waypoints":[[5.3364,-4.0266],[5.344,-4.019],[5.349,-4.012],[5.341,-4.003],[5.33,-4.011],[5.323,-4.02]]},"L2":{"name":"Ligne 2 - Aéro
+status: 200
+{"broker":true,"ts":"2026-12-11T01:25:47.466Z","counts":{"normal":5},"vehicles":[{"id":"V1","line":"L1","label":"Bus 1","last":{"vehicleId":"V1","latitude":5.346634862831093,"longitude":-4.01531119203

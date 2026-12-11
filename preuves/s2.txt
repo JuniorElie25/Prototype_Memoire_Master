@@ -1,0 +1,3 @@
+S2 - 5 vehicules, 300 s, intervalle 2000 ms, latence 500 ms, pertes 20 pct, 2026-12-11T00:51:13Z
+recu: V1=124 V2=127 V3=118 V4=127 V5=122
+V1 ecart_max_ms=4511, doublons=0 (retransmission QoS 1)

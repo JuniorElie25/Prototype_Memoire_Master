@@ -1,0 +1,13 @@
+tail: cannot open '8' for reading: No such file or directory
+==> /tmp/frontend.log <==
+npm error code ENOENT
+npm error syscall open
+npm error path /home/sysprobs/memoire/pwa-usager/package.json
+npm error errno -2
+npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/home/sysprobs/memoire/pwa-usager/package.json'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error A complete log of this run can be found in: /home/sysprobs/.npm/_logs/2026-12-11T01_28_08_073Z-debug-0.log
+GET /: 
+manifest: 
+sw.js: 

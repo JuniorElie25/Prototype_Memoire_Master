@@ -1,0 +1,2 @@
+positions: 1207 ecart_max_ms: 3725
+doublons: 0
