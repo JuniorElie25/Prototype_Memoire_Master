@@ -1,14 +1,14 @@
 Mode : after (sécurisé : les 4 vecteurs doivent être REFUSÉS)
 Broker : mqtts://localhost:8883   API/Socket : http://localhost:3001
 
-2026-12-11T13:23:27.906Z [spoof] MQTT : connexion REFUSÉE (Connection refused: Not authorized)
+2026-12-11T13:25:01.956Z [spoof] MQTT : connexion REFUSÉE (Connection refused: Not authorized)
 ✓ MQTT publish anonyme transport/V1/position -> REFUSÉ (conforme au mode after)
-2026-12-11T13:23:28.300Z [spoof] Socket.IO : connexion REFUSÉE (jeton manquant (auth.token))
+2026-12-11T13:25:02.317Z [spoof] Socket.IO : connexion REFUSÉE (jeton manquant (auth.token))
 ✓ Socket.IO sans jeton JWT -> REFUSÉ (conforme au mode after)
-2026-12-11T13:23:28.702Z [spoof] REST : POST sans jeton -> HTTP 401
+2026-12-11T13:25:02.660Z [spoof] REST : POST sans jeton -> HTTP 401
 ✓ POST /api/vehicles/V1/message sans Authorization -> REFUSÉ (conforme au mode after)
-2026-12-11T13:23:29.081Z [spoof] MQTT authentifié : publish sur transport/V1/position accepté par le broker (attendu : l'ACL ne contrôle pas le contenu)
-2026-12-11T13:23:33.589Z [spoof] Serveur : aucune position usurpée enregistrée pour V2 (rejetée par le contrôle topic/vehicleId)
+2026-12-11T13:25:03.030Z [spoof] MQTT authentifié : publish sur transport/V1/position accepté par le broker (attendu : l'ACL ne contrôle pas le contenu)
+2026-12-11T13:25:07.147Z [spoof] Serveur : aucune position usurpée enregistrée pour V2 (rejetée par le contrôle topic/vehicleId)
 ✓ MQTT authentifié V1 -> vehicleId V2 dans le message (usurpation par le contenu) -> REFUSÉ (conforme au mode after)
 
 RÉSULTAT : tous les vecteurs d'usurpation sont refusés — prototype sécurisé.
