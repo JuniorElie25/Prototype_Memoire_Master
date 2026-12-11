@@ -1,0 +1,19 @@
+--- ports ---
+LISTEN 0      5            0.0.0.0:3000       0.0.0.0:*    users:(("python3",pid=13799,fd=3))    
+LISTEN 0      100          0.0.0.0:8883       0.0.0.0:*                                          
+LISTEN 0      511                *:3001             *:*    users:(("MainThread",pid=57659,fd=24))
+--- frontend ---
+GET /: 200
+{
+  "name": "SuiviBus — transports en temps réel",
+  "short_name": "SuiviBus",
+  "description": "Suivi en temps réel des bus urbains",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "disp
+sw.js: 404
+--- API ---
+{"lines":{"L1":{"name":"Ligne 1 - Centre-Ville","color":"#0b7a3b","waypoints":[[5.3364,-4.0266],[5.344,-4.019],[5.349,-4.012],[5.341,-4.003],[5.33,-4.011],[5.323,-4.02]]},"L2":{"name":"Ligne 2 - Aéro
+status: 200
+{"broker":true,"ts":"2026-12-11T14:11:11.220Z","counts":{"coupure":5},"vehicles":[{"id":"V1","line":"L1","label":"Bus 1","last":{"vehicleId":"V1","latitude":5.348451396670621,"longitude":-4.0127680446

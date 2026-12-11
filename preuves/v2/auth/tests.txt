@@ -1,0 +1,53 @@
+▶ auth Socket.IO + REST (serveur réel, mocks)
+  ✔ connexion Socket.IO sans jeton -> refusée (connect_error) (135.376806ms)
+  ✔ connexion avec jeton invalide -> refusée (48.429253ms)
+  ✔ connexion viewer valide -> acceptée (20.99583ms)
+  ✔ terminal driver V2 ne peut pas s'enregistrer pour V1 (anti-usurpation) (36.229881ms)
+  ✔ terminal driver V1 s'enregistre pour V1 -> terminal:config reçu (23.579406ms)
+  ✔ terminal driver V2 ne peut pas publier de position pour V1 (19.902172ms)
+  ✔ POST message sans jeton -> 401 (88.737801ms)
+  ✔ POST message avec jeton driver -> 403 (rôle operator requis) (17.120182ms)
+  ✔ POST message avec jeton operator -> 201 (14.034272ms)
+  ✔ GET /api/vehicles reste publique (PWA usager) (9.805332ms)
+✔ auth Socket.IO + REST (serveur réel, mocks) (521.707768ms)
+✔ limiteur : au-delà du seuil refusé, puis nouvelle fenêtre (2.267193ms)
+✔ limiteur : nettoyage des entrées expirées (0.847917ms)
+✔ POST /message : 429 au-delà du seuil, même avec un jeton operator valide (287.036755ms)
+✔ POST /message : le seuil s'applique aussi aux essais SANS jeton (borne le brute-force) (30.133827ms)
+✔ Socket.IO : handshakes limités par IP (150.066426ms)
+✔ Socket.IO : inondation de terminal:position bornée par connexion (438.398278ms)
+✔ message récent : écrit Mongo + Redis + Socket.IO, accepted++ (4.224772ms)
+✔ message arrivé en retard (rejeu S3) : TOUJOURS écrit dans Mongo, mais reordered++ sans Redis ni Socket.IO (0.546174ms)
+✔ doublon exact (vehicleId + timestamp) : rejeté par index unique, duplicates++ (0.390193ms)
+✔ message invalide : rejected++ avec raison, aucune écriture (0.354624ms)
+✔ message à plus de 24 h dans le passé : rejected++, aucune écriture (0.759213ms)
+✔ payload non JSON : rejected++ (1.170979ms)
+✔ amorçage depuis Redis : si la dernière position connue en cache est plus récente, le message est reordered mais enregistré (0.812512ms)
+✔ accepted + reordered = received - rejected - duplicates (aucune perte hors-ordre) (1.079501ms)
+✔ vehicleId du message ≠ vehicleId du topic : rejeté, aucune écriture ni diffusion (0.824524ms)
+✔ vehicleId du message = vehicleId du topic : accepté (0.754554ms)
+✔ topic mal formé « transport » : rejeté sans exception (0.843264ms)
+✔ topic mal formé « transport/V1 » : rejeté sans exception (0.125912ms)
+✔ topic mal formé « V1 » : rejeté sans exception (0.344156ms)
+✔ topic mal formé «  » : rejeté sans exception (0.10079ms)
+✔ topic mal formé « transport//position » : rejeté sans exception (0.088233ms)
+✔ topic mal formé « transport/V1/position/extra » : rejeté sans exception (0.107967ms)
+✔ topic mal formé « command/V1/position » : rejeté sans exception (0.088977ms)
+✔ topic mal formé « transport/V1/status » : rejeté sans exception (0.085648ms)
+✔ vehicleIdFromTopic : extraction stricte (0.162176ms)
+✔ invariant : accepted + reordered + duplicates + rejected = received (avec rejets de topic) (0.355712ms)
+✔ position valide acceptée (1.710957ms)
+✔ timestamp à plus de 24 h dans le passé est rejeté (anti-injection historique) (0.350962ms)
+✔ timestamp à 1 h dans le passé reste accepté (rejeu store-and-forward S3) (0.345851ms)
+✔ timestamp à plus de 60 s dans le futur est rejeté (1.64737ms)
+✔ constantes de dérive exportées : 60 s futur, 24 h passé (0.629347ms)
+✔ coordonnées invalides rejetées (0.5293ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4227.148533
+2026-12-11T13:53:40Z

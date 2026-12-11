@@ -1,0 +1,4 @@
+Période nominale : 1000 ms | analyse le 2026-12-11T13:34:27.927Z
+V1: positions=292 (attendu sur la plage ≈ 300) écart_max=1259 ms trous=0 manquantes≈0 doublons=0 rejouées=0 retard_max=22 ms
+RÉSULTAT : aucun trou détecté (écarts ≤ 1,5 × période).
+Latence émission->réception (hors rejeu) : n=292 p50=1 ms p95=4 ms max=22 ms

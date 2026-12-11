@@ -1,0 +1,14 @@
+Période nominale : 1000 ms | analyse le 2026-12-11T13:42:09.185Z
+V1: positions=294 (attendu sur la plage ≈ 299) écart_max=1591 ms trous=1 manquantes≈1 doublons=0 rejouées=0 retard_max=16 ms
+   trou 2026-12-11T13:39:52.742Z -> 2026-12-11T13:39:54.333Z (1591 ms, ≈ 1 manquantes)
+V2: positions=294 (attendu sur la plage ≈ 300) écart_max=1507 ms trous=1 manquantes≈1 doublons=0 rejouées=0 retard_max=14 ms
+   trou 2026-12-11T13:39:52.831Z -> 2026-12-11T13:39:54.338Z (1507 ms, ≈ 1 manquantes)
+V3: positions=294 (attendu sur la plage ≈ 299) écart_max=1508 ms trous=1 manquantes≈1 doublons=0 rejouées=0 retard_max=11 ms
+   trou 2026-12-11T13:39:52.831Z -> 2026-12-11T13:39:54.339Z (1508 ms, ≈ 1 manquantes)
+V4: positions=293 (attendu sur la plage ≈ 299) écart_max=1579 ms trous=1 manquantes≈1 doublons=0 rejouées=0 retard_max=25 ms
+   trou 2026-12-11T13:39:52.761Z -> 2026-12-11T13:39:54.340Z (1579 ms, ≈ 1 manquantes)
+V5: positions=294 (attendu sur la plage ≈ 299) écart_max=1574 ms trous=1 manquantes≈1 doublons=0 rejouées=0 retard_max=22 ms
+   trou 2026-12-11T13:39:52.764Z -> 2026-12-11T13:39:54.338Z (1574 ms, ≈ 1 manquantes)
+RÉSULTAT : trous détectés.
+Latence émission->réception (hors rejeu) : n=1469 p50=2 ms p95=5 ms max=25 ms
+1469

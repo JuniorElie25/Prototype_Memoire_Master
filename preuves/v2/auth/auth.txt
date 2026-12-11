@@ -1,0 +1,4 @@
+--- POST avec jeton invalide (attendu 401) ---
+HTTP 000
+Rôle invalide. Choisir parmi : driver, operator, viewer
+POST jeton invalide: HTTP 000
