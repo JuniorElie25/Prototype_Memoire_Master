@@ -12,6 +12,9 @@ config/mosquitto/credentials*.env
 # Données locales machine
 .health/
 
+# Inbox SQLite durable du backend (données locales, jamais versionnées)
+backend/data/
+
 # Journaux
 *.log
 
