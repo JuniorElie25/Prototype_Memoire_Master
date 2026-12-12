@@ -1,0 +1,1 @@
+{"vehicleId":"V1","latitude":5.348305777461698,"longitude":-4.012971911553623,"speed":25,"synced":true,"timestamp":"2026-12-12T11:06:19.989Z","receivedAt":"2026-12-12T11:06:20.058Z"}

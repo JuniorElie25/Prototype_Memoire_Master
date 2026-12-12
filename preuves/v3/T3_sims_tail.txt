@@ -1,0 +1,5 @@
+2026-12-12T11:12:29.019Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.741Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:29.064Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.897Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.748Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0

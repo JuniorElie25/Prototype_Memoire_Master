@@ -1,0 +1,12 @@
+documents=145 | timestamps distincts=144 | doublons=1
+  V1 positions=29
+  V2 positions=29
+  V3 positions=29
+  V4 positions=29
+  V5 positions=29
+latence emission->persistance ms: n=145 min=21 p50=59 p95=106 max=185 moy=63.0
+  V1 n=29 ecart_max_ms=10013
+  V2 n=29 ecart_max_ms=10012
+  V3 n=29 ecart_max_ms=10037
+  V4 n=29 ecart_max_ms=10013
+  V5 n=29 ecart_max_ms=10013

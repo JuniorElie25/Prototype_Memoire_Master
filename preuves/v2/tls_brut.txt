@@ -1,0 +1,95 @@
+Connecting to 127.0.0.1
+Can't use SSL_get_servername
+depth=1 CN=Fleet Tracker CA
+verify return:1
+depth=0 CN=localhost
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=localhost
+   i:CN=Fleet Tracker CA
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec 10 16:56:31 2026 GMT; NotAfter: Dec 10 16:56:31 2027 GMT
+ 1 s:CN=Fleet Tracker CA
+   i:CN=Fleet Tracker CA
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec 10 16:30:13 2026 GMT; NotAfter: Dec 10 16:30:13 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDGzCCAgOgAwIBAgIUEP1uGpoqTq18/oUEW7U5Z9gOiW0wDQYJKoZIhvcNAQEL
+BQAwGzEZMBcGA1UEAwwQRmxlZXQgVHJhY2tlciBDQTAeFw0yNjEyMTAxNjU2MzFa
+Fw0yNzEyMTAxNjU2MzFaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZI
+hvcNAQEBBQADggEPADCCAQoCggEBAMmjxXTYYncb12NS7eWImUekgVT2t5E0V9Vr
+knryYrFk/hSFCL2aTrb3ykVxAgseQbT81REZw8irgPld3lVUZibLzf7viRuY2V0Y
+MGAnUN042AYYKhzaxWbUrdnsy4BA02aI5lggaFXHR0tBkIMh5yC7gR6zClwB0yQZ
+gV3F78MzVtajPEtVp2vIXAVOFMH7EeCCxwH//uG+ljrmqvS8w2uMhrUlIOnCrXON
+oEe7cUzNacmXHiytRiiA9EMVJA59trSnqbqaWQhDRm0cvjUXusQeGOiRiEqgmiel
+t6M+FDeeJ90rWE2J8q06OYKanJKnZI50oGG9RwJ5laqEKppa2CsCAwEAAaNeMFww
+GgYDVR0RBBMwEYIJbG9jYWxob3N0hwR/AAABMB0GA1UdDgQWBBTawb9qqn8wC/Hv
+/OdeUSLXool4hzAfBgNVHSMEGDAWgBSZsr9IbdQnjlRxbkCc+2rB9EgnnDANBgkq
+hkiG9w0BAQsFAAOCAQEAfGbc6MasJ4HG5RTc0Tse6cXN48+mi0tC4h2jUoq//kq8
+5bgau/m8akJl0R4QITf0NsGu07coOcWlsbyX8tLFuGwTb063jIfDGqDzwndQRQBk
+axaeNstA3mAckpNg55nrVtQP+kX+B8PixGjkOrZqXk23G0HanGo6uLOk2Jbg79Mh
+wYtS4LoyIUPJ9uYnDx2WXit1Bx61ldqYiS4olYja1D8KWVMWrWUTEEa5Y7/A1POY
+KnB49O/HspqG4IrD5ewPooM6JPTfL53ht+YbqvBHPTq3gYtSONkzOiftF+5arC2r
+ujD7ti02XUd+TBg57vpZ+i6wBO9ZyYk/0vmsTBlHrQ==
+-----END CERTIFICATE-----
+subject=CN=localhost
+issuer=CN=Fleet Tracker CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 3243 bytes and written 1613 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+DONE
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 1164A1CD9796B5936AAF093F2F2F3F7A7D9099BCDB5A806FF8F88ADDCFDBB617
+    Session-ID-ctx: 
+    Resumption PSK: CB15B39AEFA26473490D0E6542AA6264AD0ACFDB1E1ACE721CBAEF6542C1D44275CD8EF618874B5526EA689B87637591
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - d4 fa 31 ad 0c e9 f1 58-b4 65 d6 6d 7c aa 16 02   ..1....X.e.m|...
+    0010 - e5 e8 78 a1 e8 de 10 be-08 1b e4 c2 2d 4f c2 59   ..x.........-O.Y
+    0020 - 02 ec b5 a6 11 1d a8 e3-30 56 f2 50 7f 26 35 a3   ........0V.P.&5.
+    0030 - d5 fb fd da 3a f0 f1 58-49 68 91 d6 e5 72 72 34   ....:..XIh...rr4
+    0040 - ec fe 0d 4d 97 58 75 fb-dd d1 fb ac a2 6e fc 53   ...M.Xu......n.S
+    0050 - a3 80 ed ae 08 47 da 09-97 fb 40 03 e5 85 d0 4a   .....G....@....J
+    0060 - 83 17 84 3a 02 db 71 1f-ef 57 67 f4 7c 6c d9 7e   ...:..q..Wg.|l.~
+    0070 - a0 bf 01 54 03 63 25 c6-ca 2c 76 9d 33 d0 10 a7   ...T.c%..,v.3...
+    0080 - 9b 42 f4 9a 94 18 26 19-d7 c3 a9 d6 c4 66 da c0   .B....&......f..
+    0090 - 8e 1a 34 22 77 03 8f e8-4c c4 29 fa a9 9d f3 e7   ..4"w...L.).....
+    00a0 - ec 25 c3 1f 84 fc 4f d9-bb 07 5d 01 53 9f 53 cf   .%....O...].S.S.
+    00b0 - e2 92 dc 93 a8 e5 74 18-2d 4b 90 c3 9c 18 70 c0   ......t.-K....p.
+    00c0 - af 57 66 a3 c5 36 7e 98-0b 81 8b 6f e5 c4 d2 19   .Wf..6~....o....
+    00d0 - bd 0b be ed a8 c4 50 f5-0f 3f 0a 4a 2b 62 7c 11   ......P..?.J+b|.
+
+    Start Time: 1797004472
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK

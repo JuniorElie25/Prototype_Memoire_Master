@@ -1,0 +1,18 @@
+===== T5-A (corrige) : usurpation, TLS avec CA, API/Socket sur 3002 =====
+Mode : after (sécurisé : les 4 vecteurs doivent être REFUSÉS)
+Broker : mqtts://localhost:8883   API/Socket : http://localhost:3002
+
+2026-12-12T12:31:57.377Z [spoof] MQTT : connexion REFUSÉE (Connection refused: Not authorized)
+✓ MQTT publish anonyme transport/V1/position -> REFUSÉ (conforme au mode after)
+2026-12-12T12:31:57.761Z [spoof] Socket.IO : connexion REFUSÉE (jeton manquant (auth.token))
+✓ Socket.IO sans jeton JWT -> REFUSÉ (conforme au mode after)
+2026-12-12T12:31:58.102Z [spoof] REST : POST sans jeton -> HTTP 401
+✓ POST /api/vehicles/V1/message sans Authorization -> REFUSÉ (conforme au mode after)
+2026-12-12T12:31:58.476Z [spoof] MQTT authentifié : publish sur transport/V1/position accepté par le broker (attendu : l'ACL ne contrôle pas le contenu)
+2026-12-12T12:32:02.563Z [spoof] Serveur : aucune position usurpée enregistrée pour V2 (rejetée par le contrôle topic/vehicleId)
+✓ MQTT authentifié V1 -> vehicleId V2 dans le message (usurpation par le contenu) -> REFUSÉ (conforme au mode after)
+
+RÉSULTAT : tous les vecteurs d'usurpation sont refusés — prototype sécurisé.
+code de sortie: 0
+===== V2 history : aucune position temoin d'usurpation (spoofed:true) =====
+positions spoofed pour V2 = 0

@@ -1,0 +1,52 @@
+===== V1. Comptages 'Emis' bruts des simulateurs =====
+-- T2 (5 min, 10 s) --
+2026-12-12T11:06:29.696Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+2026-12-12T11:06:29.675Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+2026-12-12T11:06:29.662Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+2026-12-12T11:06:29.684Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+2026-12-12T11:06:29.758Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+-- T3 (3 min, 10 s) --
+2026-12-12T11:12:29.019Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.741Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:29.064Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.897Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.748Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+-- T4 (40 min, 10 s) --
+2026-12-12T12:24:20.841Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:21.103Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:20.262Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:20.990Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:20.656Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+-- T5 charge (2 min, 5 s) --
+2026-12-12T12:29:51.221Z [sim] fin de simulation après 2 min. Émis : 23, perdus : 0, flushés : 0
+2026-12-12T12:29:50.973Z [sim] fin de simulation après 2 min. Émis : 23, perdus : 0, flushés : 0
+2026-12-12T12:29:51.290Z [sim] fin de simulation après 2 min. Émis : 23, perdus : 0, flushés : 0
+2026-12-12T12:29:51.274Z [sim] fin de simulation après 2 min. Émis : 23, perdus : 0, flushés : 0
+2026-12-12T12:29:50.698Z [sim] fin de simulation après 2 min. Émis : 23, perdus : 0, flushés : 0
+===== V2. Fenetres reelles (debut/fin) =====
+T2_debut = 2026-12-12T11:01:27+00:00
+T2_fin = 2026-12-12T11:06:29+00:00
+T3_debut = 2026-12-12T11:09:27+00:00
+T3_fin = 2026-12-12T11:12:29+00:00
+T4_t0 = 2026-12-12T11:44:19+00:00
+T4_coupure_debut = 2026-12-12T11:46:19+00:00
+T4_coupure_fin = 2026-12-12T12:16:20+00:00
+T4_fin = 2026-12-12T12:24:21+00:00
+===== V3. Arithmetique T4 (depuis T4_synthese.txt, preuve figee) =====
+fenetre coupure: 180 positions/vehicule x 5 = 900 attendu
+total MongoDB = 1195 = 5 x 239 ; hors fenetre = 1195 - 900 = 295 (2 min nominal avant + ~8 min apres retablissement)
+rejouees = 180 PAR vehicule (soit 900 au total), doublons = 0
+===== V4. Usurpation : requete sur TOUS les vehicules, collection entiere =====
+docs totaux (collection T5) = 115
+spoofed:true, tous vehicules = 0
+  V1: spoofed=0
+  V2: spoofed=0
+  V3: spoofed=0
+  V4: spoofed=0
+  V5: spoofed=0
+===== V5. Repartition T5 charge par vehicule =====
+  V1 n=23
+  V2 n=23
+  V3 n=23
+  V4 n=23
+  V5 n=23

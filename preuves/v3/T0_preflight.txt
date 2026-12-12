@@ -1,0 +1,41 @@
+===== 0. HORODATAGE / HOST =====
+2026-12-12T10:49:16+00:00
+ubuntu2604
+sysprobs
+Ubuntu 26.04.1 LTS
+v24.24.0
+===== 1. PROCESSUS SUR LE PORT 3001 =====
+UID          PID    PPID  C STIME TTY          TIME CMD
+sysprobs    5229    3757  0 03:56 pts/0    00:00:52 node server.js
+/home/sysprobs/memoire/backend
+node server.js 
+===== 2. VERSION DU DEPOT =====
+707b88de2c077c9cc4e43aabb3e18736e43c908f
+?? backend/scripts/vm-tests/reports/
+origin	https://github.com/JuniorElie25/Prototype_Memoire_Master.git (fetch)
+origin	https://github.com/JuniorElie25/Prototype_Memoire_Master.git (push)
+===== 3. DEPENDANCES =====
+node_modules absent
+===== 4. SERVICES / PORTS =====
+active
+active
+active
+LISTEN 0      100          0.0.0.0:8883       0.0.0.0:*    users:(("mosquitto",pid=5447,fd=5))                     
+LISTEN 0      4096       127.0.0.1:27017      0.0.0.0:*    users:(("mongod",pid=1323,fd=9))                        
+LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:(("redis-server",pid=1227,fd=8))                  
+LISTEN 0      511            [::1]:6379          [::]:*    users:(("redis-server",pid=1227,fd=9))                  
+LISTEN 0      511                *:3001             *:*    users:(("MainThread",pid=5229,fd=23))                   
+===== 5. CERTIFS / AUTH MOSQUITTO (existence seulement) =====
+-rw-r----- 1 mosquitto mosquitto 1383 Dec 10 22:50 /etc/mosquitto/acl
+-rw-r--r-- 1 mosquitto mosquitto 1131 Dec 10 16:30 /etc/mosquitto/certs/ca.crt
+-rw-r----- 1 mosquitto mosquitto  860 Dec 10 22:50 /etc/mosquitto/passwd
+===== 6. EXTRAITS CONFIG SANS SECRETS =====
+listener 8883 0.0.0.0
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/acl
+persistence true
+persistence_location /var/lib/mosquitto/
+.env ABSENT (backend non configuré)
+===== 7. PLACEHOLDERS DANGEREUX ? =====
+aucun placeholder 'change-me' dans .env

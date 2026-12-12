@@ -1,0 +1,2 @@
+documents=115
+latence ms: n=115 p50=27 p95=57 max=77

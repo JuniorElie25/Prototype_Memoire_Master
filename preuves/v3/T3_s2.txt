@@ -1,0 +1,28 @@
+===== A. Nettoyage collection prototype_val (donnees de test uniquement) =====
+restantes=0
+===== B. Netem sur lo : delai 100ms +/-30ms, perte 5% =====
+qdisc netem 8001: root refcnt 2 limit 1000 delay 100ms  30ms loss 5% seed 7184999383080607184
+2026-12-12T11:09:27+00:00
+===== C. 5 simulateurs, 10 s, 3 min, sous netem =====
+2026-12-12T11:12:29+00:00
+===== D. Suppression netem =====
+qdisc noqueue 0: root refcnt 2 
+===== E. Synthese MongoDB (metrique doublons corrigee, par vehicule) =====
+documents=85
+  V1 n=17 distincts=17 doublons=0
+  V2 n=17 distincts=17 doublons=0
+  V3 n=17 distincts=17 doublons=0
+  V4 n=17 distincts=17 doublons=0
+  V5 n=17 distincts=17 doublons=0
+latence emission->persistance ms: n=85 min=136 p50=378 p95=721 max=1086 moy=387.4
+  V1 n=17 ecart_max_ms=10058
+  V2 n=17 ecart_max_ms=10036
+  V3 n=17 ecart_max_ms=10012
+  V4 n=17 ecart_max_ms=10019
+  V5 n=17 ecart_max_ms=10012
+===== F. Extraits sim =====
+2026-12-12T11:12:29.019Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.741Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:29.064Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.897Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0
+2026-12-12T11:12:28.748Z [sim] fin de simulation après 3 min. Émis : 17, perdus : 0, flushés : 0

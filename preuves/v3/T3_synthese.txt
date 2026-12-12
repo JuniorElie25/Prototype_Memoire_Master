@@ -1,0 +1,12 @@
+documents=85
+  V1 n=17 distincts=17 doublons=0
+  V2 n=17 distincts=17 doublons=0
+  V3 n=17 distincts=17 doublons=0
+  V4 n=17 distincts=17 doublons=0
+  V5 n=17 distincts=17 doublons=0
+latence emission->persistance ms: n=85 min=136 p50=378 p95=721 max=1086 moy=387.4
+  V1 n=17 ecart_max_ms=10058
+  V2 n=17 ecart_max_ms=10036
+  V3 n=17 ecart_max_ms=10012
+  V4 n=17 ecart_max_ms=10019
+  V5 n=17 ecart_max_ms=10012

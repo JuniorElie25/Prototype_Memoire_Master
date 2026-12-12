@@ -1,0 +1,24 @@
+==> /home/sysprobs/preuves_session/T2_sim_V1.log <==
+2026-12-12T11:01:29.837Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.841Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.696Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V2.log <==
+2026-12-12T11:01:29.830Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.838Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.675Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V3.log <==
+2026-12-12T11:01:29.781Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.781Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.662Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V4.log <==
+2026-12-12T11:01:29.840Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.841Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.684Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V5.log <==
+2026-12-12T11:01:29.893Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.894Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.758Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0

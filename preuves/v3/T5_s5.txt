@@ -1,0 +1,33 @@
+===== T5-A. Test d'usurpation, mode AFTER (4 vecteurs doivent etre REFUSES) =====
+Mode : after (sécurisé : les 4 vecteurs doivent être REFUSÉS)
+Broker : mqtts://localhost:8883   API/Socket : http://localhost:3001
+
+2026-12-12T12:27:47.249Z [spoof] MQTT : connexion REFUSÉE (self-signed certificate in certificate chain)
+2026-12-12T12:27:47.251Z [spoof] MQTT : connexion REFUSÉE (self-signed certificate in certificate chain)
+✓ MQTT publish anonyme transport/V1/position -> REFUSÉ (conforme au mode after)
+2026-12-12T12:27:47.576Z [spoof] Socket.IO : connexion REFUSÉE (xhr poll error)
+✓ Socket.IO sans jeton JWT -> REFUSÉ (conforme au mode after)
+2026-12-12T12:27:47.896Z [spoof] REST : injoignable (fetch failed)
+✓ POST /api/vehicles/V1/message sans Authorization -> REFUSÉ (conforme au mode after)
+2026-12-12T12:27:48.206Z [spoof] MQTT authentifié : connexion REFUSÉE (self-signed certificate in certificate chain)
+2026-12-12T12:27:48.207Z [spoof] MQTT authentifié : connexion REFUSÉE (self-signed certificate in certificate chain)
+✓ MQTT authentifié V1 -> vehicleId V2 dans le message (usurpation par le contenu) -> REFUSÉ (conforme au mode after)
+
+RÉSULTAT : tous les vecteurs d'usurpation sont refusés — prototype sécurisé.
+code de sortie: 0
+===== T5-B. Verification : aucune position usurpee pour V2 =====
+[{"vehicleId":"V2","latitude":5.336614941255056,"longitude":-4.006189133632686,"speed":25,"synced":true,"timestamp":"2026-12-12T12:24:12.795Z","receivedAt":"2026-12-12T12:24:12.821Z"},{"vehicleId":"V2","latitude":5.337120777422973,"longitude":-4.005821252783293,"speed":25,"synced":true,"timestamp":"2026-12-12T12:24:02.785Z","receivedAt":"2026-12-12T12:24:02.836Z"},{"vehicleId":"V2","latitude":5.33
+===== T5-C. Rate limiting API (11 requetes rapides sur /message sans jeton) =====
+401 401 401 401 401 401 401 401 401 401 429 
+===== T5-D. Charge : 5 vehicules, 5 s, 2 min =====
+documents=115
+latence ms: n=115 p50=27 p95=57 max=77
+===== T5-E. Tests unitaires =====
+ℹ pass 99
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10796.234682
+===== T5-F. PWA : service worker et contexte securise =====
+aucun port HTTP/HTTPS de test ouvert

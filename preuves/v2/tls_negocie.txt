@@ -1,0 +1,3 @@
+subject=CN=localhost
+Verify return code: 0 (ok)
+    Verify return code: 0 (ok)

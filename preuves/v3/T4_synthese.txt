@@ -1,0 +1,9 @@
+fenetre coupure: 2026-12-12T11:46:19.000Z -> 2026-12-12T12:16:20.000Z = 30.016666666666666 min
+documents totaux=1195
+  V1: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10058
+  V2: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10028
+  V3: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10057
+  V4: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10025
+  V5: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10025
+latence globale ms: n=1195 p50=637909 p95=1689925 max=1804955
+anomalie (fenetre recue avant fin coupure)=0

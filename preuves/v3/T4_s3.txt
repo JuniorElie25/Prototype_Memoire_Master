@@ -1,0 +1,30 @@
+===== S3 - coupure reelle 30 min - lance 2026-12-12T11:44:18+00:00 =====
+restantes=0
+2026-12-12T11:44:19+00:00
+2 min nominal avant coupure...
+2026-12-12T11:46:19+00:00
+COUPURE 2026-12-12T11:46:19+00:00 - mosquitto: inactive
+8883 ferme
+attente 30 min...
+2026-12-12T12:16:20+00:00
+RETABLISSEMENT 2026-12-12T12:16:20+00:00 - mosquitto: active
+LISTEN 0      100          0.0.0.0:8883       0.0.0.0:*   
+attente fin sims...
+2026-12-12T12:24:21+00:00
+fenetre coupure: 2026-12-12T11:46:19.000Z -> 2026-12-12T12:16:20.000Z = 30.016666666666666 min
+documents totaux=1195
+  V1: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10058
+  V2: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10028
+  V3: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10057
+  V4: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10025
+  V5: total=239 | fenetre=180 (attendu ~180) | rejouees=180 | doublons=0 | ecart_max_ms=10025
+latence globale ms: n=1195 p50=637909 p95=1689925 max=1804955
+anomalie (fenetre recue avant fin coupure)=0
+2026-12-12T12:24:20.841Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:21.103Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:20.262Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:20.990Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+2026-12-12T12:24:20.656Z [sim] fin de simulation après 40 min. Émis : 239, perdus : 0, flushés : 0
+===== S3 TERMINE 2026-12-12T12:24:22+00:00 =====
+2026-12-12T12:24:22+00:00 INTERRUPTION DETECTEE -> broker relance
+active

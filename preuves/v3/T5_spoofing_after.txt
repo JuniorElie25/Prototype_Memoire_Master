@@ -1,0 +1,15 @@
+Mode : after (sécurisé : les 4 vecteurs doivent être REFUSÉS)
+Broker : mqtts://localhost:8883   API/Socket : http://localhost:3001
+
+2026-12-12T12:27:47.249Z [spoof] MQTT : connexion REFUSÉE (self-signed certificate in certificate chain)
+2026-12-12T12:27:47.251Z [spoof] MQTT : connexion REFUSÉE (self-signed certificate in certificate chain)
+✓ MQTT publish anonyme transport/V1/position -> REFUSÉ (conforme au mode after)
+2026-12-12T12:27:47.576Z [spoof] Socket.IO : connexion REFUSÉE (xhr poll error)
+✓ Socket.IO sans jeton JWT -> REFUSÉ (conforme au mode after)
+2026-12-12T12:27:47.896Z [spoof] REST : injoignable (fetch failed)
+✓ POST /api/vehicles/V1/message sans Authorization -> REFUSÉ (conforme au mode after)
+2026-12-12T12:27:48.206Z [spoof] MQTT authentifié : connexion REFUSÉE (self-signed certificate in certificate chain)
+2026-12-12T12:27:48.207Z [spoof] MQTT authentifié : connexion REFUSÉE (self-signed certificate in certificate chain)
+✓ MQTT authentifié V1 -> vehicleId V2 dans le message (usurpation par le contenu) -> REFUSÉ (conforme au mode after)
+
+RÉSULTAT : tous les vecteurs d'usurpation sont refusés — prototype sécurisé.

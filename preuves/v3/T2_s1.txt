@@ -1,0 +1,74 @@
+===== A. PID 5229 toujours vivant ? =====
+UID          PID    PPID  C STIME TTY          TIME CMD
+PID 5229 ARRETE
+LISTEN 0      511                *:3002             *:*    users:(("MainThread",pid=20868,fd=28))                  
+===== B. Identifiants MQTT vehicules (localisation, jamais affiches) =====
+fichier cred: /home/sysprobs/memoire/config/mosquitto/credentials.generated.env
+===== C. Collection prototype_val nettoyee (donnees de test uniquement) =====
+ restantes=0
+===== D. 5 simulateurs, intervalle 10 s, duree 5 min =====
+2026-12-12T11:01:27+00:00
+==> /home/sysprobs/preuves_session/T2_sim_V1.log <==
+2026-12-12T11:01:29.837Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.841Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+
+==> /home/sysprobs/preuves_session/T2_sim_V2.log <==
+2026-12-12T11:01:29.830Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.838Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+
+==> /home/sysprobs/preuves_session/T2_sim_V3.log <==
+2026-12-12T11:01:29.781Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.781Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+
+==> /home/sysprobs/preuves_session/T2_sim_V4.log <==
+2026-12-12T11:01:29.840Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.841Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+
+==> /home/sysprobs/preuves_session/T2_sim_V5.log <==
+2026-12-12T11:01:29.893Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.894Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+... attente fin de simulation (~5 min) ...
+2026-12-12T11:06:29+00:00
+===== E. Synthese MongoDB (prototype_val) =====
+documents=145 | timestamps distincts=144 | doublons=1
+  V1 positions=29
+  V2 positions=29
+  V3 positions=29
+  V4 positions=29
+  V5 positions=29
+latence emission->persistance ms: n=145 min=21 p50=59 p95=106 max=185 moy=63.0
+  V1 n=29 ecart_max_ms=10013
+  V2 n=29 ecart_max_ms=10012
+  V3 n=29 ecart_max_ms=10037
+  V4 n=29 ecart_max_ms=10013
+  V5 n=29 ecart_max_ms=10013
+===== F. Extraits sim (fin) =====
+==> /home/sysprobs/preuves_session/T2_sim_V1.log <==
+2026-12-12T11:01:29.837Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.841Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.696Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V2.log <==
+2026-12-12T11:01:29.830Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.838Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.675Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V3.log <==
+2026-12-12T11:01:29.781Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.781Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.662Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V4.log <==
+2026-12-12T11:01:29.840Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.841Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.684Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+
+==> /home/sysprobs/preuves_session/T2_sim_V5.log <==
+2026-12-12T11:01:29.893Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.894Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.758Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0
+===== G. Redis + API =====
+{"vehicleId":"V1","latitude":5.348305777461698,"longitude":-4.012971911553623,"speed":25,"synced":true,"timestamp":"2026-12-12T11:06:19.989Z","receivedAt":"2026-12-12T11:06:20.058Z"}
+
+[{"vehicleId":"V1","latitude":5.348305777461698,"longitude":-4.012971911553623,"speed":25,"synced":true,"timestamp":"2026-12-12T11:06:19.989Z","receivedAt":"2026-12-12T11:06:20.058Z"},{"vehicleId":"V1","latitude":5.347941729439392,"longitude":-4.013481578784851,"speed":25,"synced":true,"timestamp":"2026-12-12T11:06:09.976Z","receivedAt":"2026-12-12T11:06:10.069Z"},{"vehicleId":"V1","latitude":5.347577681417087,"longitude":-4.0139912460160785,"speed":25,"synced":true,"timestamp":"2026-12-12T11:05:59.965Z","receivedAt":"2026-12-12T11:06:00.097Z"}]
+{"broker":true,"ts":"2026-12-12T11:06:31.671Z","counts":{"normal":5},"vehicles":[{"id":"V1","line":"L1","label":"Bus 1","last":{"vehicleId":"V1","latitude":5.348305777461698,"longitude":-4.012971911553623,"speed":25,"synced":true,"timestamp":"2026-12-12T11:06:19.989Z","receivedAt":"2026-12-12T11:06:20.058Z"},"status":"normal"},{"id":"V2","line":"L1","label":"Bus 2","last":{"vehicleId":"V2","latitu

@@ -1,0 +1,3 @@
+tables: inbox, sqlite_sequence
+  inbox.status : done = 1595
+  sqlite_sequence : 1 lignes

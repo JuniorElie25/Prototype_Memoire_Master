@@ -1,0 +1,102 @@
+===== A. INSPECTION ANCIEN SERVEUR (PID 5229) =====
+drwxrwxr-x 14 sysprobs sysprobs 4096 Dec 11 11:32 /home/sysprobs/memoire
+/home/sysprobs/memoire
+server.js DIFFERENT ou absent
+.env ancien present, cles:
+# Copier en .env et renseigner les valeurs (ne pas committer le .env).
+
+# HTTP / API
+PORT=<masque>
+SOCKET_CORS_ORIGIN=<masque>
+
+# MongoDB / Redis
+MONGODB_URI=<masque>
+MONGODB_DB=<masque>
+REDIS_URL=<masque>
+
+# Broker MQTT sécurisé (TLS 8883, 1883 fermé — voir config/mosquitto.conf)
+# Le compte "backend" est créé par scripts/setup-mosquitto.sh.
+MQTT_URL=<masque>
+MQTT_USERNAME=<masque>
+MQTT_PASSWORD=<masque>
+MQTT_CA_FILE=<masque>
+
+# Signature des jetons JWT (Socket.IO + API REST).
+# Générer par ex. : openssl rand -hex 32
+# En production, JWT_SECRET est OBLIGATOIRE (pas de secret de secours).
+JWT_SECRET=<masque>
+# NODE_ENV=<masque>
+
+# Limitation de débit (valeurs par défaut ; voir utils/rate-limit.js)
+# RATE_LIMIT_API_MAX=<masque>
+# RATE_LIMIT_MESSAGE_MAX=<masque>
+# RATE_LIMIT_SOCKET_CONNECT_MAX=<masque>
+# RATE_LIMIT_SOCKET_POSITION_MAX=<masque>
+
+# Test d'usurpation (tools/test-spoofing.js), vecteur 4 :
+# SPOOF_MQTT_USERNAME=<masque>
+# SPOOF_MQTT_PASSWORD=<masque>
+===== B. COPIE DE TRAVAIL ISOLEE =====
+707b88de2c077c9cc4e43aabb3e18736e43c908f
+===== C. CLIENTID MQTT DISTINCT (copie de test uniquement) =====
+577:    clientId: process.env.MQTT_CLIENT_ID || 'prototype-backend-sub',
+===== D. IDENTIFIANTS MOSQUITTO =====
+credentials.generated.env absent
+===== E. npm ci =====
+
+added 181 packages in 9s
+===== F. .env DE VALIDATION (secrets jamais affiches) =====
+PORT=<masque>
+SOCKET_CORS_ORIGIN=<masque>
+MONGODB_URI=<masque>
+MONGODB_DB=<masque>
+REDIS_URL=<masque>
+MQTT_URL=<masque>
+MQTT_CLIENT_ID=<masque>
+MQTT_USERNAME=<masque>
+MQTT_PASSWORD=<masque>
+MQTT_CA_FILE=<masque>
+JWT_SECRET=<masque>
+===== G. DEMARRAGE BACKEND (port 3002, DB prototype_val) =====
+PID lance: 20868
+2026-12-12T10:59:09.234Z [redis] connecté
+2026-12-12T10:59:09.414Z [mqtt-pub] connecté à mqtts://localhost:8883
+2026-12-12T10:59:09.981Z [mongo] connecté
+2026-12-12T10:59:10.053Z [inbox] ouverte : /home/sysprobs/val_run/backend/data/inbox.sqlite (journal_mode=wal, synchronous=2, busy_timeout=5000)
+2026-12-12T10:59:10.061Z [mqtt] rejeu initial planifié AVANT connexion MQTT : 0 entrées processing remises à pending, 0 entrées enfilées par véhicule
+2026-12-12T10:59:10.070Z [mqtt] client MQTT créé (mqtts://localhost:8883) — rejeu initial déjà planifié
+2026-12-12T10:59:10.074Z [http] API + Socket.IO sur :3002
+2026-12-12T10:59:10.126Z [mqtt] connecté à mqtts://localhost:8883
+2026-12-12T10:59:10.128Z [mqtt] abonné à transport/+/position (QoS 1)
+===== H. HEALTH / STATUS =====
+{"ok":true,"ts":"2026-12-12T10:59:14.110Z"}
+{"broker":true,"ts":"2026-12-12T10:59:14.202Z","counts":{"jamais":5},"vehicles":[{"id":"V1","line":"L1","label":"Bus 1","last":null,"status":"jamais"},{"id":"V2","line":"L1","label":"Bus 2","last":null,"status":"jamais"},{"id":"V3","line":"L2","label":"Bus 3","last":null,"status":"jamais"},{"id":"V4","line":"L2","label":"Bus 4","last":null,"status":"jamais"},{"id":"V5","line":"L2","label":"Bus 5","last":null,"status":"jamais"}]}
+===== I. PORTS =====
+LISTEN 0      511                *:3002             *:*    users:(("MainThread",pid=20868,fd=28))                  
+===== J. INDEX UNIQUE MONGO =====
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      vehicleId: 1,
+      timestamp: -1
+    },
+    name: 'vehicleId_1_timestamp_-1',
+    unique: true
+  },
+  {
+    v: 2,
+    key: {
+      location: '2dsphere'
+    },
+    name: 'location_2dsphere',
+    '2dsphereIndexVersion': 3
+  }
+]
