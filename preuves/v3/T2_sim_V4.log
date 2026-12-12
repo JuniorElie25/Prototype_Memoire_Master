@@ -1,0 +1,4 @@
+2026-12-12T11:01:29.680Z [sim] démarrage de la simulation (1 véhicules, 2 lignes)
+2026-12-12T11:01:29.840Z [sim] connecté au broker mqtts://localhost:8883
+2026-12-12T11:01:29.841Z [sim] simulation : 1 véhicules, intervalle 10000 ms, latence 0 ms, pertes 0 %
+2026-12-12T11:06:29.684Z [sim] fin de simulation après 5 min. Émis : 29, perdus : 0, flushés : 0

@@ -1,0 +1,2064 @@
+2026-12-12T10:59:09.234Z [redis] connecté
+2026-12-12T10:59:09.414Z [mqtt-pub] connecté à mqtts://localhost:8883
+2026-12-12T10:59:09.981Z [mongo] connecté
+2026-12-12T10:59:10.053Z [inbox] ouverte : /home/sysprobs/val_run/backend/data/inbox.sqlite (journal_mode=wal, synchronous=2, busy_timeout=5000)
+2026-12-12T10:59:10.061Z [mqtt] rejeu initial planifié AVANT connexion MQTT : 0 entrées processing remises à pending, 0 entrées enfilées par véhicule
+2026-12-12T10:59:10.070Z [mqtt] client MQTT créé (mqtts://localhost:8883) — rejeu initial déjà planifié
+2026-12-12T10:59:10.074Z [http] API + Socket.IO sur :3002
+2026-12-12T10:59:10.126Z [mqtt] connecté à mqtts://localhost:8883
+2026-12-12T10:59:10.128Z [mqtt] abonné à transport/+/position (QoS 1)
+2026-12-12T11:16:08.166Z [mqtt] déconnecté
+2026-12-12T11:16:18.163Z [mqtt] reconnexion en cours...
+2026-12-12T11:16:18.167Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:18.168Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:18.168Z [mqtt] déconnecté
+2026-12-12T11:16:18.204Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:18.204Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:28.169Z [mqtt] reconnexion en cours...
+2026-12-12T11:16:28.172Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:28.173Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:28.175Z [mqtt] déconnecté
+2026-12-12T11:16:28.208Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:28.209Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:38.176Z [mqtt] reconnexion en cours...
+2026-12-12T11:16:38.179Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:38.180Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:38.181Z [mqtt] déconnecté
+2026-12-12T11:16:38.212Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:38.212Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:48.180Z [mqtt] reconnexion en cours...
+2026-12-12T11:16:48.187Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:48.187Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:48.188Z [mqtt] déconnecté
+2026-12-12T11:16:48.216Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:48.217Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:58.190Z [mqtt] reconnexion en cours...
+2026-12-12T11:16:58.194Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:58.195Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:58.195Z [mqtt] déconnecté
+2026-12-12T11:16:58.221Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:16:58.222Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:08.197Z [mqtt] reconnexion en cours...
+2026-12-12T11:17:08.201Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:08.202Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:08.202Z [mqtt] déconnecté
+2026-12-12T11:17:08.226Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:08.226Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:18.215Z [mqtt] reconnexion en cours...
+2026-12-12T11:17:18.217Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:18.218Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:18.218Z [mqtt] déconnecté
+2026-12-12T11:17:18.228Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:18.229Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:28.219Z [mqtt] reconnexion en cours...
+2026-12-12T11:17:28.224Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:28.225Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:28.225Z [mqtt] déconnecté
+2026-12-12T11:17:28.230Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:28.231Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:38.226Z [mqtt] reconnexion en cours...
+2026-12-12T11:17:38.229Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:38.229Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:38.230Z [mqtt] déconnecté
+2026-12-12T11:17:38.240Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:38.241Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:48.229Z [mqtt] reconnexion en cours...
+2026-12-12T11:17:48.234Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:48.235Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:48.235Z [mqtt] déconnecté
+2026-12-12T11:17:48.244Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:48.245Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:58.236Z [mqtt] reconnexion en cours...
+2026-12-12T11:17:58.239Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:58.240Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:58.240Z [mqtt] déconnecté
+2026-12-12T11:17:58.250Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:17:58.250Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:08.241Z [mqtt] reconnexion en cours...
+2026-12-12T11:18:08.244Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:08.245Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:08.245Z [mqtt] déconnecté
+2026-12-12T11:18:08.252Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:08.252Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:18.247Z [mqtt] reconnexion en cours...
+2026-12-12T11:18:18.249Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:18.250Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:18.250Z [mqtt] déconnecté
+2026-12-12T11:18:18.256Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:18.257Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:28.246Z [mqtt] reconnexion en cours...
+2026-12-12T11:18:28.250Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:28.251Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:28.252Z [mqtt] déconnecté
+2026-12-12T11:18:28.259Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:28.259Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:38.253Z [mqtt] reconnexion en cours...
+2026-12-12T11:18:38.258Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:38.258Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:38.258Z [mqtt] déconnecté
+2026-12-12T11:18:38.264Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:38.264Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:48.262Z [mqtt] reconnexion en cours...
+2026-12-12T11:18:48.265Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:48.266Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:48.266Z [mqtt] déconnecté
+2026-12-12T11:18:48.269Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:48.269Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:58.268Z [mqtt] reconnexion en cours...
+2026-12-12T11:18:58.273Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:58.274Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:58.275Z [mqtt] déconnecté
+2026-12-12T11:18:58.280Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:18:58.280Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:08.276Z [mqtt] reconnexion en cours...
+2026-12-12T11:19:08.278Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:08.278Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:08.278Z [mqtt] déconnecté
+2026-12-12T11:19:08.285Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:08.286Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:18.277Z [mqtt] reconnexion en cours...
+2026-12-12T11:19:18.281Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:18.281Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:18.282Z [mqtt] déconnecté
+2026-12-12T11:19:18.288Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:18.289Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:28.283Z [mqtt] reconnexion en cours...
+2026-12-12T11:19:28.286Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:28.287Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:28.287Z [mqtt] déconnecté
+2026-12-12T11:19:28.294Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:28.295Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:38.289Z [mqtt] reconnexion en cours...
+2026-12-12T11:19:38.293Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:38.294Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:38.295Z [mqtt] déconnecté
+2026-12-12T11:19:38.301Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:38.301Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:48.296Z [mqtt] reconnexion en cours...
+2026-12-12T11:19:48.299Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:48.300Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:48.300Z [mqtt] déconnecté
+2026-12-12T11:19:48.307Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:48.307Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:58.302Z [mqtt] reconnexion en cours...
+2026-12-12T11:19:58.308Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:58.308Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:58.308Z [mqtt] déconnecté
+2026-12-12T11:19:58.309Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:19:58.310Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:08.311Z [mqtt] reconnexion en cours...
+2026-12-12T11:20:08.315Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:08.315Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:08.315Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:08.315Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:08.315Z [mqtt] déconnecté
+2026-12-12T11:20:18.318Z [mqtt] reconnexion en cours...
+2026-12-12T11:20:18.322Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:18.322Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:18.322Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:18.323Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:18.323Z [mqtt] déconnecté
+2026-12-12T11:20:28.324Z [mqtt] reconnexion en cours...
+2026-12-12T11:20:28.329Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:28.329Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:28.329Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:28.329Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:28.329Z [mqtt] déconnecté
+2026-12-12T11:20:38.327Z [mqtt] reconnexion en cours...
+2026-12-12T11:20:38.330Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:38.331Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:38.331Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:38.332Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:38.333Z [mqtt] déconnecté
+2026-12-12T11:20:48.333Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:48.333Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:48.335Z [mqtt] reconnexion en cours...
+2026-12-12T11:20:48.337Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:48.338Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:48.338Z [mqtt] déconnecté
+2026-12-12T11:20:58.336Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:58.336Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:58.340Z [mqtt] reconnexion en cours...
+2026-12-12T11:20:58.343Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:58.343Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:20:58.343Z [mqtt] déconnecté
+2026-12-12T11:21:08.342Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:08.342Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:08.345Z [mqtt] reconnexion en cours...
+2026-12-12T11:21:08.347Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:08.347Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:08.347Z [mqtt] déconnecté
+2026-12-12T11:21:18.345Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:18.346Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:18.348Z [mqtt] reconnexion en cours...
+2026-12-12T11:21:18.350Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:18.350Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:18.351Z [mqtt] déconnecté
+2026-12-12T11:21:28.349Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:28.349Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:28.352Z [mqtt] reconnexion en cours...
+2026-12-12T11:21:28.354Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:28.356Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:28.357Z [mqtt] déconnecté
+2026-12-12T11:21:38.358Z [mqtt] reconnexion en cours...
+2026-12-12T11:21:38.363Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:38.364Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:38.366Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:38.367Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:38.367Z [mqtt] déconnecté
+2026-12-12T11:21:48.367Z [mqtt] reconnexion en cours...
+2026-12-12T11:21:48.370Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:48.370Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:48.371Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:48.371Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:48.372Z [mqtt] déconnecté
+2026-12-12T11:21:58.374Z [mqtt] reconnexion en cours...
+2026-12-12T11:21:58.377Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:58.377Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:58.378Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:58.378Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:21:58.379Z [mqtt] déconnecté
+2026-12-12T11:22:08.381Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:08.381Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:08.383Z [mqtt] reconnexion en cours...
+2026-12-12T11:22:08.384Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:08.385Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:08.385Z [mqtt] déconnecté
+2026-12-12T11:22:18.383Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:18.383Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:18.388Z [mqtt] reconnexion en cours...
+2026-12-12T11:22:18.390Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:18.391Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:18.391Z [mqtt] déconnecté
+2026-12-12T11:22:28.386Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:28.387Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:28.393Z [mqtt] reconnexion en cours...
+2026-12-12T11:22:28.397Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:28.398Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:28.398Z [mqtt] déconnecté
+2026-12-12T11:22:38.397Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:38.397Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:38.397Z [mqtt] reconnexion en cours...
+2026-12-12T11:22:38.400Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:38.401Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:38.402Z [mqtt] déconnecté
+2026-12-12T11:22:48.402Z [mqtt] reconnexion en cours...
+2026-12-12T11:22:48.407Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:48.408Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:48.408Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:48.408Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:48.409Z [mqtt] déconnecté
+2026-12-12T11:22:58.413Z [mqtt] reconnexion en cours...
+2026-12-12T11:22:58.416Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:58.416Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:58.416Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:58.416Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:22:58.417Z [mqtt] déconnecté
+2026-12-12T11:23:08.420Z [mqtt] reconnexion en cours...
+2026-12-12T11:23:08.425Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:08.425Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:08.427Z [mqtt] déconnecté
+2026-12-12T11:23:08.428Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:08.429Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:18.432Z [mqtt] reconnexion en cours...
+2026-12-12T11:23:18.435Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:18.436Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:18.437Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:18.437Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:18.438Z [mqtt] déconnecté
+2026-12-12T11:23:28.441Z [mqtt] reconnexion en cours...
+2026-12-12T11:23:28.443Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:28.444Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:28.445Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:28.445Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:28.446Z [mqtt] déconnecté
+2026-12-12T11:23:38.451Z [mqtt] reconnexion en cours...
+2026-12-12T11:23:38.453Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:38.453Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:38.453Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:38.454Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:38.454Z [mqtt] déconnecté
+2026-12-12T11:23:48.456Z [mqtt] reconnexion en cours...
+2026-12-12T11:23:48.465Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:48.466Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:48.468Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:48.469Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:48.470Z [mqtt] déconnecté
+2026-12-12T11:23:58.470Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:58.471Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:58.471Z [mqtt] reconnexion en cours...
+2026-12-12T11:23:58.474Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:58.475Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:23:58.475Z [mqtt] déconnecté
+2026-12-12T11:24:08.475Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:08.475Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:08.475Z [mqtt] reconnexion en cours...
+2026-12-12T11:24:08.479Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:08.479Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:08.479Z [mqtt] déconnecté
+2026-12-12T11:24:18.480Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:18.480Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:18.482Z [mqtt] reconnexion en cours...
+2026-12-12T11:24:18.485Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:18.485Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:18.486Z [mqtt] déconnecté
+2026-12-12T11:24:28.481Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:28.482Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:28.492Z [mqtt] reconnexion en cours...
+2026-12-12T11:24:28.494Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:28.495Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:28.495Z [mqtt] déconnecté
+2026-12-12T11:24:38.489Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:38.490Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:38.497Z [mqtt] reconnexion en cours...
+2026-12-12T11:24:38.499Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:38.501Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:38.501Z [mqtt] déconnecté
+2026-12-12T11:24:48.493Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:48.494Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:48.555Z [mqtt] reconnexion en cours...
+2026-12-12T11:24:48.559Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:48.559Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:48.559Z [mqtt] déconnecté
+2026-12-12T11:24:58.498Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:58.498Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:58.560Z [mqtt] reconnexion en cours...
+2026-12-12T11:24:58.563Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:58.564Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:24:58.564Z [mqtt] déconnecté
+2026-12-12T11:25:08.507Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:08.508Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:08.566Z [mqtt] reconnexion en cours...
+2026-12-12T11:25:08.568Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:08.568Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:08.569Z [mqtt] déconnecté
+2026-12-12T11:25:18.511Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:18.512Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:18.572Z [mqtt] reconnexion en cours...
+2026-12-12T11:25:18.573Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:18.574Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:18.574Z [mqtt] déconnecté
+2026-12-12T11:25:28.517Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:28.520Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:28.574Z [mqtt] reconnexion en cours...
+2026-12-12T11:25:28.577Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:28.577Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:28.578Z [mqtt] déconnecté
+2026-12-12T11:25:38.523Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:38.523Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:38.579Z [mqtt] reconnexion en cours...
+2026-12-12T11:25:38.581Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:38.581Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:38.581Z [mqtt] déconnecté
+2026-12-12T11:25:48.528Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:48.528Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:48.580Z [mqtt] reconnexion en cours...
+2026-12-12T11:25:48.585Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:48.586Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:48.586Z [mqtt] déconnecté
+2026-12-12T11:25:58.532Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:58.532Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:58.592Z [mqtt] reconnexion en cours...
+2026-12-12T11:25:58.595Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:58.596Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:25:58.596Z [mqtt] déconnecté
+2026-12-12T11:26:08.536Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:08.536Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:08.597Z [mqtt] reconnexion en cours...
+2026-12-12T11:26:08.601Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:08.601Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:08.602Z [mqtt] déconnecté
+2026-12-12T11:26:18.539Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:18.539Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:18.604Z [mqtt] reconnexion en cours...
+2026-12-12T11:26:18.607Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:18.608Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:18.608Z [mqtt] déconnecté
+2026-12-12T11:26:28.547Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:28.547Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:28.613Z [mqtt] reconnexion en cours...
+2026-12-12T11:26:28.620Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:28.621Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:28.621Z [mqtt] déconnecté
+2026-12-12T11:26:38.553Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:38.553Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:38.622Z [mqtt] reconnexion en cours...
+2026-12-12T11:26:38.626Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:38.626Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:38.627Z [mqtt] déconnecté
+2026-12-12T11:26:48.556Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:48.556Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:48.628Z [mqtt] reconnexion en cours...
+2026-12-12T11:26:48.632Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:48.632Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:48.632Z [mqtt] déconnecté
+2026-12-12T11:26:58.562Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:58.562Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:58.634Z [mqtt] reconnexion en cours...
+2026-12-12T11:26:58.638Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:58.638Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:26:58.639Z [mqtt] déconnecté
+2026-12-12T11:27:08.567Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:08.568Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:08.640Z [mqtt] reconnexion en cours...
+2026-12-12T11:27:08.647Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:08.648Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:08.649Z [mqtt] déconnecté
+2026-12-12T11:27:18.573Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:18.573Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:18.678Z [mqtt] reconnexion en cours...
+2026-12-12T11:27:18.683Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:18.683Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:18.683Z [mqtt] déconnecté
+2026-12-12T11:27:28.578Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:28.579Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:28.685Z [mqtt] reconnexion en cours...
+2026-12-12T11:27:28.689Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:28.690Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:28.690Z [mqtt] déconnecté
+2026-12-12T11:27:38.592Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:38.592Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:38.699Z [mqtt] reconnexion en cours...
+2026-12-12T11:27:38.701Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:38.701Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:38.701Z [mqtt] déconnecté
+2026-12-12T11:27:48.594Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:48.595Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:48.699Z [mqtt] reconnexion en cours...
+2026-12-12T11:27:48.702Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:48.702Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:48.703Z [mqtt] déconnecté
+2026-12-12T11:27:58.598Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:58.598Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:58.704Z [mqtt] reconnexion en cours...
+2026-12-12T11:27:58.705Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:58.706Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:27:58.706Z [mqtt] déconnecté
+2026-12-12T11:28:08.600Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:08.601Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:08.706Z [mqtt] reconnexion en cours...
+2026-12-12T11:28:08.709Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:08.710Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:08.710Z [mqtt] déconnecté
+2026-12-12T11:28:18.610Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:18.611Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:18.730Z [mqtt] reconnexion en cours...
+2026-12-12T11:28:18.732Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:18.732Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:18.732Z [mqtt] déconnecté
+2026-12-12T11:28:28.635Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:28.636Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:28.731Z [mqtt] reconnexion en cours...
+2026-12-12T11:28:28.733Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:28.733Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:28.733Z [mqtt] déconnecté
+2026-12-12T11:28:38.638Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:38.639Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:38.732Z [mqtt] reconnexion en cours...
+2026-12-12T11:28:38.735Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:38.736Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:38.736Z [mqtt] déconnecté
+2026-12-12T11:28:48.644Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:48.644Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:48.737Z [mqtt] reconnexion en cours...
+2026-12-12T11:28:48.744Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:48.744Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:48.745Z [mqtt] déconnecté
+2026-12-12T11:28:58.655Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:58.655Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:58.747Z [mqtt] reconnexion en cours...
+2026-12-12T11:28:58.749Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:58.749Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:28:58.749Z [mqtt] déconnecté
+2026-12-12T11:29:08.657Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:08.657Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:08.748Z [mqtt] reconnexion en cours...
+2026-12-12T11:29:08.751Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:08.752Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:08.752Z [mqtt] déconnecté
+2026-12-12T11:29:18.662Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:18.663Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:18.753Z [mqtt] reconnexion en cours...
+2026-12-12T11:29:18.758Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:18.759Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:18.759Z [mqtt] déconnecté
+2026-12-12T11:29:28.670Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:28.670Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:28.761Z [mqtt] reconnexion en cours...
+2026-12-12T11:29:28.763Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:28.763Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:28.763Z [mqtt] déconnecté
+2026-12-12T11:29:38.671Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:38.671Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:38.767Z [mqtt] reconnexion en cours...
+2026-12-12T11:29:38.770Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:38.771Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:38.771Z [mqtt] déconnecté
+2026-12-12T11:29:48.674Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:48.674Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:48.771Z [mqtt] reconnexion en cours...
+2026-12-12T11:29:48.775Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:48.775Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:48.775Z [mqtt] déconnecté
+2026-12-12T11:29:58.679Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:58.680Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:58.777Z [mqtt] reconnexion en cours...
+2026-12-12T11:29:58.782Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:58.783Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:29:58.783Z [mqtt] déconnecté
+2026-12-12T11:30:08.686Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:08.686Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:08.780Z [mqtt] reconnexion en cours...
+2026-12-12T11:30:08.786Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:08.786Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:08.787Z [mqtt] déconnecté
+2026-12-12T11:30:18.688Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:18.688Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:18.787Z [mqtt] reconnexion en cours...
+2026-12-12T11:30:18.789Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:18.790Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:18.790Z [mqtt] déconnecté
+2026-12-12T11:30:28.691Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:28.691Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:28.791Z [mqtt] reconnexion en cours...
+2026-12-12T11:30:28.796Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:28.797Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:28.798Z [mqtt] déconnecté
+2026-12-12T11:30:38.698Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:38.699Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:38.798Z [mqtt] reconnexion en cours...
+2026-12-12T11:30:38.802Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:38.803Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:38.803Z [mqtt] déconnecté
+2026-12-12T11:30:48.704Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:48.704Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:48.804Z [mqtt] reconnexion en cours...
+2026-12-12T11:30:48.806Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:48.807Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:48.807Z [mqtt] déconnecté
+2026-12-12T11:30:58.706Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:58.707Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:58.806Z [mqtt] reconnexion en cours...
+2026-12-12T11:30:58.811Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:58.811Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:30:58.812Z [mqtt] déconnecté
+2026-12-12T11:31:08.713Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:08.713Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:08.813Z [mqtt] reconnexion en cours...
+2026-12-12T11:31:08.816Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:08.817Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:08.817Z [mqtt] déconnecté
+2026-12-12T11:31:18.717Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:18.718Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:18.818Z [mqtt] reconnexion en cours...
+2026-12-12T11:31:18.823Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:18.823Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:18.823Z [mqtt] déconnecté
+2026-12-12T11:31:28.722Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:28.722Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:28.824Z [mqtt] reconnexion en cours...
+2026-12-12T11:31:28.825Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:28.826Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:28.826Z [mqtt] déconnecté
+2026-12-12T11:31:38.728Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:38.728Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:38.825Z [mqtt] reconnexion en cours...
+2026-12-12T11:31:38.829Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:38.830Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:38.830Z [mqtt] déconnecté
+2026-12-12T11:31:48.734Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:48.734Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:48.832Z [mqtt] reconnexion en cours...
+2026-12-12T11:31:48.837Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:48.838Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:48.838Z [mqtt] déconnecté
+2026-12-12T11:31:58.739Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:58.740Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:58.840Z [mqtt] reconnexion en cours...
+2026-12-12T11:31:58.843Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:58.843Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:31:58.844Z [mqtt] déconnecté
+2026-12-12T11:32:08.743Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:08.743Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:08.847Z [mqtt] reconnexion en cours...
+2026-12-12T11:32:08.851Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:08.851Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:08.851Z [mqtt] déconnecté
+2026-12-12T11:32:18.748Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:18.748Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:18.853Z [mqtt] reconnexion en cours...
+2026-12-12T11:32:18.857Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:18.857Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:18.858Z [mqtt] déconnecté
+2026-12-12T11:32:28.756Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:28.756Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:28.870Z [mqtt] reconnexion en cours...
+2026-12-12T11:32:28.872Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:28.872Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:28.872Z [mqtt] déconnecté
+2026-12-12T11:32:38.760Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:38.761Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:38.870Z [mqtt] reconnexion en cours...
+2026-12-12T11:32:38.874Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:38.874Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:38.875Z [mqtt] déconnecté
+2026-12-12T11:32:48.765Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:48.766Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:48.876Z [mqtt] reconnexion en cours...
+2026-12-12T11:32:48.882Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:48.883Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:48.883Z [mqtt] déconnecté
+2026-12-12T11:32:58.771Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:58.771Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:58.889Z [mqtt] reconnexion en cours...
+2026-12-12T11:32:58.891Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:58.892Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:32:58.892Z [mqtt] déconnecté
+2026-12-12T11:33:08.776Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:08.776Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:08.889Z [mqtt] reconnexion en cours...
+2026-12-12T11:33:08.893Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:08.893Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:08.893Z [mqtt] déconnecté
+2026-12-12T11:33:18.779Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:18.780Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:18.893Z [mqtt] reconnexion en cours...
+2026-12-12T11:33:18.898Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:18.898Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:18.898Z [mqtt] déconnecté
+2026-12-12T11:33:28.782Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:28.783Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:28.899Z [mqtt] reconnexion en cours...
+2026-12-12T11:33:28.902Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:28.902Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:28.903Z [mqtt] déconnecté
+2026-12-12T11:33:38.787Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:38.788Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:38.905Z [mqtt] reconnexion en cours...
+2026-12-12T11:33:38.908Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:38.910Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:38.911Z [mqtt] déconnecté
+2026-12-12T11:33:48.793Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:48.793Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:48.923Z [mqtt] reconnexion en cours...
+2026-12-12T11:33:48.925Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:48.926Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:48.927Z [mqtt] déconnecté
+2026-12-12T11:33:58.797Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:58.798Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:58.928Z [mqtt] reconnexion en cours...
+2026-12-12T11:33:58.933Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:58.933Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:33:58.934Z [mqtt] déconnecté
+2026-12-12T11:34:08.807Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:08.808Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:08.937Z [mqtt] reconnexion en cours...
+2026-12-12T11:34:08.939Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:08.940Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:08.940Z [mqtt] déconnecté
+2026-12-12T11:34:18.813Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:18.814Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:18.941Z [mqtt] reconnexion en cours...
+2026-12-12T11:34:18.945Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:18.945Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:18.945Z [mqtt] déconnecté
+2026-12-12T11:34:28.817Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:28.817Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:28.946Z [mqtt] reconnexion en cours...
+2026-12-12T11:34:28.950Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:28.950Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:28.950Z [mqtt] déconnecté
+2026-12-12T11:34:38.822Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:38.823Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:38.951Z [mqtt] reconnexion en cours...
+2026-12-12T11:34:38.955Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:38.955Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:38.955Z [mqtt] déconnecté
+2026-12-12T11:34:48.828Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:48.828Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:48.962Z [mqtt] reconnexion en cours...
+2026-12-12T11:34:48.966Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:48.968Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:48.969Z [mqtt] déconnecté
+2026-12-12T11:34:58.831Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:58.831Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:58.968Z [mqtt] reconnexion en cours...
+2026-12-12T11:34:58.972Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:58.973Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:34:58.974Z [mqtt] déconnecté
+2026-12-12T11:35:08.835Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:08.835Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:08.975Z [mqtt] reconnexion en cours...
+2026-12-12T11:35:08.979Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:08.979Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:08.979Z [mqtt] déconnecté
+2026-12-12T11:35:18.841Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:18.842Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:18.980Z [mqtt] reconnexion en cours...
+2026-12-12T11:35:18.983Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:18.984Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:18.984Z [mqtt] déconnecté
+2026-12-12T11:35:28.845Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:28.846Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:28.984Z [mqtt] reconnexion en cours...
+2026-12-12T11:35:28.986Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:28.986Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:28.986Z [mqtt] déconnecté
+2026-12-12T11:35:38.849Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:38.849Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:38.984Z [mqtt] reconnexion en cours...
+2026-12-12T11:35:38.987Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:38.987Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:38.988Z [mqtt] déconnecté
+2026-12-12T11:35:48.850Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:48.851Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:48.989Z [mqtt] reconnexion en cours...
+2026-12-12T11:35:48.995Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:48.996Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:48.996Z [mqtt] déconnecté
+2026-12-12T11:35:58.856Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:58.856Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:58.998Z [mqtt] reconnexion en cours...
+2026-12-12T11:35:59.004Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:59.005Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:35:59.006Z [mqtt] déconnecté
+2026-12-12T11:36:08.873Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:08.874Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:09.007Z [mqtt] reconnexion en cours...
+2026-12-12T11:36:09.009Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:09.009Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:09.009Z [mqtt] déconnecté
+2026-12-12T11:36:18.877Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:18.877Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:19.011Z [mqtt] reconnexion en cours...
+2026-12-12T11:36:19.014Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:19.014Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:19.014Z [mqtt] déconnecté
+2026-12-12T11:36:28.881Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:28.881Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:29.015Z [mqtt] reconnexion en cours...
+2026-12-12T11:36:29.020Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:29.021Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:29.022Z [mqtt] déconnecté
+2026-12-12T11:36:38.884Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:38.885Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:39.022Z [mqtt] reconnexion en cours...
+2026-12-12T11:36:39.025Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:39.025Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:39.026Z [mqtt] déconnecté
+2026-12-12T11:36:48.889Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:48.890Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:49.027Z [mqtt] reconnexion en cours...
+2026-12-12T11:36:49.033Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:49.033Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:49.034Z [mqtt] déconnecté
+2026-12-12T11:36:58.893Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:58.893Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:59.036Z [mqtt] reconnexion en cours...
+2026-12-12T11:36:59.039Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:59.040Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:36:59.040Z [mqtt] déconnecté
+2026-12-12T11:37:08.898Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:08.898Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:09.039Z [mqtt] reconnexion en cours...
+2026-12-12T11:37:09.044Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:09.045Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:09.045Z [mqtt] déconnecté
+2026-12-12T11:37:18.905Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:18.905Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:19.045Z [mqtt] reconnexion en cours...
+2026-12-12T11:37:19.050Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:19.050Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:19.051Z [mqtt] déconnecté
+2026-12-12T11:37:28.911Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:28.913Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:29.052Z [mqtt] reconnexion en cours...
+2026-12-12T11:37:29.054Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:29.054Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:29.055Z [mqtt] déconnecté
+2026-12-12T11:37:38.928Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:38.928Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:39.056Z [mqtt] reconnexion en cours...
+2026-12-12T11:37:39.059Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:39.059Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:39.060Z [mqtt] déconnecté
+2026-12-12T11:37:48.929Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:48.930Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:49.061Z [mqtt] reconnexion en cours...
+2026-12-12T11:37:49.063Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:49.064Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:49.064Z [mqtt] déconnecté
+2026-12-12T11:37:58.935Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:58.936Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:59.065Z [mqtt] reconnexion en cours...
+2026-12-12T11:37:59.067Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:59.068Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:37:59.068Z [mqtt] déconnecté
+2026-12-12T11:38:08.941Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:08.941Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:09.070Z [mqtt] reconnexion en cours...
+2026-12-12T11:38:09.074Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:09.075Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:09.075Z [mqtt] déconnecté
+2026-12-12T11:38:18.944Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:18.945Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:19.076Z [mqtt] reconnexion en cours...
+2026-12-12T11:38:19.078Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:19.079Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:19.080Z [mqtt] déconnecté
+2026-12-12T11:38:28.953Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:28.953Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:29.084Z [mqtt] reconnexion en cours...
+2026-12-12T11:38:29.090Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:29.091Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:29.091Z [mqtt] déconnecté
+2026-12-12T11:38:38.984Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:38.985Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:39.092Z [mqtt] reconnexion en cours...
+2026-12-12T11:38:39.095Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:39.104Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:39.104Z [mqtt] déconnecté
+2026-12-12T11:38:48.987Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:48.987Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:49.106Z [mqtt] reconnexion en cours...
+2026-12-12T11:38:49.108Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:49.109Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:49.110Z [mqtt] déconnecté
+2026-12-12T11:38:58.991Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:58.992Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:59.110Z [mqtt] reconnexion en cours...
+2026-12-12T11:38:59.113Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:59.113Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:38:59.114Z [mqtt] déconnecté
+2026-12-12T11:39:08.996Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:08.997Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:09.114Z [mqtt] reconnexion en cours...
+2026-12-12T11:39:09.117Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:09.118Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:09.119Z [mqtt] déconnecté
+2026-12-12T11:39:19.003Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:19.003Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:19.120Z [mqtt] reconnexion en cours...
+2026-12-12T11:39:19.122Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:19.122Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:19.123Z [mqtt] déconnecté
+2026-12-12T11:39:29.008Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:29.008Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:29.122Z [mqtt] reconnexion en cours...
+2026-12-12T11:39:29.126Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:29.126Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:29.126Z [mqtt] déconnecté
+2026-12-12T11:39:39.010Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:39.011Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:39.127Z [mqtt] reconnexion en cours...
+2026-12-12T11:39:39.129Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:39.130Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:39.130Z [mqtt] déconnecté
+2026-12-12T11:39:49.022Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:49.022Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:49.129Z [mqtt] reconnexion en cours...
+2026-12-12T11:39:49.133Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:49.133Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:49.133Z [mqtt] déconnecté
+2026-12-12T11:39:59.025Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:59.026Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:59.141Z [mqtt] reconnexion en cours...
+2026-12-12T11:39:59.143Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:59.144Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:39:59.144Z [mqtt] déconnecté
+2026-12-12T11:40:09.028Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:09.028Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:09.146Z [mqtt] reconnexion en cours...
+2026-12-12T11:40:09.148Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:09.148Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:09.148Z [mqtt] déconnecté
+2026-12-12T11:40:19.032Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:19.032Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:19.147Z [mqtt] reconnexion en cours...
+2026-12-12T11:40:19.151Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:19.152Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:19.153Z [mqtt] déconnecté
+2026-12-12T11:40:29.035Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:29.035Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:29.154Z [mqtt] reconnexion en cours...
+2026-12-12T11:40:29.158Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:29.158Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:29.158Z [mqtt] déconnecté
+2026-12-12T11:40:39.038Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:39.038Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:39.160Z [mqtt] reconnexion en cours...
+2026-12-12T11:40:39.162Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:39.162Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:39.162Z [mqtt] déconnecté
+2026-12-12T11:40:49.042Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:49.042Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:49.164Z [mqtt] reconnexion en cours...
+2026-12-12T11:40:49.166Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:49.167Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:49.167Z [mqtt] déconnecté
+2026-12-12T11:40:59.046Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:59.046Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:59.167Z [mqtt] reconnexion en cours...
+2026-12-12T11:40:59.171Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:59.172Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:40:59.172Z [mqtt] déconnecté
+2026-12-12T11:41:09.049Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:09.049Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:09.174Z [mqtt] reconnexion en cours...
+2026-12-12T11:41:09.176Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:09.176Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:09.176Z [mqtt] déconnecté
+2026-12-12T11:41:19.050Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:19.050Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:19.176Z [mqtt] reconnexion en cours...
+2026-12-12T11:41:19.178Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:19.178Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:19.179Z [mqtt] déconnecté
+2026-12-12T11:41:29.054Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:29.055Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:29.178Z [mqtt] reconnexion en cours...
+2026-12-12T11:41:29.180Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:29.180Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:29.182Z [mqtt] déconnecté
+2026-12-12T11:41:39.056Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:39.057Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:39.182Z [mqtt] reconnexion en cours...
+2026-12-12T11:41:39.185Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:39.185Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:39.186Z [mqtt] déconnecté
+2026-12-12T11:41:49.067Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:49.067Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:49.187Z [mqtt] reconnexion en cours...
+2026-12-12T11:41:49.196Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:49.197Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:49.197Z [mqtt] déconnecté
+2026-12-12T11:41:59.073Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:59.073Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:59.198Z [mqtt] reconnexion en cours...
+2026-12-12T11:41:59.200Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:59.206Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:41:59.208Z [mqtt] déconnecté
+2026-12-12T11:42:09.097Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:09.098Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:09.209Z [mqtt] reconnexion en cours...
+2026-12-12T11:42:09.245Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:09.246Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:09.247Z [mqtt] déconnecté
+2026-12-12T11:42:19.102Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:19.104Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:19.262Z [mqtt] reconnexion en cours...
+2026-12-12T11:42:19.270Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:19.272Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:19.275Z [mqtt] déconnecté
+2026-12-12T11:42:29.113Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:29.113Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:29.278Z [mqtt] reconnexion en cours...
+2026-12-12T11:42:29.280Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:29.281Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:29.281Z [mqtt] déconnecté
+2026-12-12T11:42:39.118Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:39.118Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:39.279Z [mqtt] reconnexion en cours...
+2026-12-12T11:42:39.281Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:39.282Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:39.282Z [mqtt] déconnecté
+2026-12-12T11:42:49.123Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:49.123Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:49.282Z [mqtt] reconnexion en cours...
+2026-12-12T11:42:49.285Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:49.286Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:42:49.286Z [mqtt] déconnecté
+2026-12-12T11:42:59.223Z [mqtt-pub] connecté à mqtts://localhost:8883
+2026-12-12T11:42:59.286Z [mqtt] reconnexion en cours...
+2026-12-12T11:42:59.397Z [mqtt] connecté à mqtts://localhost:8883
+2026-12-12T11:42:59.405Z [mqtt] abonné à transport/+/position (QoS 1)
+2026-12-12T11:46:19.867Z [mqtt] déconnecté
+2026-12-12T11:46:29.874Z [mqtt] reconnexion en cours...
+2026-12-12T11:46:29.877Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:29.877Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:29.879Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:29.880Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:29.880Z [mqtt] déconnecté
+2026-12-12T11:46:39.881Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:39.882Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:39.882Z [mqtt] reconnexion en cours...
+2026-12-12T11:46:39.888Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:39.888Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:39.890Z [mqtt] déconnecté
+2026-12-12T11:46:49.905Z [mqtt] reconnexion en cours...
+2026-12-12T11:46:49.922Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:49.926Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:49.927Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:49.929Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:49.929Z [mqtt] déconnecté
+2026-12-12T11:46:59.932Z [mqtt] reconnexion en cours...
+2026-12-12T11:46:59.942Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:59.943Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:59.944Z [mqtt] déconnecté
+2026-12-12T11:46:59.948Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:46:59.948Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:09.944Z [mqtt] reconnexion en cours...
+2026-12-12T11:47:09.948Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:09.948Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:09.948Z [mqtt] déconnecté
+2026-12-12T11:47:09.951Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:09.951Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:19.967Z [mqtt] reconnexion en cours...
+2026-12-12T11:47:19.972Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:19.974Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:19.974Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:19.975Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:19.975Z [mqtt] déconnecté
+2026-12-12T11:47:29.977Z [mqtt] reconnexion en cours...
+2026-12-12T11:47:29.979Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:29.980Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:29.980Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:29.980Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:29.980Z [mqtt] déconnecté
+2026-12-12T11:47:39.979Z [mqtt] reconnexion en cours...
+2026-12-12T11:47:39.986Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:39.990Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:39.990Z [mqtt] déconnecté
+2026-12-12T11:47:39.990Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:39.991Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:49.991Z [mqtt] reconnexion en cours...
+2026-12-12T11:47:49.995Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:49.995Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:49.996Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:49.996Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:47:49.996Z [mqtt] déconnecté
+2026-12-12T11:48:00.000Z [mqtt] reconnexion en cours...
+2026-12-12T11:48:00.007Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:00.007Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:00.007Z [mqtt] déconnecté
+2026-12-12T11:48:00.008Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:00.008Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:10.008Z [mqtt] reconnexion en cours...
+2026-12-12T11:48:10.015Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:10.016Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:10.016Z [mqtt] déconnecté
+2026-12-12T11:48:10.018Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:10.018Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:20.022Z [mqtt] reconnexion en cours...
+2026-12-12T11:48:20.075Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:20.075Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:20.075Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:20.075Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:20.076Z [mqtt] déconnecté
+2026-12-12T11:48:30.077Z [mqtt] reconnexion en cours...
+2026-12-12T11:48:30.078Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:30.079Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:30.079Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:30.080Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:30.081Z [mqtt] déconnecté
+2026-12-12T11:48:40.082Z [mqtt] reconnexion en cours...
+2026-12-12T11:48:40.097Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:40.099Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:40.099Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:40.099Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:40.099Z [mqtt] déconnecté
+2026-12-12T11:48:50.104Z [mqtt] reconnexion en cours...
+2026-12-12T11:48:50.109Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:50.109Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:50.110Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:50.110Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:48:50.111Z [mqtt] déconnecté
+2026-12-12T11:49:00.125Z [mqtt] reconnexion en cours...
+2026-12-12T11:49:00.131Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:00.131Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:00.132Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:00.132Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:00.132Z [mqtt] déconnecté
+2026-12-12T11:49:10.127Z [mqtt] reconnexion en cours...
+2026-12-12T11:49:10.133Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:10.133Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:10.133Z [mqtt] déconnecté
+2026-12-12T11:49:10.134Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:10.134Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:20.170Z [mqtt] reconnexion en cours...
+2026-12-12T11:49:20.175Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:20.175Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:20.176Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:20.176Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:20.177Z [mqtt] déconnecté
+2026-12-12T11:49:30.178Z [mqtt] reconnexion en cours...
+2026-12-12T11:49:30.180Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:30.181Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:30.181Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:30.182Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:30.183Z [mqtt] déconnecté
+2026-12-12T11:49:40.185Z [mqtt] reconnexion en cours...
+2026-12-12T11:49:40.192Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:40.193Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:40.193Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:40.193Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:40.193Z [mqtt] déconnecté
+2026-12-12T11:49:50.193Z [mqtt] reconnexion en cours...
+2026-12-12T11:49:50.198Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:50.198Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:50.199Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:50.199Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:49:50.199Z [mqtt] déconnecté
+2026-12-12T11:50:00.203Z [mqtt] reconnexion en cours...
+2026-12-12T11:50:00.206Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:00.206Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:00.206Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:00.207Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:00.207Z [mqtt] déconnecté
+2026-12-12T11:50:10.213Z [mqtt] reconnexion en cours...
+2026-12-12T11:50:10.216Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:10.216Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:10.217Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:10.217Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:10.217Z [mqtt] déconnecté
+2026-12-12T11:50:20.220Z [mqtt] reconnexion en cours...
+2026-12-12T11:50:20.226Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:20.226Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:20.226Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:20.226Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:20.226Z [mqtt] déconnecté
+2026-12-12T11:50:30.225Z [mqtt] reconnexion en cours...
+2026-12-12T11:50:30.230Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:30.230Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:30.232Z [mqtt] déconnecté
+2026-12-12T11:50:30.235Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:30.236Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:40.234Z [mqtt] reconnexion en cours...
+2026-12-12T11:50:40.238Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:40.238Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:40.238Z [mqtt] déconnecté
+2026-12-12T11:50:40.241Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:40.242Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:50.241Z [mqtt] reconnexion en cours...
+2026-12-12T11:50:50.244Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:50.244Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:50.244Z [mqtt] déconnecté
+2026-12-12T11:50:50.247Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:50:50.247Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:00.245Z [mqtt] reconnexion en cours...
+2026-12-12T11:51:00.254Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:00.254Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:00.254Z [mqtt] déconnecté
+2026-12-12T11:51:00.255Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:00.255Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:10.257Z [mqtt] reconnexion en cours...
+2026-12-12T11:51:10.260Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:10.261Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:10.261Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:10.261Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:10.261Z [mqtt] déconnecté
+2026-12-12T11:51:20.265Z [mqtt] reconnexion en cours...
+2026-12-12T11:51:20.268Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:20.268Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:20.269Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:20.269Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:20.270Z [mqtt] déconnecté
+2026-12-12T11:51:30.270Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:30.272Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:30.272Z [mqtt] reconnexion en cours...
+2026-12-12T11:51:30.275Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:30.276Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:30.276Z [mqtt] déconnecté
+2026-12-12T11:51:40.277Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:40.277Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:40.280Z [mqtt] reconnexion en cours...
+2026-12-12T11:51:40.283Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:40.283Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:40.283Z [mqtt] déconnecté
+2026-12-12T11:51:50.281Z [mqtt] reconnexion en cours...
+2026-12-12T11:51:50.282Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:50.283Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:50.285Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:50.285Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:51:50.286Z [mqtt] déconnecté
+2026-12-12T11:52:00.285Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:00.286Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:00.288Z [mqtt] reconnexion en cours...
+2026-12-12T11:52:00.290Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:00.290Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:00.290Z [mqtt] déconnecté
+2026-12-12T11:52:10.288Z [mqtt] reconnexion en cours...
+2026-12-12T11:52:10.291Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:10.291Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:10.292Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:10.293Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:10.293Z [mqtt] déconnecté
+2026-12-12T11:52:20.295Z [mqtt] reconnexion en cours...
+2026-12-12T11:52:20.298Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:20.298Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:20.299Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:20.300Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:20.300Z [mqtt] déconnecté
+2026-12-12T11:52:30.303Z [mqtt] reconnexion en cours...
+2026-12-12T11:52:30.305Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:30.305Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:30.306Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:30.306Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:30.306Z [mqtt] déconnecté
+2026-12-12T11:52:40.307Z [mqtt] reconnexion en cours...
+2026-12-12T11:52:40.309Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:40.309Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:40.310Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:40.310Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:40.310Z [mqtt] déconnecté
+2026-12-12T11:52:50.311Z [mqtt] reconnexion en cours...
+2026-12-12T11:52:50.316Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:50.316Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:50.317Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:50.318Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:52:50.318Z [mqtt] déconnecté
+2026-12-12T11:53:00.325Z [mqtt] reconnexion en cours...
+2026-12-12T11:53:00.327Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:00.327Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:00.329Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:00.329Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:00.329Z [mqtt] déconnecté
+2026-12-12T11:53:10.328Z [mqtt] reconnexion en cours...
+2026-12-12T11:53:10.332Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:10.332Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:10.332Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:10.333Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:10.333Z [mqtt] déconnecté
+2026-12-12T11:53:20.335Z [mqtt] reconnexion en cours...
+2026-12-12T11:53:20.337Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:20.338Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:20.339Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:20.339Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:20.339Z [mqtt] déconnecté
+2026-12-12T11:53:30.342Z [mqtt] reconnexion en cours...
+2026-12-12T11:53:30.345Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:30.346Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:30.349Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:30.349Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:30.349Z [mqtt] déconnecté
+2026-12-12T11:53:40.351Z [mqtt] reconnexion en cours...
+2026-12-12T11:53:40.354Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:40.354Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:40.355Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:40.355Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:40.356Z [mqtt] déconnecté
+2026-12-12T11:53:50.357Z [mqtt] reconnexion en cours...
+2026-12-12T11:53:50.360Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:50.360Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:50.360Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:50.360Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:53:50.361Z [mqtt] déconnecté
+2026-12-12T11:54:00.362Z [mqtt] reconnexion en cours...
+2026-12-12T11:54:00.365Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:00.367Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:00.370Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:00.370Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:00.371Z [mqtt] déconnecté
+2026-12-12T11:54:10.371Z [mqtt] reconnexion en cours...
+2026-12-12T11:54:10.373Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:10.373Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:10.374Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:10.375Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:10.375Z [mqtt] déconnecté
+2026-12-12T11:54:20.379Z [mqtt] reconnexion en cours...
+2026-12-12T11:54:20.383Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:20.385Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:20.387Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:20.387Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:20.387Z [mqtt] déconnecté
+2026-12-12T11:54:30.389Z [mqtt] reconnexion en cours...
+2026-12-12T11:54:30.390Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:30.391Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:30.391Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:30.391Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:30.391Z [mqtt] déconnecté
+2026-12-12T11:54:40.394Z [mqtt] reconnexion en cours...
+2026-12-12T11:54:40.396Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:40.397Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:40.397Z [mqtt] déconnecté
+2026-12-12T11:54:40.397Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:40.397Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:50.397Z [mqtt] reconnexion en cours...
+2026-12-12T11:54:50.399Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:50.399Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:50.399Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:50.400Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:54:50.400Z [mqtt] déconnecté
+2026-12-12T11:55:00.401Z [mqtt] reconnexion en cours...
+2026-12-12T11:55:00.403Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:00.403Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:00.403Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:00.403Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:00.403Z [mqtt] déconnecté
+2026-12-12T11:55:10.404Z [mqtt] reconnexion en cours...
+2026-12-12T11:55:10.407Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:10.408Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:10.408Z [mqtt] déconnecté
+2026-12-12T11:55:10.409Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:10.409Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:20.409Z [mqtt] reconnexion en cours...
+2026-12-12T11:55:20.415Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:20.415Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:20.416Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:20.417Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:20.417Z [mqtt] déconnecté
+2026-12-12T11:55:30.426Z [mqtt] reconnexion en cours...
+2026-12-12T11:55:30.428Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:30.428Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:30.428Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:30.428Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:30.428Z [mqtt] déconnecté
+2026-12-12T11:55:40.429Z [mqtt] reconnexion en cours...
+2026-12-12T11:55:40.430Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:40.431Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:40.432Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:40.432Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:40.432Z [mqtt] déconnecté
+2026-12-12T11:55:50.433Z [mqtt] reconnexion en cours...
+2026-12-12T11:55:50.435Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:50.436Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:50.436Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:50.436Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:55:50.436Z [mqtt] déconnecté
+2026-12-12T11:56:00.436Z [mqtt] reconnexion en cours...
+2026-12-12T11:56:00.441Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:00.441Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:00.441Z [mqtt] déconnecté
+2026-12-12T11:56:00.445Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:00.445Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:10.440Z [mqtt] reconnexion en cours...
+2026-12-12T11:56:10.442Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:10.442Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:10.442Z [mqtt] déconnecté
+2026-12-12T11:56:10.449Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:10.449Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:20.443Z [mqtt] reconnexion en cours...
+2026-12-12T11:56:20.447Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:20.447Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:20.447Z [mqtt] déconnecté
+2026-12-12T11:56:20.455Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:20.456Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:30.462Z [mqtt] reconnexion en cours...
+2026-12-12T11:56:30.465Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:30.465Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:30.465Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:30.465Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:30.466Z [mqtt] déconnecté
+2026-12-12T11:56:40.470Z [mqtt] reconnexion en cours...
+2026-12-12T11:56:40.476Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:40.476Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:40.477Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:40.478Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:40.479Z [mqtt] déconnecté
+2026-12-12T11:56:50.480Z [mqtt] reconnexion en cours...
+2026-12-12T11:56:50.481Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:50.482Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:50.482Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:50.482Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:56:50.483Z [mqtt] déconnecté
+2026-12-12T11:57:00.487Z [mqtt] reconnexion en cours...
+2026-12-12T11:57:00.489Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:00.489Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:00.490Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:00.490Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:00.490Z [mqtt] déconnecté
+2026-12-12T11:57:10.494Z [mqtt] reconnexion en cours...
+2026-12-12T11:57:10.498Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:10.498Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:10.498Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:10.498Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:10.498Z [mqtt] déconnecté
+2026-12-12T11:57:20.499Z [mqtt] reconnexion en cours...
+2026-12-12T11:57:20.502Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:20.502Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:20.502Z [mqtt] déconnecté
+2026-12-12T11:57:20.502Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:20.502Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:30.502Z [mqtt] reconnexion en cours...
+2026-12-12T11:57:30.511Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:30.511Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:30.512Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:30.512Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:30.512Z [mqtt] déconnecté
+2026-12-12T11:57:40.516Z [mqtt] reconnexion en cours...
+2026-12-12T11:57:40.522Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:40.523Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:40.523Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:40.524Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:40.524Z [mqtt] déconnecté
+2026-12-12T11:57:50.526Z [mqtt] reconnexion en cours...
+2026-12-12T11:57:50.528Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:50.528Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:50.529Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:50.529Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:57:50.529Z [mqtt] déconnecté
+2026-12-12T11:58:00.530Z [mqtt] reconnexion en cours...
+2026-12-12T11:58:00.533Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:00.533Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:00.534Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:00.535Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:00.535Z [mqtt] déconnecté
+2026-12-12T11:58:10.542Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:10.542Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:10.544Z [mqtt] reconnexion en cours...
+2026-12-12T11:58:10.548Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:10.548Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:10.549Z [mqtt] déconnecté
+2026-12-12T11:58:20.546Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:20.547Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:20.547Z [mqtt] reconnexion en cours...
+2026-12-12T11:58:20.551Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:20.551Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:20.552Z [mqtt] déconnecté
+2026-12-12T11:58:30.551Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:30.552Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:30.553Z [mqtt] reconnexion en cours...
+2026-12-12T11:58:30.558Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:30.559Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:30.559Z [mqtt] déconnecté
+2026-12-12T11:58:40.556Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:40.556Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:40.560Z [mqtt] reconnexion en cours...
+2026-12-12T11:58:40.566Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:40.567Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:40.568Z [mqtt] déconnecté
+2026-12-12T11:58:50.569Z [mqtt] reconnexion en cours...
+2026-12-12T11:58:50.597Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:50.598Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:50.599Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:50.600Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:58:50.600Z [mqtt] déconnecté
+2026-12-12T11:59:00.603Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:00.603Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:00.603Z [mqtt] reconnexion en cours...
+2026-12-12T11:59:00.607Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:00.608Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:00.608Z [mqtt] déconnecté
+2026-12-12T11:59:10.606Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:10.607Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:10.610Z [mqtt] reconnexion en cours...
+2026-12-12T11:59:10.614Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:10.614Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:10.614Z [mqtt] déconnecté
+2026-12-12T11:59:20.608Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:20.609Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:20.613Z [mqtt] reconnexion en cours...
+2026-12-12T11:59:20.616Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:20.617Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:20.617Z [mqtt] déconnecté
+2026-12-12T11:59:30.612Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:30.613Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:30.618Z [mqtt] reconnexion en cours...
+2026-12-12T11:59:30.620Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:30.621Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:30.622Z [mqtt] déconnecté
+2026-12-12T11:59:40.618Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:40.619Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:40.624Z [mqtt] reconnexion en cours...
+2026-12-12T11:59:40.626Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:40.626Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:40.626Z [mqtt] déconnecté
+2026-12-12T11:59:50.621Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:50.622Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:50.624Z [mqtt] reconnexion en cours...
+2026-12-12T11:59:50.626Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:50.627Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T11:59:50.627Z [mqtt] déconnecté
+2026-12-12T12:00:00.627Z [mqtt] reconnexion en cours...
+2026-12-12T12:00:00.629Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:00.630Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:00.631Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:00.632Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:00.632Z [mqtt] déconnecté
+2026-12-12T12:00:10.633Z [mqtt] reconnexion en cours...
+2026-12-12T12:00:10.635Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:10.635Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:10.636Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:10.636Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:10.636Z [mqtt] déconnecté
+2026-12-12T12:00:20.640Z [mqtt] reconnexion en cours...
+2026-12-12T12:00:20.643Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:20.643Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:20.644Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:20.644Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:20.645Z [mqtt] déconnecté
+2026-12-12T12:00:30.646Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:30.647Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:30.647Z [mqtt] reconnexion en cours...
+2026-12-12T12:00:30.650Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:30.651Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:30.651Z [mqtt] déconnecté
+2026-12-12T12:00:40.653Z [mqtt] reconnexion en cours...
+2026-12-12T12:00:40.654Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:40.654Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:40.655Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:40.655Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:40.655Z [mqtt] déconnecté
+2026-12-12T12:00:50.656Z [mqtt] reconnexion en cours...
+2026-12-12T12:00:50.661Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:50.662Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:50.663Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:50.663Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:00:50.664Z [mqtt] déconnecté
+2026-12-12T12:01:00.666Z [mqtt] reconnexion en cours...
+2026-12-12T12:01:00.668Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:00.668Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:00.668Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:00.668Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:00.668Z [mqtt] déconnecté
+2026-12-12T12:01:10.700Z [mqtt] reconnexion en cours...
+2026-12-12T12:01:10.716Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:10.716Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:10.718Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:10.719Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:10.721Z [mqtt] déconnecté
+2026-12-12T12:01:20.730Z [mqtt] reconnexion en cours...
+2026-12-12T12:01:20.739Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:20.739Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:20.739Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:20.740Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:20.740Z [mqtt] déconnecté
+2026-12-12T12:01:30.740Z [mqtt] reconnexion en cours...
+2026-12-12T12:01:30.745Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:30.746Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:30.746Z [mqtt] déconnecté
+2026-12-12T12:01:30.747Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:30.748Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:40.746Z [mqtt] reconnexion en cours...
+2026-12-12T12:01:40.750Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:40.750Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:40.750Z [mqtt] déconnecté
+2026-12-12T12:01:40.755Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:40.755Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:50.749Z [mqtt] reconnexion en cours...
+2026-12-12T12:01:50.754Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:50.754Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:50.755Z [mqtt] déconnecté
+2026-12-12T12:01:50.758Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:01:50.758Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:00.756Z [mqtt] reconnexion en cours...
+2026-12-12T12:02:00.762Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:00.766Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:00.771Z [mqtt] déconnecté
+2026-12-12T12:02:00.776Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:00.777Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:10.777Z [mqtt] reconnexion en cours...
+2026-12-12T12:02:10.780Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:10.780Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:10.780Z [mqtt] déconnecté
+2026-12-12T12:02:10.781Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:10.781Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:20.779Z [mqtt] reconnexion en cours...
+2026-12-12T12:02:20.786Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:20.787Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:20.787Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:20.787Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:20.787Z [mqtt] déconnecté
+2026-12-12T12:02:30.789Z [mqtt] reconnexion en cours...
+2026-12-12T12:02:30.791Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:30.791Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:30.792Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:30.792Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:30.793Z [mqtt] déconnecté
+2026-12-12T12:02:40.797Z [mqtt] reconnexion en cours...
+2026-12-12T12:02:40.799Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:40.799Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:40.799Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:40.800Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:40.800Z [mqtt] déconnecté
+2026-12-12T12:02:50.802Z [mqtt] reconnexion en cours...
+2026-12-12T12:02:50.807Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:50.808Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:50.808Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:50.808Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:02:50.808Z [mqtt] déconnecté
+2026-12-12T12:03:00.814Z [mqtt] reconnexion en cours...
+2026-12-12T12:03:00.819Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:00.819Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:00.820Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:00.821Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:00.822Z [mqtt] déconnecté
+2026-12-12T12:03:10.821Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:10.821Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:10.825Z [mqtt] reconnexion en cours...
+2026-12-12T12:03:10.827Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:10.827Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:10.828Z [mqtt] déconnecté
+2026-12-12T12:03:20.822Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:20.823Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:20.828Z [mqtt] reconnexion en cours...
+2026-12-12T12:03:20.830Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:20.830Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:20.830Z [mqtt] déconnecté
+2026-12-12T12:03:30.826Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:30.827Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:30.831Z [mqtt] reconnexion en cours...
+2026-12-12T12:03:30.833Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:30.833Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:30.834Z [mqtt] déconnecté
+2026-12-12T12:03:40.833Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:40.833Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:40.835Z [mqtt] reconnexion en cours...
+2026-12-12T12:03:40.837Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:40.837Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:40.837Z [mqtt] déconnecté
+2026-12-12T12:03:50.836Z [mqtt] reconnexion en cours...
+2026-12-12T12:03:50.838Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:50.839Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:50.839Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:50.839Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:03:50.839Z [mqtt] déconnecté
+2026-12-12T12:04:00.841Z [mqtt] reconnexion en cours...
+2026-12-12T12:04:00.843Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:00.844Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:00.844Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:00.844Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:00.845Z [mqtt] déconnecté
+2026-12-12T12:04:10.850Z [mqtt] reconnexion en cours...
+2026-12-12T12:04:10.851Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:10.851Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:10.852Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:10.852Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:10.852Z [mqtt] déconnecté
+2026-12-12T12:04:20.852Z [mqtt] reconnexion en cours...
+2026-12-12T12:04:20.854Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:20.854Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:20.854Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:20.854Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:20.854Z [mqtt] déconnecté
+2026-12-12T12:04:30.853Z [mqtt] reconnexion en cours...
+2026-12-12T12:04:30.857Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:30.858Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:30.859Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:30.859Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:30.861Z [mqtt] déconnecté
+2026-12-12T12:04:40.862Z [mqtt] reconnexion en cours...
+2026-12-12T12:04:40.865Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:40.866Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:40.866Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:40.866Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:40.867Z [mqtt] déconnecté
+2026-12-12T12:04:50.868Z [mqtt] reconnexion en cours...
+2026-12-12T12:04:50.870Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:50.871Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:50.872Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:50.873Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:04:50.873Z [mqtt] déconnecté
+2026-12-12T12:05:00.874Z [mqtt] reconnexion en cours...
+2026-12-12T12:05:00.875Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:00.876Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:00.876Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:00.877Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:00.877Z [mqtt] déconnecté
+2026-12-12T12:05:10.879Z [mqtt] reconnexion en cours...
+2026-12-12T12:05:10.881Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:10.881Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:10.881Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:10.881Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:10.882Z [mqtt] déconnecté
+2026-12-12T12:05:20.883Z [mqtt] reconnexion en cours...
+2026-12-12T12:05:20.892Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:20.893Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:20.893Z [mqtt] déconnecté
+2026-12-12T12:05:20.893Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:20.893Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:30.893Z [mqtt] reconnexion en cours...
+2026-12-12T12:05:30.899Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:30.900Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:30.900Z [mqtt] déconnecté
+2026-12-12T12:05:30.901Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:30.901Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:40.900Z [mqtt] reconnexion en cours...
+2026-12-12T12:05:40.904Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:40.905Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:40.905Z [mqtt] déconnecté
+2026-12-12T12:05:40.908Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:40.909Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:50.906Z [mqtt] reconnexion en cours...
+2026-12-12T12:05:50.909Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:50.909Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:50.909Z [mqtt] déconnecté
+2026-12-12T12:05:50.916Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:05:50.916Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:00.910Z [mqtt] reconnexion en cours...
+2026-12-12T12:06:00.913Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:00.913Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:00.913Z [mqtt] déconnecté
+2026-12-12T12:06:00.918Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:00.918Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:10.913Z [mqtt] reconnexion en cours...
+2026-12-12T12:06:10.917Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:10.917Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:10.917Z [mqtt] déconnecté
+2026-12-12T12:06:10.923Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:10.924Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:20.920Z [mqtt] reconnexion en cours...
+2026-12-12T12:06:20.922Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:20.922Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:20.923Z [mqtt] déconnecté
+2026-12-12T12:06:20.927Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:20.927Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:30.923Z [mqtt] reconnexion en cours...
+2026-12-12T12:06:30.925Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:30.926Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:30.926Z [mqtt] déconnecté
+2026-12-12T12:06:30.930Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:30.930Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:40.928Z [mqtt] reconnexion en cours...
+2026-12-12T12:06:40.930Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:40.931Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:40.931Z [mqtt] déconnecté
+2026-12-12T12:06:40.934Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:40.935Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:50.932Z [mqtt] reconnexion en cours...
+2026-12-12T12:06:50.933Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:50.934Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:50.934Z [mqtt] déconnecté
+2026-12-12T12:06:50.937Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:06:50.937Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:00.933Z [mqtt] reconnexion en cours...
+2026-12-12T12:07:00.936Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:00.936Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:00.936Z [mqtt] déconnecté
+2026-12-12T12:07:00.939Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:00.940Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:10.938Z [mqtt] reconnexion en cours...
+2026-12-12T12:07:10.944Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:10.944Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:10.944Z [mqtt] déconnecté
+2026-12-12T12:07:10.946Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:10.946Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:20.945Z [mqtt] reconnexion en cours...
+2026-12-12T12:07:20.948Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:20.949Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:20.949Z [mqtt] déconnecté
+2026-12-12T12:07:20.950Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:20.950Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:30.951Z [mqtt] reconnexion en cours...
+2026-12-12T12:07:30.958Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:30.958Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:30.958Z [mqtt] déconnecté
+2026-12-12T12:07:30.959Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:30.959Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:40.960Z [mqtt] reconnexion en cours...
+2026-12-12T12:07:40.963Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:40.964Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:40.964Z [mqtt] déconnecté
+2026-12-12T12:07:40.966Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:40.966Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:50.965Z [mqtt] reconnexion en cours...
+2026-12-12T12:07:50.967Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:50.968Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:50.968Z [mqtt] déconnecté
+2026-12-12T12:07:50.971Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:07:50.972Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:00.971Z [mqtt] reconnexion en cours...
+2026-12-12T12:08:00.972Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:00.972Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:00.972Z [mqtt] déconnecté
+2026-12-12T12:08:00.997Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:00.997Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:10.970Z [mqtt] reconnexion en cours...
+2026-12-12T12:08:10.973Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:10.974Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:10.974Z [mqtt] déconnecté
+2026-12-12T12:08:11.004Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:11.004Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:20.976Z [mqtt] reconnexion en cours...
+2026-12-12T12:08:20.980Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:20.980Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:20.981Z [mqtt] déconnecté
+2026-12-12T12:08:21.006Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:21.006Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:30.983Z [mqtt] reconnexion en cours...
+2026-12-12T12:08:30.996Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:30.996Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:31.017Z [mqtt] déconnecté
+2026-12-12T12:08:31.029Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:31.031Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:40.999Z [mqtt] reconnexion en cours...
+2026-12-12T12:08:41.005Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:41.006Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:41.006Z [mqtt] déconnecté
+2026-12-12T12:08:41.034Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:41.034Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:51.007Z [mqtt] reconnexion en cours...
+2026-12-12T12:08:51.010Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:51.011Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:51.011Z [mqtt] déconnecté
+2026-12-12T12:08:51.037Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:08:51.037Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:01.012Z [mqtt] reconnexion en cours...
+2026-12-12T12:09:01.014Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:01.015Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:01.015Z [mqtt] déconnecté
+2026-12-12T12:09:01.043Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:01.043Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:11.015Z [mqtt] reconnexion en cours...
+2026-12-12T12:09:11.017Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:11.017Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:11.017Z [mqtt] déconnecté
+2026-12-12T12:09:11.051Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:11.051Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:21.016Z [mqtt] reconnexion en cours...
+2026-12-12T12:09:21.018Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:21.019Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:21.019Z [mqtt] déconnecté
+2026-12-12T12:09:21.055Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:21.055Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:31.021Z [mqtt] reconnexion en cours...
+2026-12-12T12:09:31.025Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:31.025Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:31.026Z [mqtt] déconnecté
+2026-12-12T12:09:31.059Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:31.059Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:41.024Z [mqtt] reconnexion en cours...
+2026-12-12T12:09:41.028Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:41.029Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:41.029Z [mqtt] déconnecté
+2026-12-12T12:09:41.065Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:41.065Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:51.030Z [mqtt] reconnexion en cours...
+2026-12-12T12:09:51.033Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:51.033Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:51.033Z [mqtt] déconnecté
+2026-12-12T12:09:51.071Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:09:51.071Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:01.031Z [mqtt] reconnexion en cours...
+2026-12-12T12:10:01.034Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:01.035Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:01.035Z [mqtt] déconnecté
+2026-12-12T12:10:01.073Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:01.073Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:11.035Z [mqtt] reconnexion en cours...
+2026-12-12T12:10:11.037Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:11.038Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:11.038Z [mqtt] déconnecté
+2026-12-12T12:10:11.078Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:11.078Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:21.038Z [mqtt] reconnexion en cours...
+2026-12-12T12:10:21.041Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:21.041Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:21.041Z [mqtt] déconnecté
+2026-12-12T12:10:21.083Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:21.083Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:31.041Z [mqtt] reconnexion en cours...
+2026-12-12T12:10:31.044Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:31.044Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:31.045Z [mqtt] déconnecté
+2026-12-12T12:10:31.089Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:31.089Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:41.045Z [mqtt] reconnexion en cours...
+2026-12-12T12:10:41.048Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:41.048Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:41.049Z [mqtt] déconnecté
+2026-12-12T12:10:41.093Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:41.094Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:51.049Z [mqtt] reconnexion en cours...
+2026-12-12T12:10:51.052Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:51.053Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:51.053Z [mqtt] déconnecté
+2026-12-12T12:10:51.098Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:10:51.099Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:01.054Z [mqtt] reconnexion en cours...
+2026-12-12T12:11:01.060Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:01.061Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:01.062Z [mqtt] déconnecté
+2026-12-12T12:11:01.103Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:01.104Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:11.075Z [mqtt] reconnexion en cours...
+2026-12-12T12:11:11.078Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:11.079Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:11.079Z [mqtt] déconnecté
+2026-12-12T12:11:11.121Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:11.122Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:21.078Z [mqtt] reconnexion en cours...
+2026-12-12T12:11:21.080Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:21.080Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:21.080Z [mqtt] déconnecté
+2026-12-12T12:11:21.123Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:21.124Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:31.082Z [mqtt] reconnexion en cours...
+2026-12-12T12:11:31.084Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:31.084Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:31.084Z [mqtt] déconnecté
+2026-12-12T12:11:31.125Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:31.125Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:41.084Z [mqtt] reconnexion en cours...
+2026-12-12T12:11:41.086Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:41.087Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:41.087Z [mqtt] déconnecté
+2026-12-12T12:11:41.126Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:41.126Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:51.092Z [mqtt] reconnexion en cours...
+2026-12-12T12:11:51.094Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:51.094Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:51.094Z [mqtt] déconnecté
+2026-12-12T12:11:51.145Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:11:51.146Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:01.092Z [mqtt] reconnexion en cours...
+2026-12-12T12:12:01.096Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:01.096Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:01.096Z [mqtt] déconnecté
+2026-12-12T12:12:01.149Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:01.150Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:11.098Z [mqtt] reconnexion en cours...
+2026-12-12T12:12:11.102Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:11.102Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:11.102Z [mqtt] déconnecté
+2026-12-12T12:12:11.155Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:11.155Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:21.103Z [mqtt] reconnexion en cours...
+2026-12-12T12:12:21.107Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:21.107Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:21.107Z [mqtt] déconnecté
+2026-12-12T12:12:21.159Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:21.159Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:31.108Z [mqtt] reconnexion en cours...
+2026-12-12T12:12:31.112Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:31.112Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:31.113Z [mqtt] déconnecté
+2026-12-12T12:12:31.161Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:31.162Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:41.120Z [mqtt] reconnexion en cours...
+2026-12-12T12:12:41.126Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:41.126Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:41.126Z [mqtt] déconnecté
+2026-12-12T12:12:41.176Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:41.176Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:51.125Z [mqtt] reconnexion en cours...
+2026-12-12T12:12:51.131Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:51.133Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:51.133Z [mqtt] déconnecté
+2026-12-12T12:12:51.179Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:12:51.179Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:01.134Z [mqtt] reconnexion en cours...
+2026-12-12T12:13:01.137Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:01.137Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:01.138Z [mqtt] déconnecté
+2026-12-12T12:13:01.183Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:01.184Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:11.140Z [mqtt] reconnexion en cours...
+2026-12-12T12:13:11.145Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:11.145Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:11.146Z [mqtt] déconnecté
+2026-12-12T12:13:11.190Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:11.191Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:21.147Z [mqtt] reconnexion en cours...
+2026-12-12T12:13:21.148Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:21.149Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:21.149Z [mqtt] déconnecté
+2026-12-12T12:13:21.196Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:21.197Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:31.147Z [mqtt] reconnexion en cours...
+2026-12-12T12:13:31.149Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:31.150Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:31.150Z [mqtt] déconnecté
+2026-12-12T12:13:31.200Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:31.201Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:41.154Z [mqtt] reconnexion en cours...
+2026-12-12T12:13:41.156Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:41.157Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:41.157Z [mqtt] déconnecté
+2026-12-12T12:13:41.206Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:41.207Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:51.158Z [mqtt] reconnexion en cours...
+2026-12-12T12:13:51.160Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:51.160Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:51.160Z [mqtt] déconnecté
+2026-12-12T12:13:51.210Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:13:51.211Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:01.160Z [mqtt] reconnexion en cours...
+2026-12-12T12:14:01.163Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:01.163Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:01.163Z [mqtt] déconnecté
+2026-12-12T12:14:01.212Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:01.212Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:11.165Z [mqtt] reconnexion en cours...
+2026-12-12T12:14:11.166Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:11.167Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:11.167Z [mqtt] déconnecté
+2026-12-12T12:14:11.213Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:11.213Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:21.167Z [mqtt] reconnexion en cours...
+2026-12-12T12:14:21.169Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:21.169Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:21.170Z [mqtt] déconnecté
+2026-12-12T12:14:21.216Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:21.216Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:31.174Z [mqtt] reconnexion en cours...
+2026-12-12T12:14:31.179Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:31.180Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:31.180Z [mqtt] déconnecté
+2026-12-12T12:14:31.224Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:31.225Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:41.179Z [mqtt] reconnexion en cours...
+2026-12-12T12:14:41.182Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:41.182Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:41.183Z [mqtt] déconnecté
+2026-12-12T12:14:41.232Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:41.232Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:51.184Z [mqtt] reconnexion en cours...
+2026-12-12T12:14:51.190Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:51.190Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:51.191Z [mqtt] déconnecté
+2026-12-12T12:14:51.235Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:14:51.236Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:01.192Z [mqtt] reconnexion en cours...
+2026-12-12T12:15:01.194Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:01.194Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:01.195Z [mqtt] déconnecté
+2026-12-12T12:15:01.239Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:01.240Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:11.195Z [mqtt] reconnexion en cours...
+2026-12-12T12:15:11.197Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:11.197Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:11.198Z [mqtt] déconnecté
+2026-12-12T12:15:11.245Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:11.245Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:21.199Z [mqtt] reconnexion en cours...
+2026-12-12T12:15:21.201Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:21.202Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:21.202Z [mqtt] déconnecté
+2026-12-12T12:15:21.246Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:21.247Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:31.204Z [mqtt] reconnexion en cours...
+2026-12-12T12:15:31.207Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:31.208Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:31.208Z [mqtt] déconnecté
+2026-12-12T12:15:31.252Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:31.252Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:41.208Z [mqtt] reconnexion en cours...
+2026-12-12T12:15:41.211Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:41.211Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:41.211Z [mqtt] déconnecté
+2026-12-12T12:15:41.258Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:41.258Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:51.212Z [mqtt] reconnexion en cours...
+2026-12-12T12:15:51.217Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:51.218Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:51.218Z [mqtt] déconnecté
+2026-12-12T12:15:51.260Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:15:51.261Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:01.219Z [mqtt] reconnexion en cours...
+2026-12-12T12:16:01.222Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:01.223Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:01.223Z [mqtt] déconnecté
+2026-12-12T12:16:01.265Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:01.266Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:11.223Z [mqtt] reconnexion en cours...
+2026-12-12T12:16:11.227Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:11.227Z [mqtt] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:11.228Z [mqtt] déconnecté
+2026-12-12T12:16:11.274Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:11.274Z [mqtt-pub] erreur : connect ECONNREFUSED 127.0.0.1:8883
+2026-12-12T12:16:21.231Z [mqtt] reconnexion en cours...
+2026-12-12T12:16:21.275Z [mqtt] connecté à mqtts://localhost:8883
+2026-12-12T12:16:21.276Z [mqtt] abonné à transport/+/position (QoS 1)
+2026-12-12T12:16:21.319Z [mqtt-pub] connecté à mqtts://localhost:8883
+2026-12-12T12:31:58.471Z [mqtt] vehicleId du message (V2) différent de celui du topic (V1) : message rejeté (transport/V1/position)
+2026-12-12T13:03:07.224Z [mqtt] déconnecté
+2026-12-12T13:03:17.230Z [mqtt] reconnexion en cours...
+2026-12-12T13:03:17.263Z [mqtt-pub] connecté à mqtts://localhost:8883
+2026-12-12T13:03:17.328Z [mqtt] connecté à mqtts://localhost:8883
+2026-12-12T13:03:17.329Z [mqtt] abonné à transport/+/position (QoS 1)
+2026-12-12T13:03:48.470Z [mqtt] déconnecté
+2026-12-12T13:03:58.470Z [mqtt] reconnexion en cours...
+2026-12-12T13:03:58.534Z [mqtt] connecté à mqtts://localhost:8883
+2026-12-12T13:03:58.535Z [mqtt] abonné à transport/+/position (QoS 1)
+2026-12-12T13:03:58.539Z [mqtt-pub] connecté à mqtts://localhost:8883
